@@ -60,7 +60,7 @@ function CropPreview({ crop, alt, label }: { crop: ImageCrop; alt: string; label
 
 export default function StyleguidePage() {
   return (
-    <main>
+    <div>
       {/* Header */}
       <header className="bg-ice-50 section-y">
         <div className="container-site space-y-4">
@@ -363,6 +363,6 @@ export default function StyleguidePage() {
           <p className="max-w-2xl text-lead text-ice-50">{c.type.lead}</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

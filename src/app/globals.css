@@ -172,6 +172,9 @@
 
   /* Container side padding: 20px mobile → 32px tablet → 48px desktop */
   --gutter: 1.25rem;
+
+  /* Fixed header height: 72px mobile, 80px desktop */
+  --header-h: 4.5rem;
 }
 
 @media (width >= 48rem) {
@@ -183,6 +186,7 @@
 @media (width >= 64rem) {
   :root {
     --gutter: 3rem;
+    --header-h: 5rem;
   }
 }
 

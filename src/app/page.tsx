@@ -1,30 +1,31 @@
-import { contactLinks, formatAddress, siteConfig } from "@/config/site";
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { siteConfig } from "@/config/site";
 
-// Temporary placeholder; the real homepage is built in prompts 7–8.
+// Temporary placeholder hero so the transparent header has a dark surface
+// to sit on. The real homepage is built in prompts 7–8.
 export default function HomePage() {
-  const { contact } = siteConfig;
-
   return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center gap-6 px-6 py-16">
-      <p className="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-        {siteConfig.name}
-      </p>
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{siteConfig.brandLine}</h1>
-      <p className="text-lg text-muted-foreground">{siteConfig.description}</p>
-      <ul className="space-y-1 text-sm">
-        <li>
-          <a href={contactLinks.tel} className="underline">
-            {contact.phoneDisplay}
-          </a>
-        </li>
-        <li>
-          <a href={contactLinks.mailto} className="underline">
-            {contact.email}
-          </a>
-        </li>
-        <li>{formatAddress()}</li>
-        <li>{contact.hours}</li>
-      </ul>
-    </main>
+    <>
+      <Section
+        variant="image"
+        image="hero-main"
+        className="flex min-h-[80dvh] items-center pt-[calc(var(--header-h)+4rem)]"
+      >
+        <SectionHeading as="h1" title={siteConfig.brandLine} lead={siteConfig.description} />
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <Button href={siteConfig.primaryCta.href} size="lg" arrow>
+            {siteConfig.primaryCta.label}
+          </Button>
+          <Button href={siteConfig.secondaryCta.href} variant="ghost-light" size="lg">
+            {siteConfig.secondaryCta.label}
+          </Button>
+        </div>
+      </Section>
+      <Section variant="white" className="min-h-[60dvh]">
+        <SectionHeading title={siteConfig.name} lead={siteConfig.description} />
+      </Section>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
+import { uiCopy } from "@/content/ui";
 import "./globals.css";
 
 // Body / UI font → --font-inter → Tailwind `font-sans`
@@ -35,7 +37,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-button focus:bg-navy-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-accent-400"
+        >
+          {uiCopy.skipToContent}
+        </a>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+      </body>
     </html>
   );
 }

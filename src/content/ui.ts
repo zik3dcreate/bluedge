@@ -14,4 +14,12 @@ export const uiCopy = {
   logoAlt: (name: string) => `${name} logo`,
   filterBy: "Filter by",
   step: (n: number) => `Step ${n}: `,
+  skipToContent: "Skip to content",
+  mainNav: "Main",
+  mobileNav: "Menu",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  call: "Call us",
+  whatsapp: "WhatsApp",
+  homeLink: (name: string) => `${name} home`,
 } as const;

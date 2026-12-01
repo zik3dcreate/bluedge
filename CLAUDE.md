@@ -120,3 +120,13 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **UI microcopy** (Learn more, Request quote, aria labels) lives in `src/content/ui.ts`.
 - **`cn()`** uses a `tailwind-merge` config that knows our custom tokens (`text-h2`, `rounded-card`, `shadow-card`…). When adding a new `@theme` font size, radius or shadow, register it in `src/lib/utils.ts`, or `cn()` will silently drop it.
 - **Route-private folders** (`src/app/<route>/_sections/`) are allowed for pieces used by one route only, such as the styleguide showcase.
+
+## Header and navigation
+
+- `src/components/layout/site-header.tsx` (server wrapper) renders `header-client.tsx` (client), which includes `mobile-nav.tsx`. Nav items, the 8 services and the mega-menu feature live in `src/content/navigation.ts`.
+- **Header behaviour:** fixed at the top, height `--header-h` (72px mobile, 80px from 1024px). On routes in `OVERLAY_ROUTES` (currently `/`) it starts transparent with white text over the dark hero and turns solid after 40px of scroll. Those pages must start with a dark section that adds `pt-[calc(var(--header-h)+…)]`. All other routes get a solid header and a spacer.
+- **Mega menu:** opens on mouse hover, click or ArrowDown. It closes on Escape (focus returns to the trigger), outside click, when focus leaves, and on route change.
+- **Mobile drawer (below 1024px):** built on Radix Dialog, which gives focus trap, scroll lock, Escape and focus return. It closes on route change and on any link click. Phone and WhatsApp links come from `src/config/site.ts`.
+- Social icons are not in the header; they belong in the footer.
+- Logos are `public/brand/logo.svg` and `logo-white.svg` (placeholders, keep the file names). `<Logo>` swaps between them automatically based on `data-tone`.
+- The layout provides the skip link and `<main id="main-content">`, so pages must not render their own `<main>`.
