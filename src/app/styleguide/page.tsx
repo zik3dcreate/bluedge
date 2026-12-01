@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { styleguideContent as c } from "@/content/styleguide";
 import { breakpoints, colors } from "@/config/tokens";
+import { images, type ImageCrop } from "@/config/images";
+import { partners } from "@/config/partners";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { contrastRatio, wcagLevel } from "@/lib/contrast";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +29,30 @@ function CurrentBreakpoint() {
       <span className={cn(base, "hidden xl:inline 2xl:hidden")}>xl ≥{breakpoints.xl}</span>
       <span className={cn(base, "hidden 2xl:inline")}>2xl ≥{breakpoints["2xl"]}</span>
     </p>
+  );
+}
+
+function CropPreview({ crop, alt, label }: { crop: ImageCrop; alt: string; label: string }) {
+  return (
+    <figure className="min-w-0 space-y-1.5">
+      <div
+        className="relative overflow-hidden rounded-xl bg-ice-50"
+        style={{ aspectRatio: `${crop.width} / ${crop.height}` }}
+      >
+        <Image
+          src={crop.src}
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 300px, 50vw"
+          unoptimized={crop.src.endsWith(".svg")}
+          className="object-cover"
+          style={{ objectPosition: crop.focal }}
+        />
+      </div>
+      <figcaption className="font-mono text-xs text-slate-600">
+        {label} · {crop.width}×{crop.height}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -278,6 +306,93 @@ export default function StyleguidePage() {
               <dd className="font-mono">shadow-card</dd>
             </dl>
           </div>
+        </div>
+      </section>
+
+      {/* ResponsiveImage demo */}
+      <section className="bg-ice-50 section-y">
+        <div className="container-site">
+          <SectionTitle>{c.images.demoTitle}</SectionTitle>
+          <p className="mb-6 max-w-3xl text-slate-600">{c.images.demoText}</p>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <ResponsiveImage slot="hero-main" usage="half" className="rounded-card" />
+            {/* Text over photo only on desktop (image plan rule); stacked on mobile. */}
+            <div className="overflow-hidden rounded-card bg-navy-band">
+              <div className="relative md:h-full md:min-h-80">
+                <ResponsiveImage
+                  slot="cta-background"
+                  usage="half"
+                  overlay
+                  alt=""
+                  className="md:absolute md:inset-0 md:aspect-auto"
+                />
+                <div className="relative space-y-3 p-6 md:p-8">
+                  <p className="eyebrow text-accent-400">{c.type.eyebrow}</p>
+                  <p className="font-heading text-h3 text-white">{c.images.demoHeading}</p>
+                  <p className="font-mono text-xs text-ice-50">{`overlay="gradient"`}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Image slots */}
+      <section className="section-y">
+        <div className="container-site">
+          <SectionTitle>{c.images.slotsTitle}</SectionTitle>
+          <p className="mb-8 max-w-3xl text-slate-600">{c.images.slotsIntro}</p>
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {Object.values(images).map((img) => (
+              <li
+                key={img.id}
+                className="space-y-4 rounded-card border bg-white p-4 shadow-card sm:p-5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-mono text-sm font-semibold text-navy-700">{img.id}</p>
+                  <span className="rounded-button bg-ice-50 px-2.5 py-0.5 text-xs font-semibold text-navy-700">
+                    {img.source}
+                  </span>
+                </div>
+                <div className="grid grid-cols-[3fr_2fr] items-start gap-3">
+                  <CropPreview crop={img.desktop} alt={img.alt} label={c.images.desktopLabel} />
+                  <CropPreview crop={img.mobile} alt={img.alt} label={c.images.mobileLabel} />
+                </div>
+                <p className="text-sm text-slate-600">
+                  <span className="font-semibold text-navy-700">{c.images.subjectLabel}:</span>{" "}
+                  {img.subject}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Partner logos */}
+      <section className="bg-ice-50 section-y">
+        <div className="container-site">
+          <SectionTitle>{c.images.partnersTitle}</SectionTitle>
+          <p className="mb-8 max-w-3xl text-slate-600">{c.images.partnersIntro}</p>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {partners.map((p) => (
+              <li
+                key={p.slug}
+                className="flex flex-col items-center gap-3 rounded-card border bg-white p-5 text-center shadow-card"
+              >
+                <Image
+                  src={p.logo}
+                  alt={`${p.name} logo`}
+                  width={160}
+                  height={40}
+                  unoptimized
+                  className="h-8 w-auto md:h-10"
+                />
+                <p className="text-xs text-slate-600">
+                  {p.domain.join(" · ")} · level: {p.level}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

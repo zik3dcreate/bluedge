@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "images:placeholders": "tsx scripts/generate-placeholders.ts",
+    "images:check": "tsx scripts/check-images.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -36,6 +38,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

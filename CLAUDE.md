@@ -97,3 +97,12 @@ The full pair table is rendered live at `/styleguide`.
 - Primary CTA "Talk to an Engineer"; secondary CTA "Explore Services".
 - Imagery: blue-toned photos of data centres and networks, circuit-chip line motif, real team photos.
 - Motion: subtle; always respect `prefers-reduced-motion`.
+
+## Images
+
+- **Manifest:** `src/config/images.ts`. Each slot has `alt` (never empty), a `subject` note for the final photo, and separate `desktop` and `mobile` crops, each with its own `focal` (object-position). Swap a photo by editing that one file and keeping the aspect ratio.
+- **Render:** `<ResponsiveImage slot="…" usage="hero|full|half|card|logo" />` from `src/components/ui/responsive-image.tsx`. It loads the mobile crop below 768px and the desktop crop above, and sets `sizes` from `usage`. Only `usage="hero"` loads with priority; everything else lazy-loads. Use `overlay` (navy gradient) for text over a photo, `fill` for background images, and `alt=""` for decorative images.
+- **Placement:** no text over photos on mobile. On desktop, text over a photo always uses the overlay.
+- **Placeholders:** Unsplash photos (free licence) for now. `npm run images:check` requests every URL and writes failing slots to `src/config/image-fallbacks.json`, which switches them to the local branded SVGs. `npm run images:placeholders` regenerates those SVGs and the partner wordmarks; run it after adding a slot or partner.
+- **Partners:** `src/config/partners.ts` is a candidate list (levels are TODO). The files in `public/images/partners/` are text wordmark placeholders. Official logos must replace them, obtained from the vendor and used with permission.
+- Don't run `npm run build` while `npm run dev` is running: both write to `.next`, and the dev server breaks.

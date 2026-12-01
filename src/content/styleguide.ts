@@ -76,4 +76,20 @@ export const styleguideContent = {
     label: "Work email",
     placeholder: "you@company.com",
   },
+
+  images: {
+    demoTitle: "ResponsiveImage: art direction and overlay",
+    demoText:
+      "Resize the window: below 768px the mobile crop loads, above it the desktop crop. Hero usage loads with priority; everything else lazy-loads.",
+    demoHeading: "Infrastructure that just works",
+    slotsTitle: "Image slots",
+    slotsIntro:
+      "Every slot in src/config/images.ts, showing the desktop crop and the mobile crop side by side. Placeholders until real photos arrive; keep the same ratios when replacing.",
+    desktopLabel: "Desktop",
+    mobileLabel: "Mobile",
+    subjectLabel: "Final photo",
+    partnersTitle: "Partner logos",
+    partnersIntro:
+      "Candidate list from src/config/partners.ts. These are text wordmark placeholders, not official logos; replace them with official files, used with permission. Levels are TODO until confirmed.",
+  },
 };
