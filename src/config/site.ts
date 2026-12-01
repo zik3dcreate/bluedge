@@ -1,0 +1,82 @@
+/**
+ * Single source of truth for company identity and contact details.
+ *
+ * RULE: every component that shows a phone number, email, WhatsApp link,
+ * address or opening hours MUST read it from `siteConfig.contact` (or the
+ * helpers below). Never hard-code contact details anywhere else. The
+ * competitor site showed conflicting details in different places; we won't.
+ */
+
+export type SiteContact = {
+  /** Human-readable phone number, as displayed. */
+  phoneDisplay: string;
+  /** E.164 phone number used for tel: links, e.g. "+92XXXXXXXXXX". */
+  phoneE164: string;
+  email: string;
+  /** WhatsApp number in international format, digits only (no "+"). */
+  whatsapp: string;
+  address: {
+    line1: string;
+    line2?: string;
+    city: string;
+    country: string;
+    /** Optional Google Maps link for the "Visit our office" map. */
+    mapUrl?: string;
+  };
+  /** Opening hours, as displayed. */
+  hours: string;
+};
+
+export type SiteConfig = {
+  name: string;
+  shortName: string;
+  brandLine: string;
+  description: string;
+  url: string;
+  contact: SiteContact;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  social: Partial<Record<"linkedin" | "facebook" | "x" | "instagram" | "youtube", string>>;
+};
+
+export const siteConfig: SiteConfig = {
+  name: "Bluedge Systems",
+  shortName: "Bluedge",
+  brandLine: "Intelligence. Innovation. Impact.",
+  // TODO: final meta description (avoid generic copy; see docs/inara-pk-reference-study.md §12).
+  description:
+    "Bluedge Systems designs, deploys and supports enterprise IT: infrastructure, cybersecurity, cloud, managed services and software.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+
+  contact: {
+    phoneDisplay: "TODO: +92 XX XXXX XXXX",
+    phoneE164: "TODO",
+    email: "TODO@bluedge.example",
+    whatsapp: "TODO",
+    address: {
+      line1: "TODO: street / building",
+      city: "TODO: city",
+      country: "Pakistan",
+    },
+    hours: "TODO: Mon–Fri, 9:00–18:00",
+  },
+
+  primaryCta: { label: "Talk to an Engineer", href: "/contact" },
+  secondaryCta: { label: "Explore Services", href: "/services" },
+
+  // TODO: add real profile URLs; leave keys out until they exist.
+  social: {},
+};
+
+/* Derived helpers: use these instead of building links by hand. */
+
+export const contactLinks = {
+  tel: `tel:${siteConfig.contact.phoneE164}`,
+  mailto: `mailto:${siteConfig.contact.email}`,
+  whatsapp: `https://wa.me/${siteConfig.contact.whatsapp}`,
+} as const;
+
+export function formatAddress(contact: SiteContact = siteConfig.contact): string {
+  const { line1, line2, city, country } = contact.address;
+  return [line1, line2, city, country].filter(Boolean).join(", ");
+}
