@@ -92,4 +92,265 @@ export const styleguideContent = {
     partnersIntro:
       "Candidate list from src/config/partners.ts. These are text wordmark placeholders, not official logos; replace them with official files, used with permission. Levels are TODO until confirmed.",
   },
+
+  /** Sample content for the component library demos (not real Bluedge data). */
+  components: {
+    sampleNote: "Sample content for review only; real copy comes from the content layer.",
+    buttons: {
+      title: "Button",
+      primary: "Talk to an Engineer",
+      secondary: "Explore Services",
+      ghostLight: "View case study",
+      sizes: { sm: "Small", md: "Medium", lg: "Large" },
+      disabled: "Disabled",
+    },
+    eyebrowBadge: {
+      title: "Eyebrow and Badge",
+      eyebrow: "Managed services",
+      badges: { neutral: "Network", navy: "99.98% uptime", accent: "New", outline: "Whitepaper" },
+    },
+    sectionHeading: {
+      title: "SectionHeading",
+      eyebrow: "What we do",
+      before: "What we're",
+      highlight: "good",
+      after: "at?",
+      lead: "Design, deployment and 24/7 support across networks, security, cloud and software.",
+      centeredEyebrow: "How we deliver",
+      centeredBefore: "Five steps from",
+      centeredHighlight: "first call",
+      centeredAfter: "to full coverage",
+    },
+    section: {
+      title: "Section variants",
+      white: "white",
+      ice: "ice",
+      navy: "navy (gradient)",
+      image: "image (photo + overlay from md up; navy gradient on mobile)",
+      imageEyebrow: "24/7 operations",
+      imageBefore: "When failure",
+      imageHighlight: "isn't",
+      imageAfter: "an option",
+    },
+    services: {
+      title: "ServiceCard + Carousel",
+      label: "Services",
+      items: [
+        {
+          slug: "network",
+          title: "Network & Connectivity",
+          text: "Campus, data centre and SD-WAN networks designed for real workloads, with multi-vendor support.",
+        },
+        {
+          slug: "compute",
+          title: "Compute & Data Center",
+          text: "Servers, virtualization and hyperconverged infrastructure sized and built for your applications.",
+        },
+        {
+          slug: "security",
+          title: "Cybersecurity",
+          text: "Next-generation firewalls, EDR/XDR and zero-trust access, designed and run by certified engineers.",
+        },
+        {
+          slug: "managed",
+          title: "Managed Services (NOC/SOC)",
+          text: "24/7 monitoring, detection and response with clear SLAs and monthly reporting.",
+        },
+        {
+          slug: "cloud",
+          title: "Cloud & Virtualization",
+          text: "Private, public and hybrid cloud platforms with migration, governance and cost control.",
+        },
+        {
+          slug: "storage",
+          title: "Storage & Backup",
+          text: "Enterprise storage, immutable backups and disaster recovery you have actually tested.",
+        },
+      ],
+    },
+    stats: {
+      title: "StatCard + AnimatedCounter",
+      items: [
+        {
+          value: 99.98,
+          decimals: 2,
+          suffix: "%",
+          label: "Uptime delivered",
+          description: "Across monitored client sites",
+        },
+        { value: 24, suffix: "/7", label: "NOC & SOC coverage" },
+        { value: 42, suffix: "%", label: "Lower MTTR" },
+        { value: 2000, suffix: "+", label: "Users protected" },
+      ],
+    },
+    steps: {
+      title: "StepCard",
+      items: [
+        { title: "Understand", text: "We map your environment, risks and business priorities." },
+        { title: "Design", text: "A vendor-neutral architecture with a clear bill of materials." },
+        { title: "Deliver", text: "Certified engineers deploy, test and document everything." },
+        { title: "Operate", text: "24/7 monitoring and support against agreed SLAs." },
+        { title: "Improve", text: "Quarterly reviews turn incidents into improvements." },
+      ],
+    },
+    caseStudies: {
+      title: "CaseStudyCard",
+      items: [
+        {
+          image: "case-1",
+          stat: { value: "99.98%", label: "uptime" },
+          tag: "Oil & Gas",
+          title: "Multi-site network monitoring",
+          excerpt:
+            "Unified monitoring across remote sites cut repeat incidents and kept operations online for 18 months.",
+        },
+        {
+          image: "case-2",
+          stat: { value: "6 wks", label: "to live SOC" },
+          tag: "Enterprise",
+          title: "Managed SOC for 2,000+ users",
+          excerpt:
+            "A fully staffed SOC went live in six weeks, with a sharp drop in unhandled alerts.",
+        },
+        {
+          image: "case-3",
+          stat: { value: "0", label: "unplanned outages" },
+          tag: "Government",
+          title: "Data centre modernisation",
+          excerpt:
+            "A phased refresh of compute and storage with zero unplanned downtime during cutover.",
+        },
+      ],
+    },
+    industries: {
+      title: "IndustryCard",
+      items: [
+        {
+          slug: "banking",
+          image: "ind-banking",
+          name: "Banking & Finance",
+          text: "Secure, compliant infrastructure for branches, data centres and digital channels.",
+        },
+        {
+          slug: "telecom",
+          image: "ind-telecom",
+          name: "Telecom",
+          text: "Carrier-grade networks and 24/7 operations for always-on services.",
+        },
+        {
+          slug: "healthcare",
+          name: "Healthcare",
+          text: "Reliable clinical systems and protected patient data.",
+        },
+      ],
+    },
+    products: {
+      title: "ProductCard",
+      items: [
+        {
+          image: "svc-network",
+          brand: "cisco",
+          name: "Campus access switches",
+          text: "Stackable access and core switching for enterprise campuses.",
+        },
+        {
+          image: "svc-compute",
+          brand: "dell-technologies",
+          name: "Rack servers",
+          text: "General-purpose and GPU-ready rack servers for virtualization.",
+        },
+        {
+          image: "svc-storage",
+          brand: "veeam",
+          name: "Backup & replication",
+          text: "Image-based backup with immutable copies and fast recovery.",
+        },
+      ],
+    },
+    team: {
+      title: "TeamCard",
+      items: [
+        { name: "Team member", role: "Head of Engineering", linkedin: "https://www.linkedin.com/" },
+        { name: "Team member", role: "SOC Lead" },
+        { name: "Team member", role: "Network Architect" },
+      ],
+    },
+    testimonials: {
+      title: "TestimonialCard",
+      items: [
+        {
+          quote:
+            "Weekend cutovers became boring, which is exactly what we wanted. The team planned every step and picked up the phone at 3 a.m.",
+          name: "Head of IT Infrastructure",
+          role: "Sample quote",
+          company: "Tier-1 bank",
+        },
+        {
+          quote:
+            "One partner for network, security and support means one escalation path and far fewer surprises.",
+          name: "CIO",
+          role: "Sample quote",
+          company: "Telecom operator",
+        },
+      ],
+    },
+    logos: {
+      title: "LogoTile + Marquee",
+      marqueeLabel: "Technology partners",
+      note: "Hover or focus pauses the marquee; with reduced motion it becomes a static wrapped row.",
+    },
+    faq: {
+      title: "Accordion",
+      items: [
+        {
+          id: "existing",
+          question: "Can you manage platforms you didn't deploy?",
+          answer:
+            "Yes. We start with an assessment and documentation pass, then take over monitoring and support.",
+        },
+        {
+          id: "managed-vs-project",
+          question: "What is the difference between managed and project services?",
+          answer:
+            "Projects have a defined scope and end date; managed services are ongoing operations against agreed SLAs.",
+        },
+        {
+          id: "vendors",
+          question: "Are you tied to one vendor?",
+          answer:
+            "No. We are multi-vendor by design and recommend what fits your requirements and budget.",
+        },
+      ],
+    },
+    tabsChips: {
+      title: "Tabs and FilterChips",
+      tabsLabel: "Service areas",
+      tabs: [
+        { value: "network", label: "Network", content: "Campus, data centre, SD-WAN and Wi-Fi." },
+        {
+          value: "security",
+          label: "Security",
+          content: "Firewalls, EDR/XDR, zero trust and VAPT.",
+        },
+        { value: "cloud", label: "Cloud", content: "Private, public and hybrid cloud platforms." },
+        { value: "software", label: "Software", content: "Web, mobile, APIs and modernisation." },
+      ],
+      chipsLabel: "Filter case studies by industry",
+      chips: [
+        { value: "all", label: "All", count: 12 },
+        { value: "banking", label: "Banking", count: 4 },
+        { value: "telecom", label: "Telecom", count: 3 },
+        { value: "government", label: "Government", count: 3 },
+        { value: "enterprise", label: "Enterprise", count: 2 },
+      ],
+    },
+    breadcrumbs: {
+      title: "Breadcrumbs",
+      items: [{ label: "Services", href: "/services" }, { label: "Cybersecurity" }],
+    },
+    fadeIn: {
+      title: "FadeIn",
+      note: "The step cards fade up as they scroll into view (once). No effect with reduced motion, and content stays visible without JavaScript.",
+    },
+  },
 };

@@ -106,3 +106,17 @@ The full pair table is rendered live at `/styleguide`.
 - **Placeholders:** Unsplash photos (free licence) for now. `npm run images:check` requests every URL and writes failing slots to `src/config/image-fallbacks.json`, which switches them to the local branded SVGs. `npm run images:placeholders` regenerates those SVGs and the partner wordmarks; run it after adding a slot or partner.
 - **Partners:** `src/config/partners.ts` is a candidate list (levels are TODO). The files in `public/images/partners/` are text wordmark placeholders. Official logos must replace them, obtained from the vendor and used with permission.
 - Don't run `npm run build` while `npm run dev` is running: both write to `.next`, and the dev server breaks.
+
+## Components
+
+All components are shown at `/styleguide`. Use them; don't restyle raw elements in pages.
+
+- **UI (`src/components/ui`)**: `Button` (primary / secondary / ghost-light; sm / md / lg; `arrow`; renders a `Link` when given `href`), `Eyebrow` (plain / pill), `Badge`, `SectionHeading` + `Highlight`, `Section` (white / ice / navy / image), `ResponsiveImage`, `Carousel`, `Marquee`, `AnimatedCounter`, `FadeIn`, `Accordion`, `Tabs`, `FilterChips`, `Breadcrumbs`.
+- **Cards (`src/components/cards`)**: `ServiceCard`, `StatCard`, `StepCard`, `CaseStudyCard`, `IndustryCard`, `ProductCard`, `TeamCard`, `TestimonialCard`, `LogoTile`. Clickable cards use the stretched-link pattern from `card-styles.ts`: one tab stop, the whole card is clickable, and the focus ring sits on the card.
+- **Tone:** dark surfaces set `data-tone="dark"` (`Section` does this for navy and image) and cards reset with `data-tone="light"`. Style dark-surface variants with the `on-dark:` variant (e.g. `text-brand-600 on-dark:text-accent-400`), never by passing a "dark" prop down.
+- **Highlight colour:** `<Highlight>` is brand-600 on light and accent-400 on dark. This intentionally differs from "always accent-400", because accent-400 fails contrast on white/ice (see Brand rules).
+- **Client components** are limited to `Carousel`, `AnimatedCounter`, `FadeIn`, `Accordion`, `Tabs` and `FilterChips`. `Marquee` is pure CSS.
+- **Motion:** everything respects `prefers-reduced-motion`. `FadeIn` and `AnimatedCounter` leave content visible and correct without JavaScript.
+- **UI microcopy** (Learn more, Request quote, aria labels) lives in `src/content/ui.ts`.
+- **`cn()`** uses a `tailwind-merge` config that knows our custom tokens (`text-h2`, `rounded-card`, `shadow-card`…). When adding a new `@theme` font size, radius or shadow, register it in `src/lib/utils.ts`, or `cn()` will silently drop it.
+- **Route-private folders** (`src/app/<route>/_sections/`) are allowed for pieces used by one route only, such as the styleguide showcase.

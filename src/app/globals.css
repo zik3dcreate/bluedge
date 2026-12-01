@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tone-aware styling. Dark surfaces (navy band, image sections) set
+   data-tone="dark"; light surfaces inside them (cards) reset with
+   data-tone="light". Use `on-dark:` for the dark-surface style, e.g.
+   `text-brand-600 on-dark:text-accent-400`. */
+@custom-variant on-dark (&:where([data-tone="dark"], [data-tone="dark"] *):not(:where([data-tone="dark"] [data-tone="light"], [data-tone="dark"] [data-tone="light"] *)));
+
 /* ==========================================================================
    Bluedge design tokens (source of truth). Documented in CLAUDE.md
    "Brand rules"; hex values mirrored in src/config/tokens.ts for /styleguide.
@@ -72,6 +78,14 @@
 
   /* Layout */
   --container-site: 80rem; /* 1280px content width */
+
+  /* Motion */
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Fonts are injected by next/font in src/app/layout.tsx */

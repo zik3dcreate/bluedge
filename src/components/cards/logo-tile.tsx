@@ -1,0 +1,44 @@
+import Image from "next/image";
+import type { Partner } from "@/config/partners";
+import { uiCopy } from "@/content/ui";
+import { cn } from "@/lib/utils";
+
+type LogoTileProps = {
+  partner: Pick<Partner, "name" | "logo">;
+  /** Optional link (e.g. partner detail). */
+  href?: string;
+  /** "tile": bordered white box (grids). "bare": logo only (marquee). */
+  variant?: "tile" | "bare";
+  className?: string;
+};
+
+/** Partner/client logo with alt text. Height 32px mobile / 40px desktop (image plan). */
+export function LogoTile({ partner, href, variant = "tile", className }: LogoTileProps) {
+  const img = (
+    <Image
+      src={partner.logo}
+      alt={uiCopy.logoAlt(partner.name)}
+      width={160}
+      height={40}
+      unoptimized
+      className="h-8 w-auto max-w-full object-contain md:h-10"
+    />
+  );
+  const classes = cn(
+    "flex items-center justify-center opacity-80 transition-opacity hover:opacity-100",
+    variant === "tile" && "h-20 rounded-card border bg-white px-5 md:h-24",
+    variant === "bare" && "h-14 px-2",
+    href &&
+      "focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
+    className,
+  );
+  return href ? (
+    <a href={href} className={classes}>
+      {img}
+    </a>
+  ) : (
+    <div data-tone="light" className={classes}>
+      {img}
+    </div>
+  );
+}

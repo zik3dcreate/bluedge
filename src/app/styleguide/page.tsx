@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { ServiceCard } from "@/components/cards/service-card";
+import { ComponentsShowcase } from "./_sections/components-showcase";
 import { styleguideContent as c } from "@/content/styleguide";
 import { breakpoints, colors } from "@/config/tokens";
 import { images, type ImageCrop } from "@/config/images";
@@ -55,10 +57,6 @@ function CropPreview({ crop, alt, label }: { crop: ImageCrop; alt: string; label
     </figure>
   );
 }
-
-/* Visual previews only; real Button component arrives in prompt 4. */
-const btn =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-button px-6 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export default function StyleguidePage() {
   return (
@@ -221,61 +219,17 @@ export default function StyleguidePage() {
         </div>
       </section>
 
-      {/* Buttons */}
-      <section className="bg-ice-50 section-y">
-        <div className="container-site">
-          <SectionTitle>Buttons</SectionTitle>
-          <p className="mb-6 text-sm text-slate-600">{c.buttons.note}</p>
-          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <a href="#" className={cn(btn, "bg-accent-400 text-navy-900 hover:bg-brand-500")}>
-              {c.buttons.primary} <ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a
-              href="#"
-              className={cn(
-                btn,
-                "border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white",
-              )}
-            >
-              {c.buttons.secondary}
-            </a>
-          </div>
-          <div className="mt-6 flex flex-col gap-4 rounded-card bg-navy-band p-6 sm:flex-row sm:flex-wrap sm:p-8">
-            <a href="#" className={cn(btn, "bg-accent-400 text-navy-900 hover:bg-white")}>
-              {c.buttons.primary} <ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a
-              href="#"
-              className={cn(
-                btn,
-                "border-2 border-white text-white hover:bg-white hover:text-navy-700",
-              )}
-            >
-              {c.buttons.ghostLight}
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* Card, form, radii, shadow */}
       <section className="section-y">
         <div className="container-site">
           <SectionTitle>Card, input and layout tokens</SectionTitle>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <article className="flex flex-col gap-4 rounded-card border bg-white p-6 shadow-card sm:p-8">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-ice-50 text-brand-600">
-                <ShieldCheck className="size-6" aria-hidden />
-              </span>
-              <p className="eyebrow text-brand-600">{c.card.eyebrow}</p>
-              <h3 className="text-h3">{c.card.title}</h3>
-              <p className="text-slate-600">{c.card.text}</p>
-              <a
-                href="#"
-                className="mt-auto inline-flex items-center gap-1 font-semibold text-brand-600 hover:underline"
-              >
-                {c.card.link} <ArrowRight className="size-4" aria-hidden />
-              </a>
-            </article>
+            <ServiceCard
+              icon={ShieldCheck}
+              title={c.card.title}
+              text={c.card.text}
+              href="/services/cybersecurity"
+            />
 
             <div className="space-y-2">
               <label htmlFor="sg-email" className="text-sm font-semibold">
@@ -308,6 +262,8 @@ export default function StyleguidePage() {
           </div>
         </div>
       </section>
+
+      <ComponentsShowcase />
 
       {/* ResponsiveImage demo */}
       <section className="bg-ice-50 section-y">
