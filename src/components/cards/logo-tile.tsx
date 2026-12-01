@@ -9,17 +9,24 @@ type LogoTileProps = {
   href?: string;
   /** "tile": bordered white box (grids). "bare": logo only (marquee). */
   variant?: "tile" | "bare";
+  /**
+   * Defaults to "eager" for "bare" (marquee: logos move into view by CSS
+   * transform, which lazy-loading doesn't reliably detect, leaving gaps)
+   * and "lazy" for "tile". Logo SVGs are tiny, so eager costs little.
+   */
+  loading?: "lazy" | "eager";
   className?: string;
 };
 
 /** Partner/client logo with alt text. Height 32px mobile / 40px desktop (image plan). */
-export function LogoTile({ partner, href, variant = "tile", className }: LogoTileProps) {
+export function LogoTile({ partner, href, variant = "tile", loading, className }: LogoTileProps) {
   const img = (
     <Image
       src={partner.logo}
       alt={uiCopy.logoAlt(partner.name)}
       width={160}
       height={40}
+      loading={loading ?? (variant === "bare" ? "eager" : "lazy")}
       unoptimized
       className="h-8 w-auto max-w-full object-contain md:h-10"
     />
