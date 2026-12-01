@@ -47,10 +47,53 @@ Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format`
 
 ## Brand rules
 
-_To be filled in build prompt 2 (design tokens, fonts and theme)._ Direction from the structure doc, until then:
+Tokens live in `src/app/globals.css` (`@theme`). Review them at **`/styleguide`** (noindex). Keep Bluedge's blue identity; never use Inara's orange. **No raw hex colours or px font sizes in components**: always use the token utilities below. (`src/config/tokens.ts` mirrors the hexes for the styleguide only; keep it in sync.)
 
-- Primary CTA "Talk to an Engineer"; secondary CTA "Explore Services"
-- Signature style: every H2 uses two colours, with one word in light blue
-- Colours (approximate): navy `#0B0B8A`, gradient `#060640 → #0B0B8A`, accent blue `#5AA8F2`, logo blue `#1E9BE9`, ice `#F2F7FF`
-- Fonts: heavy geometric sans for headings (Plus Jakarta Sans 800 as free fallback), Inter for body
-- Motion: subtle
+### Colours
+
+| Token      | Hex       | Utility          | Use                                                                          |
+| ---------- | --------- | ---------------- | ---------------------------------------------------------------------------- |
+| navy-900   | `#060640` | `bg-navy-900`    | Darkest navy, gradient start, label text on accent pills                     |
+| navy-700   | `#0B0B8A` | `text-navy-700`  | Primary text and headlines (default `foreground`)                            |
+| brand-500  | `#1E9BE9` | `text-brand-500` | Logo blue; links and accents **on dark** only                                |
+| brand-600  | `#1674AF` | `text-brand-600` | AA-safe blue for links, highlight words, eyebrows and icons **on white/ice** |
+| accent-400 | `#5AA8F2` | `bg-accent-400`  | CTA pill fill; highlight words, eyebrows and icons **on dark**               |
+| ice-50     | `#F2F7FF` | `bg-ice-50`      | Alternate section background; muted text on navy                             |
+| slate-600  | `#4A5568` | `text-slate-600` | Secondary text **on light** only                                             |
+| white      | `#FFFFFF` | `bg-white`       | Page background; text on navy                                                |
+
+Gradients: `bg-navy-band` (135deg, `#060640 → #0B0B8A`) for dark bands; `bg-image-overlay` (90deg, navy-900 at 85% → 55% → 20%) over photos with text.
+
+shadcn semantic tokens map to these: `primary` = accent-400 (with navy-900 foreground), `foreground` = navy-700, `muted`/`secondary`/`accent` = ice-50, `muted-foreground` = slate-600, `ring` = brand-500. The site is light-only (no dark theme).
+
+### Contrast (WCAG AA): rules that follow from the check
+
+- ✗ **accent-400 on white/ice fails even for large text** (2.52 / 2.35:1). On light backgrounds the two-tone H2 highlight, eyebrows and icons use **brand-600**; accent-400 is for dark backgrounds and CTA fills.
+- ✗ brand-500 on white (3.03:1) is large-text/UI only; on ice it fails (2.82:1). Links on light backgrounds use **brand-600** (5.06 / 4.70:1).
+- ✗ White text on an accent-400 pill fails (2.52:1). CTA pills use **navy-900 text** (7.51:1).
+- ✗ slate-600 on navy fails (1.95:1). Secondary text on navy uses **ice-50** (13.66:1).
+- ✓ navy-700 on white/ice, slate-600 on white/ice, white/ice-50/accent-400/brand-500 on navy all pass AA.
+
+The full pair table is rendered live at `/styleguide`.
+
+### Typography (next/font, in `src/app/layout.tsx`)
+
+- Headings: **Plus Jakarta Sans** 700/800 (`font-heading`), tracking −0.02em, line-height 1.05. `h1`–`h4` get these by default.
+- Body/UI: **Inter** 400/500/600 (`font-sans`, default), 16px/1.6 (`text-body`); lead paragraphs 18px/1.6 (`text-lead`).
+- Fluid sizes (clamp, 375 → 1440px): `text-display` 44→96px (hero, 800) · `text-h2` 32→48px (800) · `text-h3` 20→24px (700).
+- Eyebrow: `eyebrow` utility (12→13px, uppercase, 0.15em, 600) + colour `text-accent-400` on dark / `text-brand-600` on light.
+- Signature: every H2 is two-tone, with one word highlighted (brand-600 on light, accent-400 on dark).
+
+### Layout
+
+- Breakpoints: `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280 · `2xl` 1440.
+- `container-site`: 1280px content width, side padding 20px (mobile) / 32px (≥768) / 48px (≥1024), via the `--gutter` variable.
+- `section-y`: section vertical padding 64px (mobile) / 96px (≥1024).
+- Radii: `rounded-card` 20px · `rounded-button` pill · `rounded-input` 12px.
+- Shadow: `shadow-card` (the one soft card shadow).
+
+### Voice and motion
+
+- Primary CTA "Talk to an Engineer"; secondary CTA "Explore Services".
+- Imagery: blue-toned photos of data centres and networks, circuit-chip line motif, real team photos.
+- Motion: subtle; always respect `prefers-reduced-motion`.
