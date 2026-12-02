@@ -104,8 +104,8 @@ export function ResponsiveImage({
       <picture>
         <source media={DESKTOP_MEDIA} srcSet={desktopSrcSet ?? desktop.src} />
         <source srcSet={mobileSrcSet ?? mobile.src} />
-        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from imgProps */}
         {/* getImageProps drops `priority`, so set loading/fetchPriority ourselves. */}
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from imgProps */}
         <img
           {...imgProps}
           loading={priority ? "eager" : "lazy"}
