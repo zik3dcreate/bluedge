@@ -12,11 +12,15 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { slotDefinitions } from "../src/config/images";
+import { clients } from "../src/config/clients";
 import { partners } from "../src/config/partners";
+import { technologies } from "../src/config/technologies";
 
 const ROOT = join(__dirname, "..");
 const PLACEHOLDER_DIR = join(ROOT, "public/images/placeholders");
 const PARTNER_DIR = join(ROOT, "public/images/partners");
+const TECH_DIR = join(ROOT, "public/images/tech");
+const CLIENT_DIR = join(ROOT, "public/images/clients");
 
 const NAVY_900 = "#060640";
 const NAVY_700 = "#0B0B8A";
@@ -92,6 +96,8 @@ function wordmarkSvg(name: string): string {
 
 mkdirSync(PLACEHOLDER_DIR, { recursive: true });
 mkdirSync(PARTNER_DIR, { recursive: true });
+mkdirSync(TECH_DIR, { recursive: true });
+mkdirSync(CLIENT_DIR, { recursive: true });
 
 let count = 0;
 for (const [id, def] of Object.entries(slotDefinitions)) {
@@ -110,4 +116,15 @@ for (const p of partners) {
   writeFileSync(join(PARTNER_DIR, `${p.slug}.svg`), wordmarkSvg(p.name));
 }
 
-console.log(`Wrote ${count} slot placeholders and ${partners.length} partner wordmarks.`);
+for (const t of technologies) {
+  writeFileSync(join(TECH_DIR, `${t.slug}.svg`), wordmarkSvg(t.name));
+}
+
+// Anonymous client placeholders: never show real client names without permission.
+clients.forEach((c, i) => {
+  writeFileSync(join(CLIENT_DIR, `${c.slug}.svg`), wordmarkSvg(`CLIENT LOGO ${i + 1}`));
+});
+
+console.log(
+  `Wrote ${count} slot placeholders, ${partners.length} partner, ${technologies.length} tech and ${clients.length} client wordmarks.`,
+);

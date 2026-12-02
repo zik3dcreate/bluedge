@@ -55,3 +55,22 @@ export function SectionHeading({
     </div>
   );
 }
+
+/** Builds a two-tone headline from content parts: "before <Highlight> after". */
+export function TwoTone({
+  before,
+  highlight,
+  after,
+}: {
+  before?: string;
+  highlight: string;
+  after?: string;
+}) {
+  return (
+    <>
+      {before && `${before} `}
+      <Highlight>{highlight}</Highlight>
+      {after && ` ${after}`}
+    </>
+  );
+}

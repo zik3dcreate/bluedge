@@ -1,0 +1,170 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleCheck, Send } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Field, SelectInput, TextArea, TextInput, fieldAria } from "@/components/forms/field";
+import { contactFormContent as c } from "@/content/contact-form";
+import { contactSchema, type ContactInput, type ContactValues } from "@/lib/validation/contact";
+import { cn } from "@/lib/utils";
+
+type ContactFormProps = {
+  /** Unique prefix so the form can appear twice on a page without id clashes. */
+  idPrefix?: string;
+  className?: string;
+};
+
+/**
+ * Contact form UI with client-side validation (react-hook-form + zod).
+ * ⚠ Preview: submitting validates and shows a notice; nothing is sent.
+ * The server action, email, spam protection and storage arrive in prompt 15.
+ */
+export function ContactForm({ idPrefix = "contact", className }: ContactFormProps) {
+  const [previewSubmitted, setPreviewSubmitted] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactInput, unknown, ContactValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", phone: "", company: "", service: "", message: "" },
+    mode: "onTouched",
+  });
+
+  const id = (name: string) => `${idPrefix}-${name}`;
+  const f = c.fields;
+
+  const onSubmit = async () => {
+    // TODO (prompt 15): send to the server action.
+    setPreviewSubmitted(true);
+  };
+
+  return (
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+      aria-labelledby={id("title")}
+      data-tone="light"
+      className={cn("rounded-card border bg-white p-6 shadow-card sm:p-8", className)}
+    >
+      <h3 id={id("title")} className="mb-6 text-h3">
+        {c.title}
+      </h3>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id={id("name")} label={f.name.label} error={errors.name?.message}>
+          <TextInput
+            {...register("name")}
+            {...fieldAria(id("name"), errors.name?.message)}
+            placeholder={f.name.placeholder}
+            autoComplete={f.name.autoComplete}
+          />
+        </Field>
+        <Field id={id("email")} label={f.email.label} error={errors.email?.message}>
+          <TextInput
+            type="email"
+            inputMode="email"
+            {...register("email")}
+            {...fieldAria(id("email"), errors.email?.message)}
+            placeholder={f.email.placeholder}
+            autoComplete={f.email.autoComplete}
+          />
+        </Field>
+        <Field
+          id={id("phone")}
+          label={f.phone.label}
+          optionalLabel={c.optional}
+          error={errors.phone?.message}
+        >
+          <TextInput
+            type="tel"
+            inputMode="tel"
+            {...register("phone")}
+            {...fieldAria(id("phone"), errors.phone?.message)}
+            placeholder={f.phone.placeholder}
+            autoComplete={f.phone.autoComplete}
+          />
+        </Field>
+        <Field id={id("company")} label={f.company.label} optionalLabel={c.optional}>
+          <TextInput
+            {...register("company")}
+            {...fieldAria(id("company"))}
+            placeholder={f.company.placeholder}
+            autoComplete={f.company.autoComplete}
+          />
+        </Field>
+        <Field
+          id={id("service")}
+          label={f.service.label}
+          error={errors.service?.message}
+          className="sm:col-span-2"
+        >
+          <SelectInput
+            {...register("service")}
+            {...fieldAria(id("service"), errors.service?.message)}
+          >
+            <option value="">{f.service.placeholder}</option>
+            {c.serviceOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </SelectInput>
+        </Field>
+        <Field
+          id={id("message")}
+          label={f.message.label}
+          error={errors.message?.message}
+          className="sm:col-span-2"
+        >
+          <TextArea
+            rows={5}
+            {...register("message")}
+            {...fieldAria(id("message"), errors.message?.message)}
+            placeholder={f.message.placeholder}
+          />
+        </Field>
+
+        <div className="flex flex-col gap-2 sm:col-span-2">
+          <label htmlFor={id("consent")} className="flex items-start gap-3 text-sm text-slate-600">
+            <input
+              type="checkbox"
+              {...register("consent")}
+              {...fieldAria(id("consent"), errors.consent?.message)}
+              className="mt-0.5 size-5 shrink-0 rounded accent-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            />
+            <span>
+              {f.consent.label}{" "}
+              <Link href="/privacy-policy" className="font-semibold text-brand-600 underline">
+                {f.consent.privacyLink}
+              </Link>
+              .
+            </span>
+          </label>
+          {errors.consent?.message && (
+            <p id={`${id("consent")}-error`} className="text-sm font-medium text-destructive">
+              {errors.consent.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <Button type="submit" size="lg" disabled={isSubmitting} className="mt-6 w-full sm:w-auto">
+        <Send aria-hidden className="size-4" />
+        {isSubmitting ? c.submitting : c.submit}
+      </Button>
+
+      <div role="status" aria-live="polite">
+        {previewSubmitted && (
+          <p className="mt-5 flex gap-3 rounded-input bg-ice-50 p-4 text-sm text-navy-700">
+            <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
+            {c.previewNotice}
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}

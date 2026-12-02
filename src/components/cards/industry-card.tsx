@@ -34,7 +34,7 @@ export function IndustryCard({
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <span
           className={cn(
-            "mb-4 flex size-11 items-center justify-center rounded-xl bg-navy-700 text-accent-400",
+            "relative z-10 mb-4 flex size-11 items-center justify-center rounded-xl bg-navy-700 text-accent-400",
             image && "-mt-12 ring-4 ring-white",
           )}
         >

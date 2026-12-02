@@ -148,3 +148,11 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **`PartnerMarquee`:** each brand is listed once (the loop copy is hidden from screen readers and inert), greyscale until hover, and the logo alt text is the brand name.
 - The hero stat ("24/7") and the "Certified partners" caption are placeholders: confirm them before launch.
 - `next/image`'s `getImageProps` ignores `priority`, so `ResponsiveImage` sets `loading`/`fetchPriority` itself. Only `usage="hero"` loads eagerly with high priority.
+
+### Homepage sections (prompt 8)
+
+- Order: Hero, PartnerMarquee, Services (white), Stats (navy), Process (ice), Tech stack (white), Industries (navy), Case studies (white), Testimonials + clients (ice), CTA panel (white with an inset navy panel), Contact (ice). Every section's content is wrapped in `FadeIn`.
+- **`Carousel staticFrom="md" | "lg"`:** a swipe carousel below that breakpoint and a wrapping grid above it, with the controls hidden. Use it instead of rendering a grid and a carousel separately.
+- **Placeholders to replace before launch:** the stats band figures, case studies, testimonials, client logos (`src/config/clients.ts`; only use real ones with the client's permission) and the software stack (`src/config/technologies.ts`). Each is marked in its content file.
+- **Contact form** (`src/components/forms/contact-form.tsx`): react-hook-form with the zod schema in `src/lib/validation/contact.ts`. Submitting currently validates and shows a preview notice; nothing is sent until prompt 15. Reuse the schema on the server.
+- **Checks:** run `npx next lint` as well as `npm run lint`; `next build` runs Next's lint, which catches things the plain ESLint run misses.

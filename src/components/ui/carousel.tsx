@@ -14,8 +14,20 @@ type CarouselProps = {
    * 2 per view on md, 3 per view on lg.
    */
   slideClassName?: string;
+  /**
+   * From this breakpoint up, stop being a carousel: slides wrap into a grid
+   * (size them with slideClassName) and the dots/arrows are hidden.
+   */
+  staticFrom?: "md" | "lg";
   className?: string;
 };
+
+/* Static class strings so Tailwind can see them. */
+const STATIC_TRACK = {
+  md: "md:flex-wrap md:overflow-visible md:snap-none",
+  lg: "lg:flex-wrap lg:overflow-visible lg:snap-none",
+} as const;
+const STATIC_CONTROLS = { md: "md:hidden", lg: "lg:hidden" } as const;
 
 /**
  * Scroll-snap carousel: native swipe on touch, arrow buttons on md+,
@@ -27,6 +39,7 @@ export function Carousel({
   children,
   label,
   slideClassName = "basis-[85%] sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]",
+  staticFrom,
   className,
 }: CarouselProps) {
   const slides = Children.toArray(children);
@@ -97,7 +110,10 @@ export function Carousel({
         ref={trackRef}
         tabIndex={0}
         aria-label={label}
-        className="-mx-1 no-scrollbar flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:gap-6"
+        className={cn(
+          "-mx-1 no-scrollbar flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:gap-6",
+          staticFrom && STATIC_TRACK[staticFrom],
+        )}
       >
         {slides.map((slide, i) => (
           <li
@@ -112,7 +128,12 @@ export function Carousel({
         ))}
       </ul>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
+      <div
+        className={cn(
+          "mt-6 flex items-center justify-between gap-4",
+          staticFrom && STATIC_CONTROLS[staticFrom],
+        )}
+      >
         {/* Dots: mobile only */}
         <div className="flex flex-wrap gap-1 md:hidden">
           {slides.map((_, i) => (
