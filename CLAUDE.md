@@ -214,3 +214,8 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 - `npm test` runs Vitest (`vitest.config.ts`, tests in `tests/`). The config stubs `server-only` with a small plugin (aliases don't intercept it under Vite 8) and compiles JSX through oxc (Next's tsconfig uses `jsx: preserve`).
 - **Before committing, run:** `npm run content:check`, `npm test`, `npm run spell`, `npx tsc --noEmit`, `npx next lint`.
+
+## 404 page
+
+- `src/app/not-found.tsx` is the branded 404, rendered inside the site layout, with copy in `src/content/not-found.ts`. It sets `robots: noindex, follow` explicitly so it doesn't inherit the root layout's "index, follow". Next's default 404 must not be used: it turns black in dark mode, which made our navy headings unreadable.
+- Product gallery slides and thumbnails use a fixed 4:3 frame and images rendered with `fill`, so mixed image ratios never leave gaps.

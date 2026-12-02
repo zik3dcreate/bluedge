@@ -109,11 +109,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 key={`${s}-${i}`}
                 slot={s}
                 usage={i === 0 ? "hero" : "half"}
+                fill
                 alt={i === 0 ? undefined : ""}
               />
             ))}
             thumbs={product.gallery.map((s, i) => (
-              <ResponsiveImage key={`${s}-t${i}`} slot={s} usage="thumb" alt="" />
+              <ResponsiveImage key={`${s}-t${i}`} slot={s} usage="thumb" fill alt="" />
             ))}
           />
 

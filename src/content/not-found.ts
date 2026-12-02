@@ -1,0 +1,24 @@
+/** Copy for the 404 page (src/app/not-found.tsx). */
+export const notFoundContent = {
+  meta: { title: "Page not found" },
+  eyebrow: "Error 404",
+  titleBefore: "We can't find",
+  titleHighlight: "that page",
+  lead: "The link may be broken or the page may have moved. Try one of these instead, or get in touch and we'll point you in the right direction.",
+  homeCta: "Back to home",
+  contactCta: "Contact us",
+  linksTitle: "Popular pages",
+  links: [
+    {
+      label: "Services",
+      href: "/services",
+      text: "Network, security, cloud, managed services and more",
+    },
+    { label: "Products", href: "/products", text: "Hardware and software from leading vendors" },
+    {
+      label: "Managed Services (NOC/SOC)",
+      href: "/services/managed-services",
+      text: "24/7 monitoring and response",
+    },
+  ],
+};

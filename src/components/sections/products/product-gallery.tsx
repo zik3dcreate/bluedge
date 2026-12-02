@@ -16,6 +16,8 @@ type ProductGalleryProps = {
 /**
  * One scroll-snap track for every screen size: swipe on mobile (with dots),
  * thumbnail buttons on md+ that scroll the same track. No duplicated images.
+ * Every slide and thumbnail has the same 4:3 frame (pass images with `fill`),
+ * so mixed image ratios never leave gaps.
  */
 export function ProductGallery({ slides, thumbs, label, thumbLabels }: ProductGalleryProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -50,7 +52,7 @@ export function ProductGallery({ slides, thumbs, label, thumbLabels }: ProductGa
             role="group"
             aria-roledescription="slide"
             aria-label={thumbLabels[i]}
-            className="w-full shrink-0 snap-center"
+            className="relative aspect-[4/3] w-full shrink-0 snap-center"
           >
             {slide}
           </div>
@@ -88,7 +90,7 @@ export function ProductGallery({ slides, thumbs, label, thumbLabels }: ProductGa
             aria-pressed={i === active}
             onClick={() => go(i)}
             className={cn(
-              "overflow-hidden rounded-input ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
+              "relative aspect-[4/3] overflow-hidden rounded-input ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
               i === active ? "ring-brand-500" : "opacity-70 ring-transparent hover:opacity-100",
             )}
           >
