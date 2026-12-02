@@ -15,11 +15,20 @@ type LogoTileProps = {
    * and "lazy" for "tile". Logo SVGs are tiny, so eager costs little.
    */
   loading?: "lazy" | "eager";
+  /** Greyscale until hover/focus, then full colour (partner strips). */
+  greyscale?: boolean;
   className?: string;
 };
 
 /** Partner/client logo with alt text. Height 32px mobile / 40px desktop (image plan). */
-export function LogoTile({ partner, href, variant = "tile", loading, className }: LogoTileProps) {
+export function LogoTile({
+  partner,
+  href,
+  variant = "tile",
+  loading,
+  greyscale = false,
+  className,
+}: LogoTileProps) {
   const img = (
     <Image
       src={partner.logo}
@@ -28,11 +37,15 @@ export function LogoTile({ partner, href, variant = "tile", loading, className }
       height={40}
       loading={loading ?? (variant === "bare" ? "eager" : "lazy")}
       unoptimized
-      className="h-8 w-auto max-w-full object-contain md:h-10"
+      className={cn(
+        "h-8 w-auto max-w-full object-contain md:h-10",
+        greyscale &&
+          "grayscale transition-[filter] duration-300 group-hover/logo:grayscale-0 group-focus-visible/logo:grayscale-0 motion-reduce:transition-none",
+      )}
     />
   );
   const classes = cn(
-    "flex items-center justify-center opacity-80 transition-opacity hover:opacity-100",
+    "group/logo flex items-center justify-center opacity-80 transition-opacity hover:opacity-100",
     variant === "tile" && "h-20 rounded-card border bg-white px-5 md:h-24",
     variant === "bare" && "h-14 px-2",
     href &&

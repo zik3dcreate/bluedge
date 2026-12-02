@@ -21,6 +21,7 @@ import { StatCard } from "@/components/cards/stat-card";
 import { StepCard } from "@/components/cards/step-card";
 import { TeamCard } from "@/components/cards/team-card";
 import { TestimonialCard } from "@/components/cards/testimonial-card";
+import { Hero } from "@/components/sections/home/hero";
 import { Accordion } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -347,6 +348,15 @@ export function ComponentsShowcase() {
           </div>
         </div>
       </Section>
+
+      {/* Homepage hero, rotating variant (h2 here; h1 on the homepage) */}
+      <div className="border-t">
+        <div className="container-site pt-12">
+          <DemoTitle>{c.heroDemo.title}</DemoTitle>
+          <p className="text-sm text-slate-600">{c.heroDemo.note}</p>
+        </div>
+        <Hero rotate headingLevel="h2" />
+      </div>
     </>
   );
 }

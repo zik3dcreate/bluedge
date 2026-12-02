@@ -11,7 +11,8 @@ export const uiCopy = {
   breadcrumb: "Breadcrumb",
   home: "Home",
   linkedinProfile: (name: string) => `${name} on LinkedIn`,
-  logoAlt: (name: string) => `${name} logo`,
+  /** Logo alt text = the brand name (the image is the name). */
+  logoAlt: (name: string) => name,
   filterBy: "Filter by",
   step: (n: number) => `Step ${n}: `,
   skipToContent: "Skip to content",

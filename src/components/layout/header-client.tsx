@@ -13,8 +13,12 @@ import { uiCopy } from "@/content/ui";
 import { setMobileNavOpen } from "@/lib/ui-state";
 import { cn } from "@/lib/utils";
 
-/** Routes whose first section is a dark hero: header starts transparent over it. */
-const OVERLAY_ROUTES = ["/"];
+/**
+ * Routes where the header starts transparent over the first section, with
+ * the tone of that section ("light" = navy text, "dark" = white text).
+ * The page's first section must pad itself by --header-h.
+ */
+const OVERLAY_ROUTES: Record<string, "light" | "dark"> = { "/": "light" };
 const SCROLL_THRESHOLD = 40;
 const HOVER_CLOSE_DELAY = 150;
 
@@ -28,7 +32,8 @@ const isActive = (pathname: string, href: string) =>
 
 export function HeaderClient({ megaMenuFeature }: HeaderClientProps) {
   const pathname = usePathname();
-  const overlay = OVERLAY_ROUTES.includes(pathname);
+  const overlayTone = OVERLAY_ROUTES[pathname];
+  const overlay = overlayTone !== undefined;
 
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -128,7 +133,7 @@ export function HeaderClient({ megaMenuFeature }: HeaderClientProps) {
   return (
     <>
       <header
-        data-tone={solid ? "light" : "dark"}
+        data-tone={solid ? "light" : overlayTone}
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none",
           solid ? "bg-white shadow-card" : "bg-transparent",

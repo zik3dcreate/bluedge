@@ -105,8 +105,11 @@ export function ResponsiveImage({
         <source media={DESKTOP_MEDIA} srcSet={desktopSrcSet ?? desktop.src} />
         <source srcSet={mobileSrcSet ?? mobile.src} />
         {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from imgProps */}
+        {/* getImageProps drops `priority`, so set loading/fetchPriority ourselves. */}
         <img
           {...imgProps}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           className={cn(
             "absolute inset-0 size-full object-cover object-(--op-m) md:object-(--op-d)",
             imgClassName,

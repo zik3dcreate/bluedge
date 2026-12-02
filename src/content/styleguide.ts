@@ -348,6 +348,10 @@ export const styleguideContent = {
       title: "Breadcrumbs",
       items: [{ label: "Services", href: "/services" }, { label: "Cybersecurity" }],
     },
+    heroDemo: {
+      title: "Hero (rotate prop)",
+      note: "Rotates eyebrow, sub-copy and image every 6s; pauses on hover/focus, has a pause button and dots, and does not auto-rotate with reduced motion. The homepage uses the static variant.",
+    },
     fadeIn: {
       title: "FadeIn",
       note: "The step cards fade up as they scroll into view (once). No effect with reduced motion, and content stays visible without JavaScript.",

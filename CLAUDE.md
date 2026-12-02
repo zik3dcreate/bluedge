@@ -124,7 +124,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 ## Header and navigation
 
 - `src/components/layout/site-header.tsx` (server wrapper) renders `header-client.tsx` (client), which includes `mobile-nav.tsx`. Nav items, the 8 services and the mega-menu feature live in `src/content/navigation.ts`.
-- **Header behaviour:** fixed at the top, height `--header-h` (72px mobile, 80px from 1024px). On routes in `OVERLAY_ROUTES` (currently `/`) it starts transparent with white text over the dark hero and turns solid after 40px of scroll. Those pages must start with a dark section that adds `pt-[calc(var(--header-h)+…)]`. All other routes get a solid header and a spacer.
+- **Header behaviour:** fixed at the top, height `--header-h` (72px mobile, 80px from 1024px). Routes in `OVERLAY_ROUTES` start with a transparent header that takes its text tone from the first section (`/` = `"light"`, i.e. navy text over the white hero) and turns solid after 40px of scroll. Those pages must pad their first section with `pt-[calc(var(--header-h)+…)]`. All other routes get a solid header and a spacer.
 - **Mega menu:** opens on mouse hover, click or ArrowDown. It closes on Escape (focus returns to the trigger), outside click, when focus leaves, and on route change.
 - **Mobile drawer (below 1024px):** built on Radix Dialog, which gives focus trap, scroll lock, Escape and focus return. It closes on route change and on any link click. Phone and WhatsApp links come from `src/config/site.ts`.
 - Social icons are not in the header; they belong in the footer.
@@ -139,3 +139,12 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Floating WhatsApp button** (`whatsapp-button.tsx`): hidden while the mobile drawer is open, via the small store in `src/lib/ui-state.ts`. It uses brand colours instead of WhatsApp green, because a white glyph on green fails 3:1 contrast.
 - **Legal pages:** `/privacy-policy` and `/terms-of-service` use `src/components/sections/legal-page.tsx` with text from `src/content/legal.ts`. That text is placeholder and needs legal review. The pages stay noindex and show a review banner until `reviewed: true`.
 - **Metadata:** defaults are set in `src/app/layout.tsx`. Canonical URLs use `NEXT_PUBLIC_SITE_URL`, which must be set in production.
+
+## Homepage
+
+- Sections live in `src/components/sections/home/`, and their copy in `src/content/home.ts`.
+- **`Hero`:** the H1 is the brand line (`text-display`, one word per line from 1024px). It splits 55/45 into text and a framed `hero-main` image with the circuit pattern and a floating stat card. On mobile it is a single column: image at 4:3, stat card below it (no text over the photo), buttons full width.
+- **`<Hero rotate />`:** cycles 4 themes every 6s. It pauses on hover/focus, has a pause button and dots, and doesn't auto-rotate with reduced motion. The homepage uses the static version; the rotating one is demoed on /styleguide.
+- **`PartnerMarquee`:** each brand is listed once (the loop copy is hidden from screen readers and inert), greyscale until hover, and the logo alt text is the brand name.
+- The hero stat ("24/7") and the "Certified partners" caption are placeholders: confirm them before launch.
+- `next/image`'s `getImageProps` ignores `priority`, so `ResponsiveImage` sets `loading`/`fetchPriority` itself. Only `usage="hero"` loads eagerly with high priority.
