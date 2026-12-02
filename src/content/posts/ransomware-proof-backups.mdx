@@ -1,0 +1,43 @@
+---
+draft: true
+todo:
+  - Technical review by the storage team before publishing.
+title: "Ransomware-proof backups: five checks for your recovery plan"
+type: blog
+excerpt: "Attackers go after backups first. Five practical checks to make sure yours will still be there, and still restore, when you need them."
+date: "2026-11-18"
+author: editorial-team
+tags:
+  - backup
+  - cybersecurity
+  - disaster-recovery
+image: svc-storage
+---
+
+Ransomware groups have learned that the fastest way to force a payment is to destroy the victim's backups before encrypting anything else. If your recovery plan assumes the backup server will survive an attack, it is worth testing that assumption now.
+
+Here are five checks we run with every client.
+
+## 1. Is at least one copy immutable or offline?
+
+An immutable copy cannot be changed or deleted until its retention period ends, even by an administrator account. If attackers steal admin credentials, they still cannot wipe it. Offline copies, such as rotated media, achieve the same goal. Aim for at least one of these alongside your regular backups.
+
+## 2. Are backup credentials separate from the domain?
+
+If the backup console uses the same domain accounts as everything else, a compromised domain means a compromised backup system. Use separate accounts, enforce multi-factor authentication, and restrict who can change retention or delete restore points.
+
+## 3. When did you last restore something important?
+
+A green tick on a backup job proves the job ran, not that the data can be restored. Pick a critical system each quarter and restore it into an isolated environment. Time how long it takes and compare that with how long the business can be without it.
+
+## 4. Do you know your recovery order?
+
+After an attack, you will not restore everything at once. Agree in advance which systems come back first, such as identity, networking and core applications, and document the dependencies between them.
+
+## 5. Would you notice backups being tampered with?
+
+Alert on unusual activity: retention changes, mass deletions of restore points, or backup jobs suddenly failing across many systems. These are often early signs of an attack in progress.
+
+## Where to start
+
+If you can only do one thing this month, make sure one copy of your critical data is immutable and that you have restored it successfully at least once. Everything else builds on that.

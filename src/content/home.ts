@@ -1,12 +1,3 @@
-import {
-  Briefcase,
-  Building2,
-  GraduationCap,
-  HeartPulse,
-  Landmark,
-  RadioTower,
-  type LucideIcon,
-} from "lucide-react";
 import type { ImageSlotId } from "@/config/images";
 
 export type HeroTheme = {
@@ -170,68 +161,16 @@ export const homeTechStack = {
   ],
 };
 
-/* 5. Industries */
-export type HomeIndustry = {
-  slug: string;
-  name: string;
-  text: string;
-  icon: LucideIcon;
-  image: ImageSlotId;
-};
-
+/* 5. Industries (cards come from the content layer: getIndustries) */
 export const homeIndustries = {
   eyebrow: "Industries",
   titleBefore: "Built for",
   titleHighlight: "critical",
   titleAfter: "operations",
   lead: "Different industries, different priorities. We understand the regulations, uptime targets and risks in each.",
-  items: [
-    {
-      slug: "banking-finance",
-      name: "Banking & Finance",
-      text: "Secure, compliant infrastructure for branches, data centres and digital channels.",
-      icon: Landmark,
-      image: "ind-banking",
-    },
-    {
-      slug: "government",
-      name: "Government",
-      text: "Resilient, sovereign systems for public services and secure offices.",
-      icon: Building2,
-      image: "ind-government",
-    },
-    {
-      slug: "telecom",
-      name: "Telecom",
-      text: "Carrier-grade networks and 24/7 operations for always-on services.",
-      icon: RadioTower,
-      image: "ind-telecom",
-    },
-    {
-      slug: "healthcare",
-      name: "Healthcare",
-      text: "Reliable clinical systems and protected patient data.",
-      icon: HeartPulse,
-      image: "ind-healthcare",
-    },
-    {
-      slug: "education",
-      name: "Education",
-      text: "Campus networks, labs and learning platforms that scale with enrolment.",
-      icon: GraduationCap,
-      image: "ind-education",
-    },
-    {
-      slug: "enterprise-sme",
-      name: "Enterprise & SME",
-      text: "Right-sized IT that grows with the business, from one office to many.",
-      icon: Briefcase,
-      image: "ind-enterprise",
-    },
-  ] satisfies HomeIndustry[],
 };
 
-/* 6. Featured case studies. ⚠ Placeholder data: replace with real, approved case studies. */
+/* 6. Featured case studies (cards come from the content layer: getCaseStudies) */
 export const homeCaseStudies = {
   eyebrow: "Proven outcomes",
   titleBefore: "Results our clients can",
@@ -241,37 +180,9 @@ export const homeCaseStudies = {
   carouselLabel: "Featured case studies",
   allLabel: "All case studies",
   allHref: "/insights/case-studies",
-  items: [
-    {
-      slug: "multi-site-monitoring",
-      image: "case-1" as ImageSlotId,
-      stat: { value: "99.98%", label: "uptime" },
-      tag: "Oil & Gas",
-      title: "Multi-site network monitoring",
-      excerpt:
-        "Unified monitoring across remote sites cut repeat incidents and kept operations online for 18 months.",
-    },
-    {
-      slug: "managed-soc",
-      image: "case-2" as ImageSlotId,
-      stat: { value: "6 wks", label: "to live SOC" },
-      tag: "Enterprise",
-      title: "Managed SOC for 2,000+ users",
-      excerpt: "A fully staffed SOC went live in six weeks, with a sharp drop in unhandled alerts.",
-    },
-    {
-      slug: "data-centre-refresh",
-      image: "case-3" as ImageSlotId,
-      stat: { value: "0", label: "unplanned outages" },
-      tag: "Government",
-      title: "Data centre modernisation",
-      excerpt:
-        "A phased refresh of compute and storage with zero unplanned downtime during cutover.",
-    },
-  ],
 };
 
-/* 7. Testimonials + client logos. ⚠ Placeholder quotes: use only approved, attributable quotes. */
+/* 7. Testimonials (quotes come from the content layer: getTestimonials) + client logos */
 export const homeTestimonials = {
   eyebrow: "What clients say",
   titleBefore: "Trusted by teams who",
@@ -279,29 +190,6 @@ export const homeTestimonials = {
   titleAfter: "afford downtime",
   carouselLabel: "Client testimonials",
   clientsLabel: "Organisations we work with (placeholders)",
-  items: [
-    {
-      quote:
-        "Weekend cutovers became boring, which is exactly what we wanted. The team planned every step and picked up the phone at 3 a.m.",
-      name: "Head of IT Infrastructure",
-      role: "Placeholder quote",
-      company: "Commercial bank",
-    },
-    {
-      quote:
-        "One partner for network, security and support means one escalation path and far fewer surprises.",
-      name: "Chief Information Officer",
-      role: "Placeholder quote",
-      company: "Telecom operator",
-    },
-    {
-      quote:
-        "They documented everything they touched. Our own team finally understands the environment we run.",
-      name: "IT Manager",
-      role: "Placeholder quote",
-      company: "Healthcare group",
-    },
-  ],
 };
 
 /* 8. CTA panel */

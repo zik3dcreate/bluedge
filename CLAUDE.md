@@ -162,3 +162,13 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - Homepage first-load JS budget: about 140 kB (103 kB is the shared Next/React runtime). Check `npm run build` output after adding client components.
 - `AnimatedCounter` has no dependencies (IntersectionObserver + rAF); don't reintroduce framer-motion for small effects. Keep framer-motion for complex animations only, inside components that need it.
 - Use `LazyContactForm` on content pages: it loads react-hook-form, zod and the resolver only when the form is about 600px from the viewport, behind a placeholder sized to the real form (57.5rem mobile / 44.25rem from sm). Update those heights if the form's fields change. A dedicated /contact page can import `ContactForm` directly.
+
+## Content layer
+
+- **Schemas** (zod + types) live in `src/content/schemas.ts`: Service, Product, ProductCategory, Industry, Partner, CaseStudy, Post, TeamMember, Job, Testimonial, FAQ. They are the contract a CMS must satisfy in prompt 16.
+- **Data:** `src/content/data/*.ts` holds the collections; blog/whitepaper/news posts are MDX files with frontmatter in `src/content/posts/`. Partners stay in `src/config/partners.ts`.
+- **Reading content:** pages and sections read only through the async API in `src/lib/content.ts` (`getServices()`, `getServiceBySlug()`, `getCaseStudiesForService()` and so on). Never import `src/content/data` directly in components. The API is `server-only`; pass plain data to client components.
+- **Validation:** `src/content/load.ts` validates schemas, unique slugs, cross-references (partners, services, industries, categories, authors, image slots), "≥3 products per category" and that `navServices` matches the services content. `npm run build` runs `content:check` first (the `prebuild` script) and **fails on any issue**. Run `npm run content:check` while editing.
+- **Drafts:** everything is `draft: true` with `todo` notes for facts to confirm; `content:check` prints the counts. Drafts are shown unless `CONTENT_HIDE_DRAFTS=true`.
+- **Icons:** content stores icon names (`src/content/icon-names.ts`), and `CONTENT_ICONS` / `<ContentIcon>` map them to Lucide components. Add new icons in both places.
+- **Homepage:** `src/content/home.ts` keeps homepage-only copy (headings, stats band, CTA); industries, case studies and testimonials come from the content API.

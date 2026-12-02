@@ -5,9 +5,13 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { homeCaseStudies as c } from "@/content/home";
+import { getCaseStudies, getIndustries } from "@/lib/content";
 
-/** 6. Featured case studies: stat-led cards, carousel on mobile, 2 then 3 columns. ⚠ Placeholder data. */
-export function CaseStudiesSection() {
+/** 6. Featured case studies: stat-led cards, carousel on mobile, 2 then 3 columns. */
+export async function CaseStudiesSection() {
+  const [caseStudies, industries] = await Promise.all([getCaseStudies(), getIndustries()]);
+  const industryName = (slug: string) => industries.find((i) => i.slug === slug)?.name;
+
   return (
     <Section variant="white" aria-labelledby="cases-title">
       <FadeIn>
@@ -29,14 +33,14 @@ export function CaseStudiesSection() {
           staticFrom="md"
           slideClassName="basis-[85%] sm:basis-[60%] md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
         >
-          {c.items.map((cs) => (
+          {caseStudies.slice(0, 3).map((cs) => (
             <CaseStudyCard
               key={cs.slug}
               image={cs.image}
-              stat={cs.stat}
-              tag={cs.tag}
+              stat={cs.featuredStat}
+              tag={industryName(cs.industry)}
               title={cs.title}
-              excerpt={cs.excerpt}
+              excerpt={cs.summary}
               href={`${c.allHref}/${cs.slug}`}
             />
           ))}

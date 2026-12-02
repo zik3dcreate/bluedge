@@ -6,9 +6,11 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { clients } from "@/config/clients";
 import { homeTestimonials as c } from "@/content/home";
+import { getTestimonials } from "@/lib/content";
 
 /** 7. Testimonials carousel + client-logo row. ⚠ Placeholder quotes and logos. */
-export function TestimonialsSection() {
+export async function TestimonialsSection() {
+  const testimonials = await getTestimonials();
   return (
     <Section variant="ice" aria-labelledby="testimonials-title">
       <FadeIn>
@@ -24,8 +26,14 @@ export function TestimonialsSection() {
           label={c.carouselLabel}
           slideClassName="basis-[88%] sm:basis-[70%] md:basis-[calc((100%-1.5rem)/2)]"
         >
-          {c.items.map((t) => (
-            <TestimonialCard key={t.name} {...t} />
+          {testimonials.map((t) => (
+            <TestimonialCard
+              key={t.id}
+              quote={t.quote}
+              name={t.name}
+              role={t.role}
+              company={t.company}
+            />
           ))}
         </Carousel>
 

@@ -1,0 +1,224 @@
+/**
+ * Content schemas (zod) + types. The single contract between content and
+ * components. Today the data lives in src/content/data and src/content/posts;
+ * in prompt 16 a CMS adapter must return objects that pass these schemas,
+ * so no component changes.
+ */
+import { z } from "zod";
+import { slotDefinitions, type ImageSlotId } from "@/config/images";
+import { ICON_NAMES } from "@/content/icon-names";
+
+/* ---------- shared ---------- */
+
+export const slug = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be kebab-case (a-z, 0-9, hyphens)");
+
+export const imageSlot = z.enum(Object.keys(slotDefinitions) as [ImageSlotId, ...ImageSlotId[]]);
+
+export const iconName = z.enum(ICON_NAMES);
+
+/** Every item can be a draft and carry TODO notes for facts that need confirming. */
+const editorial = {
+  draft: z.boolean(),
+  todo: z.array(z.string().min(1)).optional(),
+};
+
+const text = (min = 1, max = 2000) => z.string().trim().min(min).max(max);
+
+export const statSchema = z.object({
+  value: text(1, 16),
+  label: text(1, 60),
+});
+
+export const titledText = z.object({
+  title: text(2, 80),
+  text: text(10, 400),
+});
+
+/* ---------- FAQ ---------- */
+
+export const faqSchema = z.object({
+  id: slug,
+  question: text(10, 200).refine((q) => q.endsWith("?"), "question must end with '?'"),
+  /** Inara listed questions without answers; every FAQ here must have one. */
+  answer: text(40, 1200),
+});
+export type FAQ = z.infer<typeof faqSchema>;
+
+/* ---------- Partner ---------- */
+
+export const partnerDomain = z.enum([
+  "network",
+  "compute",
+  "security",
+  "cloud",
+  "storage",
+  "collaboration",
+]);
+
+export const partnerSchema = z.object({
+  name: text(2, 60),
+  slug,
+  logo: z.string().startsWith("/images/"),
+  domain: z.array(partnerDomain).min(1),
+  website: z.url(),
+  level: text(2, 60),
+});
+export type Partner = z.infer<typeof partnerSchema>;
+
+/* ---------- Service ---------- */
+
+export const serviceSchema = z.object({
+  ...editorial,
+  slug,
+  title: text(3, 60),
+  icon: iconName,
+  image: imageSlot,
+  heroHeadline: text(10, 90),
+  summary: text(60, 400),
+  stats: z.array(statSchema).length(3),
+  included: z.array(titledText).length(6),
+  challenges: z.array(titledText).length(5),
+  approach: z.array(titledText).length(5),
+  partners: z.array(slug).min(1),
+  faqs: z.array(faqSchema).min(4).max(6),
+});
+export type Service = z.infer<typeof serviceSchema>;
+
+/* ---------- Industry ---------- */
+
+export const industrySchema = z.object({
+  ...editorial,
+  slug,
+  name: text(3, 40),
+  icon: iconName,
+  image: imageSlot,
+  /** One line for cards. */
+  summary: text(20, 160),
+  headline: text(10, 90),
+  intro: text(60, 600),
+  priorities: z.array(titledText).min(3).max(6),
+  services: z.array(slug).min(2),
+});
+export type Industry = z.infer<typeof industrySchema>;
+
+/* ---------- Products ---------- */
+
+export const productCategorySchema = z.object({
+  ...editorial,
+  slug,
+  name: text(3, 40),
+  icon: iconName,
+  image: imageSlot,
+  summary: text(30, 300),
+});
+export type ProductCategory = z.infer<typeof productCategorySchema>;
+
+export const productSchema = z.object({
+  ...editorial,
+  slug,
+  name: text(3, 80),
+  /** Partner slug (src/config/partners.ts). Optional: e.g. cabling with no listed partner. */
+  brand: slug.optional(),
+  category: slug,
+  image: imageSlot,
+  summary: text(30, 300),
+  specs: z.array(z.object({ label: text(2, 40), value: text(1, 120) })).min(4),
+  useCases: z.array(text(10, 200)).min(3),
+});
+export type Product = z.infer<typeof productSchema>;
+
+/* ---------- Case study ---------- */
+
+export const caseStudySchema = z.object({
+  ...editorial,
+  slug,
+  title: text(10, 90),
+  /** Anonymised unless the client approved being named. */
+  client: text(3, 80),
+  industry: slug,
+  services: z.array(slug).min(1),
+  image: imageSlot,
+  summary: text(40, 300),
+  /** Lead stat for cards (usually results[0]). */
+  featuredStat: statSchema,
+  challenge: z.array(text(40, 800)).min(1),
+  solution: z.array(text(40, 800)).min(1),
+  vendors: z.array(slug).min(1),
+  results: z.array(statSchema).length(4),
+  quote: z.object({ text: text(20, 400), name: text(2, 80), role: text(2, 80) }),
+});
+export type CaseStudy = z.infer<typeof caseStudySchema>;
+
+/* ---------- Post (blog / whitepaper / news), from MDX frontmatter + body ---------- */
+
+export const postType = z.enum(["blog", "whitepaper", "news"]);
+
+export const postFrontmatterSchema = z.object({
+  ...editorial,
+  title: text(10, 110),
+  type: postType,
+  excerpt: text(40, 300),
+  date: z.iso.date(),
+  /** TeamMember slug. */
+  author: slug,
+  tags: z.array(slug).min(1),
+  image: imageSlot,
+  /** Whitepapers: PDF path, once it exists. */
+  downloadUrl: z.string().startsWith("/").optional(),
+});
+
+export const postSchema = postFrontmatterSchema.extend({
+  slug,
+  /** Raw MDX body (rendered in prompt 13). */
+  body: text(200, 50_000),
+  readingMinutes: z.number().int().min(1),
+});
+export type PostType = z.infer<typeof postType>;
+export type Post = z.infer<typeof postSchema>;
+
+/* ---------- Team ---------- */
+
+export const teamMemberSchema = z.object({
+  ...editorial,
+  slug,
+  name: text(2, 80),
+  role: text(2, 80),
+  group: z.enum(["leadership", "team"]),
+  bio: text(20, 800),
+  image: imageSlot,
+  linkedin: z.url().optional(),
+});
+export type TeamMember = z.infer<typeof teamMemberSchema>;
+
+/* ---------- Job ---------- */
+
+export const jobSchema = z.object({
+  ...editorial,
+  slug,
+  title: text(3, 80),
+  department: text(2, 40),
+  location: text(2, 80),
+  type: z.enum(["full-time", "part-time", "contract", "internship"]),
+  experience: text(2, 40),
+  postedAt: z.iso.date(),
+  summary: text(40, 500),
+  responsibilities: z.array(text(10, 300)).min(3),
+  requirements: z.array(text(10, 300)).min(3),
+  niceToHave: z.array(text(10, 300)).optional(),
+});
+export type Job = z.infer<typeof jobSchema>;
+
+/* ---------- Testimonial ---------- */
+
+export const testimonialSchema = z.object({
+  ...editorial,
+  id: slug,
+  quote: text(30, 500),
+  name: text(2, 80),
+  role: text(2, 80),
+  company: text(2, 80),
+  industry: slug.optional(),
+});
+export type Testimonial = z.infer<typeof testimonialSchema>;
