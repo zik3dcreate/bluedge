@@ -24,6 +24,7 @@
     "Bluedge",
     "CrowdStrike",
     "datasheet",
+    "datasheets",
     "extrabold",
     "Forti",
     "FortiGate",
@@ -52,9 +53,9 @@
     "Veeam",
     "Veritas",
     "WCAG",
+    "Wifi",
     "wordmark",
-    "wordmarks",
-    "Wifi"
+    "wordmarks"
   ],
   "ignoreWords": [
     "Dialog",

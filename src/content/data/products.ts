@@ -15,6 +15,7 @@ export const productCategories: ProductCategory[] = [
     draft: true,
     slug: "networking",
     name: "Networking",
+    service: "network-connectivity",
     icon: "router",
     image: "svc-network",
     summary: "Switches, routers and wireless access points for campus, branch and data centre.",
@@ -23,6 +24,7 @@ export const productCategories: ProductCategory[] = [
     draft: true,
     slug: "compute",
     name: "Compute",
+    service: "compute-data-center",
     icon: "server",
     image: "svc-compute",
     summary: "Rack servers and GPU systems for virtualisation, databases and AI workloads.",
@@ -31,6 +33,7 @@ export const productCategories: ProductCategory[] = [
     draft: true,
     slug: "storage",
     name: "Storage & Backup",
+    service: "storage-backup",
     icon: "database",
     image: "svc-storage",
     summary: "Primary storage arrays and backup software that protect and serve your data.",
@@ -39,6 +42,7 @@ export const productCategories: ProductCategory[] = [
     draft: true,
     slug: "security",
     name: "Security",
+    service: "cybersecurity",
     icon: "shield",
     image: "svc-security",
     summary: "Next-generation firewalls and endpoint protection for layered defence.",
@@ -48,6 +52,7 @@ export const productCategories: ProductCategory[] = [
     todo: ["Confirm the structured cabling brand(s) Bluedge installs and certifies."],
     slug: "cabling",
     name: "Structured Cabling",
+    service: "network-connectivity",
     icon: "cable",
     image: "products-hero",
     summary:
@@ -57,6 +62,7 @@ export const productCategories: ProductCategory[] = [
     draft: true,
     slug: "collaboration",
     name: "Collaboration",
+    service: "collaboration-uc",
     icon: "headphones",
     image: "svc-collaboration",
     summary: "Video bars, room kits and meeting-room systems for hybrid teams.",
@@ -73,6 +79,8 @@ export const products: Product[] = [
     brand: "cisco",
     category: "networking",
     image: "svc-network",
+    gallery: ["svc-network", "products-hero", "hero-main"],
+    keyFeatures: ["Stackable", "PoE+ / UPOE", "Multigigabit", "Modular uplinks"],
     summary: "Stackable enterprise access switches for campus and branch networks.",
     specs: [
       { label: "Ports", value: "24 or 48 × 1G / multigigabit" },
@@ -80,12 +88,16 @@ export const products: Product[] = [
       { label: "PoE", value: "PoE+ and UPOE models" },
       { label: "Stacking", value: "Yes (stackable)" },
       { label: "Management", value: "CLI, controller-based management" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Campus access layer for offices and headquarters",
       "Powering Wi-Fi access points, phones and cameras over PoE",
       "Branch switching with centralised management",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -95,6 +107,8 @@ export const products: Product[] = [
     brand: "juniper-networks",
     category: "networking",
     image: "svc-network",
+    gallery: ["svc-network", "products-hero", "hero-main"],
+    keyFeatures: ["Virtual Chassis", "Cloud-managed", "High-power PoE", "100G uplinks"],
     summary: "Cloud-managed access and aggregation switches with high-availability stacking.",
     specs: [
       { label: "Ports", value: "24 or 48 × 1G / multigigabit" },
@@ -102,12 +116,16 @@ export const products: Product[] = [
       { label: "PoE", value: "PoE+ and higher-power options" },
       { label: "Stacking", value: "Virtual Chassis" },
       { label: "Management", value: "Cloud and CLI management" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Campus access and aggregation",
       "Cloud-managed multi-site networks",
       "Segmented networks for regulated environments",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -117,6 +135,8 @@ export const products: Product[] = [
     brand: "hpe-aruba-networking",
     category: "networking",
     image: "svc-network",
+    gallery: ["svc-network", "products-hero", "hero-main"],
+    keyFeatures: ["Wi-Fi 6E", "Tri-band", "Multigigabit uplink", "Cloud-managed"],
     summary: "Tri-band indoor access points for high-density offices and campuses.",
     specs: [
       { label: "Wi-Fi standard", value: "802.11ax (Wi-Fi 6E)" },
@@ -124,12 +144,17 @@ export const products: Product[] = [
       { label: "Uplink", value: "Multigigabit Ethernet" },
       { label: "Power", value: "PoE powered" },
       { label: "Management", value: "Cloud or controller-based" },
+      { label: "Ports", value: "TODO: confirm per model" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "High-density offices and meeting areas",
       "University lecture halls and libraries",
       "Warehouses needing reliable roaming",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 
   /* Compute */
@@ -141,6 +166,8 @@ export const products: Product[] = [
     brand: "dell-technologies",
     category: "compute",
     image: "svc-compute",
+    gallery: ["svc-compute", "case-3", "hero-main"],
+    keyFeatures: ["1U / 2U", "Dual-socket", "NVMe ready", "Remote management"],
     summary: "1U and 2U two-socket servers for virtualisation, databases and general workloads.",
     specs: [
       { label: "Form factor", value: "1U / 2U rack" },
@@ -148,8 +175,10 @@ export const products: Product[] = [
       { label: "Memory", value: "Multiple terabytes, DDR5 (model dependent)" },
       { label: "Storage", value: "NVMe, SAS and SATA drive options" },
       { label: "Management", value: "Integrated remote management controller" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: ["Virtualisation clusters", "Database and ERP servers", "Branch-office compute"],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -159,6 +188,8 @@ export const products: Product[] = [
     brand: "hewlett-packard-enterprise",
     category: "compute",
     image: "svc-compute",
+    gallery: ["svc-compute", "case-3", "hero-main"],
+    keyFeatures: ["1U / 2U", "Dual-socket", "Silicon root of trust", "Remote management"],
     summary: "Secure, manageable rack servers for core business applications.",
     specs: [
       { label: "Form factor", value: "1U / 2U rack" },
@@ -166,12 +197,14 @@ export const products: Product[] = [
       { label: "Memory", value: "Multiple terabytes, DDR5 (model dependent)" },
       { label: "Storage", value: "NVMe, SAS and SATA drive options" },
       { label: "Management", value: "Integrated lights-out management" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Core business applications",
       "Hyperconverged and virtualisation nodes",
       "Secure workloads with hardware root of trust",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -181,6 +214,8 @@ export const products: Product[] = [
     brand: "supermicro",
     category: "compute",
     image: "hero-main",
+    gallery: ["hero-main", "svc-compute", "case-3"],
+    keyFeatures: ["Up to 8 GPUs", "AI-ready", "Liquid-cooling options", "Redundant power"],
     summary: "Multi-GPU systems for AI training, inference and high-performance analytics.",
     specs: [
       { label: "Form factor", value: "2U–8U rack (model dependent)" },
@@ -188,12 +223,14 @@ export const products: Product[] = [
       { label: "Networking", value: "High-speed Ethernet / InfiniBand options" },
       { label: "Cooling", value: "Air and liquid-cooled options" },
       { label: "Power", value: "Redundant high-efficiency PSUs" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "AI model training and inference",
       "Video analytics and computer vision",
       "Scientific and engineering simulation",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 
   /* Storage */
@@ -205,6 +242,8 @@ export const products: Product[] = [
     brand: "dell-technologies",
     category: "storage",
     image: "svc-storage",
+    gallery: ["svc-storage", "hero-main", "case-3"],
+    keyFeatures: ["All-flash NVMe", "Block + file", "Inline data reduction", "Scale up & out"],
     summary: "All-flash unified storage for block, file and virtual workloads.",
     specs: [
       { label: "Media", value: "All-flash NVMe" },
@@ -212,12 +251,15 @@ export const products: Product[] = [
       { label: "Data reduction", value: "Inline deduplication and compression" },
       { label: "Scalability", value: "Scale up and scale out" },
       { label: "Protection", value: "Snapshots and replication" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Virtualised and database workloads",
       "File services consolidation",
       "Replication for disaster recovery",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -227,6 +269,8 @@ export const products: Product[] = [
     brand: "hewlett-packard-enterprise",
     category: "storage",
     image: "svc-storage",
+    gallery: ["svc-storage", "hero-main", "case-3"],
+    keyFeatures: ["All-flash", "Cloud-managed", "High availability", "As-a-service option"],
     summary: "Cloud-managed all-flash storage for mission-critical applications.",
     specs: [
       { label: "Media", value: "All-flash" },
@@ -234,12 +278,15 @@ export const products: Product[] = [
       { label: "Availability", value: "High-availability architecture" },
       { label: "Protection", value: "Snapshots and replication" },
       { label: "Consumption", value: "Purchase or as-a-service options" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Mission-critical databases",
       "Mixed virtual workloads",
       "Storage-as-a-service models",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -249,6 +296,8 @@ export const products: Product[] = [
     brand: "veeam",
     category: "storage",
     image: "svc-storage",
+    gallery: ["svc-storage", "hero-main", "case-3"],
+    keyFeatures: ["Immutable backups", "Instant recovery", "VM replication", "Cloud targets"],
     summary: "Backup and recovery software for virtual, physical and cloud workloads.",
     specs: [
       { label: "Workloads", value: "Virtual, physical, cloud and SaaS" },
@@ -256,12 +305,15 @@ export const products: Product[] = [
       { label: "Recovery", value: "Instant VM and granular file recovery" },
       { label: "Replication", value: "VM replication for disaster recovery" },
       { label: "Licensing", value: "Per-workload subscription" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Daily backup of virtual infrastructure",
       "Ransomware-resistant recovery copies",
       "Off-site and cloud backup targets",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 
   /* Security */
@@ -273,6 +325,8 @@ export const products: Product[] = [
     brand: "palo-alto-networks",
     category: "security",
     image: "svc-security",
+    gallery: ["svc-security", "hero-security", "case-2"],
+    keyFeatures: ["App-aware NGFW", "Threat prevention", "Remote access VPN", "Central management"],
     summary: "Application-aware firewalls for perimeter, data centre and branch protection.",
     specs: [
       { label: "Form factors", value: "Hardware, virtual and cloud" },
@@ -280,12 +334,17 @@ export const products: Product[] = [
       { label: "Threat prevention", value: "IPS, anti-malware, URL filtering (subscriptions)" },
       { label: "VPN", value: "Site-to-site and remote access" },
       { label: "Management", value: "Centralised management platform" },
+      { label: "Ports", value: "TODO: confirm per model" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Internet edge and data centre protection",
       "Secure remote access for hybrid workers",
       "Segmentation between internal zones",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -295,6 +354,8 @@ export const products: Product[] = [
     brand: "fortinet",
     category: "security",
     image: "svc-security",
+    gallery: ["svc-security", "hero-security", "case-2"],
+    keyFeatures: ["NGFW + SD-WAN", "Threat prevention", "IPsec / SSL VPN", "Central management"],
     summary: "Next-generation firewalls with integrated SD-WAN for branches and data centres.",
     specs: [
       { label: "Form factors", value: "Desktop, rack, virtual and cloud" },
@@ -302,12 +363,17 @@ export const products: Product[] = [
       { label: "Threat prevention", value: "IPS, antivirus, web filtering (subscriptions)" },
       { label: "VPN", value: "IPsec and SSL VPN" },
       { label: "Management", value: "Centralised management and analytics" },
+      { label: "Ports", value: "TODO: confirm per model" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Branch firewall plus SD-WAN in one device",
       "Data centre perimeter protection",
       "Secure multi-site connectivity",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -317,6 +383,8 @@ export const products: Product[] = [
     brand: "crowdstrike",
     category: "security",
     image: "case-2",
+    gallery: ["case-2", "svc-security", "hero-security"],
+    keyFeatures: ["EDR / XDR", "Lightweight agent", "Threat intelligence", "Managed option"],
     summary: "Cloud-delivered endpoint protection, detection and response.",
     specs: [
       { label: "Delivery", value: "Cloud platform, lightweight agent" },
@@ -324,12 +392,17 @@ export const products: Product[] = [
       { label: "Capabilities", value: "Next-gen antivirus, EDR, threat intelligence" },
       { label: "Response", value: "Remote containment and investigation" },
       { label: "Services", value: "Optional managed detection and response" },
+      { label: "Ports", value: "TODO: confirm per model" },
+      { label: "Throughput", value: "TODO: confirm per model (datasheet)" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Replacing legacy antivirus",
       "Detecting and containing ransomware",
       "Protecting remote and hybrid laptops",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 
   /* Cabling (no listed partner brand yet) */
@@ -340,6 +413,8 @@ export const products: Product[] = [
     name: "Cat 6A Shielded Copper Cabling",
     category: "cabling",
     image: "products-hero",
+    gallery: ["products-hero", "svc-network", "case-1"],
+    keyFeatures: ["10G ready", "Shielded", "PoE capable", "Certified install"],
     summary: "Shielded twisted-pair cabling and patch panels for 10G-ready horizontal runs.",
     specs: [
       { label: "Category", value: "Cat 6A (F/UTP or S/FTP)" },
@@ -347,12 +422,15 @@ export const products: Product[] = [
       { label: "Speed", value: "10GBASE-T up to 100 m channel" },
       { label: "PoE", value: "Suitable for high-power PoE" },
       { label: "Testing", value: "Certified with a cable analyser at handover" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "New office fit-outs",
       "Wi-Fi 6E access point backhaul",
       "Industrial areas with electrical noise",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -361,6 +439,8 @@ export const products: Product[] = [
     name: "OM4 / OS2 Fibre Backbone",
     category: "cabling",
     image: "svc-network",
+    gallery: ["svc-network", "products-hero", "case-1"],
+    keyFeatures: ["OM4 / OS2", "LC & MPO", "Up to 100G+", "OTDR tested"],
     summary: "Multimode and single-mode fibre for building backbones and data centre links.",
     specs: [
       { label: "Fibre types", value: "OM4 multimode, OS2 single-mode" },
@@ -368,12 +448,15 @@ export const products: Product[] = [
       { label: "Speed", value: "10G to 100G+ depending on optics and distance" },
       { label: "Deployment", value: "Pre-terminated trunks or field-terminated" },
       { label: "Testing", value: "OTDR and loss testing at handover" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Building and campus backbones",
       "Data centre switch interconnects",
       "Long runs between floors or buildings",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -382,6 +465,8 @@ export const products: Product[] = [
     name: "Rack & Cable Management",
     category: "cabling",
     image: "products-hero",
+    gallery: ["products-hero", "svc-network", "case-1"],
+    keyFeatures: ["Open & enclosed racks", "Airflow managed", "Labelled", "As-built docs"],
     summary:
       "Racks, horizontal and vertical cable managers and labelling for tidy, serviceable rooms.",
     specs: [
@@ -390,8 +475,11 @@ export const products: Product[] = [
       { label: "Airflow", value: "Blanking panels and hot/cold aisle layout" },
       { label: "Labelling", value: "Structured labelling scheme" },
       { label: "Documentation", value: "Port maps and as-built drawings" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: ["Server-room clean-ups", "New comms rooms", "Improving airflow and serviceability"],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 
   /* Collaboration */
@@ -403,6 +491,8 @@ export const products: Product[] = [
     brand: "logitech",
     category: "collaboration",
     image: "svc-collaboration",
+    gallery: ["svc-collaboration", "about-story", "contact-office"],
+    keyFeatures: ["Medium rooms", "Optical zoom", "Beamforming mics", "Teams / Zoom ready"],
     summary: "All-in-one video bar for medium meeting rooms.",
     specs: [
       { label: "Room size", value: "Medium rooms" },
@@ -410,8 +500,11 @@ export const products: Product[] = [
       { label: "Audio", value: "Integrated speakers and beamforming mics" },
       { label: "Platforms", value: "Major video meeting platforms" },
       { label: "Mounting", value: "Table, wall or display mount" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: ["Medium meeting rooms", "Microsoft Teams Rooms deployments", "Hybrid team meetings"],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -421,6 +514,8 @@ export const products: Product[] = [
     brand: "cisco",
     category: "collaboration",
     image: "svc-collaboration",
+    gallery: ["svc-collaboration", "about-story", "contact-office"],
+    keyFeatures: ["Speaker tracking", "Noise reduction", "Cloud-managed", "Small to large rooms"],
     summary: "Integrated room systems with intelligent cameras and audio.",
     specs: [
       { label: "Room size", value: "Small to large rooms (model dependent)" },
@@ -428,8 +523,11 @@ export const products: Product[] = [
       { label: "Audio", value: "Integrated audio with noise reduction" },
       { label: "Platforms", value: "Cisco and selected third-party platforms" },
       { label: "Management", value: "Cloud-managed" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: ["Boardrooms and large meeting rooms", "Executive offices", "Training rooms"],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
   {
     draft: true,
@@ -439,6 +537,8 @@ export const products: Product[] = [
     brand: "microsoft",
     category: "collaboration",
     image: "svc-collaboration",
+    gallery: ["svc-collaboration", "about-story", "contact-office"],
+    keyFeatures: ["One-touch join", "Certified hardware", "Central admin", "Content sharing"],
     summary: "Standardised Teams meeting-room experience with one-touch join.",
     specs: [
       { label: "Platform", value: "Microsoft Teams" },
@@ -446,11 +546,14 @@ export const products: Product[] = [
       { label: "Join", value: "One-touch join from the room console" },
       { label: "Licensing", value: "Per-room licence" },
       { label: "Management", value: "Central admin and monitoring" },
+      { label: "Form factor", value: "TODO: confirm per model" },
+      { label: "Warranty", value: "TODO: confirm vendor warranty and support term" },
     ],
     useCases: [
       "Organisations standardised on Teams",
       "Consistent experience across many rooms",
       "Hybrid meetings with content sharing",
     ],
+    datasheet: "/datasheets/placeholder-datasheet.pdf",
   },
 ];

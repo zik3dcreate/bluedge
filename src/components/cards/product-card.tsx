@@ -6,24 +6,28 @@ import type { ImageSlotId } from "@/config/images";
 import { partners } from "@/config/partners";
 import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
-import { cardSurface } from "./card-styles";
+import { cardInteractive, cardSurface, stretchedLink } from "./card-styles";
 
 type ProductCardProps = {
   image: ImageSlotId;
-  /** Partner slug from src/config/partners.ts; shows that brand's logo. */
-  brand: string;
+  /** Partner slug from src/config/partners.ts; shows that brand's logo. Optional (e.g. cabling). */
+  brand?: string;
   name: string;
   /** One-line description. */
   text: string;
-  /** Product detail page (optional). */
+  /** Product detail page. Use productHref(slug) from src/lib/products.ts. */
   href?: string;
-  /** Where "Request quote" goes, e.g. "/contact?product=…". */
+  /** Where "Request quote" goes. Use productQuoteHref(slug). */
   quoteHref: string;
   quoteLabel?: string;
   headingLevel?: "h2" | "h3";
   className?: string;
 };
 
+/**
+ * Product card. With `href`, the whole card links to the product page
+ * (stretched link); the "Request quote" button stays separately clickable.
+ */
 export function ProductCard({
   image,
   brand,
@@ -35,27 +39,26 @@ export function ProductCard({
   headingLevel: Heading = "h3",
   className,
 }: ProductCardProps) {
-  const partner = partners.find((p) => p.slug === brand);
+  const partner = brand ? partners.find((p) => p.slug === brand) : undefined;
   return (
-    <article data-tone="light" className={cn(cardSurface, className)}>
+    <article data-tone="light" className={cn(cardSurface, href && cardInteractive, className)}>
       <ResponsiveImage slot={image} usage="card" />
       <div className="flex flex-1 flex-col gap-3 p-6">
-        {partner && (
-          <Image
-            src={partner.logo}
-            alt={uiCopy.logoAlt(partner.name)}
-            width={160}
-            height={40}
-            unoptimized
-            className="h-6 w-auto self-start"
-          />
-        )}
+        <div className="flex h-6 items-center">
+          {partner && (
+            <Image
+              src={partner.logo}
+              alt={uiCopy.logoAlt(partner.name)}
+              width={160}
+              height={40}
+              unoptimized
+              className="h-6 w-auto"
+            />
+          )}
+        </div>
         <Heading className="text-h3">
           {href ? (
-            <Link
-              href={href}
-              className="rounded-sm hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-            >
+            <Link href={href} data-stretched className={cn(stretchedLink, "hover:text-brand-600")}>
               {name}
             </Link>
           ) : (
@@ -63,7 +66,14 @@ export function ProductCard({
           )}
         </Heading>
         <p className="line-clamp-2 text-slate-600">{text}</p>
-        <Button href={quoteHref} variant="secondary" size="sm" arrow className="mt-auto self-start">
+        {/* z-20 keeps the button above the stretched link's overlay */}
+        <Button
+          href={quoteHref}
+          variant="secondary"
+          size="sm"
+          arrow
+          className="relative z-20 mt-auto self-start"
+        >
           {quoteLabel}
           <span className="sr-only">: {name}</span>
         </Button>

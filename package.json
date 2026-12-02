@@ -13,7 +13,8 @@
     "images:check": "tsx scripts/check-images.ts",
     "content:check": "tsx scripts/validate-content.ts",
     "prebuild": "tsx scripts/validate-content.ts",
-    "spell": "cspell --no-progress"
+    "spell": "cspell --no-progress",
+    "test": "vitest run"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
@@ -37,7 +38,7 @@
     "@cspell/dict-en-gb": "^5.0.38",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "cspell": "^10.7.0",
@@ -47,6 +48,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

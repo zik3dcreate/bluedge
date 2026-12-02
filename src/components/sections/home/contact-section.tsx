@@ -34,7 +34,10 @@ type ContactSectionProps = {
   lead?: string;
   /** Pre-select a service in the form (service slug). */
   defaultService?: string;
+  defaultMessage?: string;
   idPrefix?: string;
+  /** Section id (anchor target). */
+  sectionId?: string;
 };
 
 /** Contact block: details + map placeholder (left), contact form UI (right). Reused on service pages. */
@@ -43,12 +46,14 @@ export function ContactSection({
   title = <TwoTone before={c.titleBefore} highlight={c.titleHighlight} />,
   lead = c.lead,
   defaultService,
+  defaultMessage,
   idPrefix = "home-contact",
+  sectionId = "contact",
 }: ContactSectionProps = {}) {
   const { contact } = siteConfig;
   const l = footerContent.contactLabels;
   return (
-    <Section variant="ice" id="contact" aria-labelledby="contact-title">
+    <Section variant="ice" id={sectionId} aria-labelledby="contact-title">
       <FadeIn>
         <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="flex min-w-0 flex-col gap-8">
@@ -94,7 +99,11 @@ export function ContactSection({
               </div>
             </div>
           </div>
-          <LazyContactForm idPrefix={idPrefix} defaultService={defaultService} />
+          <LazyContactForm
+            idPrefix={idPrefix}
+            defaultService={defaultService}
+            defaultMessage={defaultMessage}
+          />
         </div>
       </FadeIn>
     </Section>

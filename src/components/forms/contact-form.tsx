@@ -16,6 +16,8 @@ type ContactFormProps = {
   idPrefix?: string;
   /** Pre-select a service (value from contactFormContent.serviceOptions, e.g. a service slug). */
   defaultService?: string;
+  /** Pre-fill the message, e.g. "I'd like a quote for …". */
+  defaultMessage?: string;
   className?: string;
 };
 
@@ -27,6 +29,7 @@ type ContactFormProps = {
 export function ContactForm({
   idPrefix = "contact",
   defaultService = "",
+  defaultMessage = "",
   className,
 }: ContactFormProps) {
   const [previewSubmitted, setPreviewSubmitted] = useState(false);
@@ -42,7 +45,7 @@ export function ContactForm({
       phone: "",
       company: "",
       service: c.serviceOptions.some((o) => o.value === defaultService) ? defaultService : "",
-      message: "",
+      message: defaultMessage,
     },
     mode: "onTouched",
   });

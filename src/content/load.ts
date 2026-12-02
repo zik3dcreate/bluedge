@@ -5,7 +5,7 @@
  * Today: local TS data + MDX files. In prompt 16 a CMS adapter replaces the
  * raw sources here; the schemas and cross-reference checks stay the same.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
@@ -256,6 +256,9 @@ export function validateContent(): { content: SiteContent; issues: string[] } {
   c.industries.forEach((x) =>
     refs(`industries[${x.slug}].services`, x.services, serviceSlugs, "service", issues),
   );
+  c.productCategories.forEach((cat) =>
+    refs(`productCategories[${cat.slug}].service`, [cat.service], serviceSlugs, "service", issues),
+  );
   c.products.forEach((p) => {
     refs(`products[${p.slug}].brand`, [p.brand], partnerSlugs, "partner", issues);
     refs(`products[${p.slug}].category`, [p.category], categorySlugs, "product category", issues);
@@ -276,6 +279,17 @@ export function validateContent(): { content: SiteContent; issues: string[] } {
   c.productCategories.forEach((cat) => {
     const n = c.products.filter((p) => p.category === cat.slug).length;
     if (n < 3) issues.push(`productCategories[${cat.slug}]: has ${n} products (needs at least 3)`);
+  });
+
+  c.products.forEach((p) => {
+    if (!existsSync(join(process.cwd(), "public", p.datasheet)))
+      issues.push(`products[${p.slug}].datasheet: file not found in /public (${p.datasheet})`);
+    if (["networking", "security"].includes(p.category)) {
+      for (const label of ["Ports", "Throughput"]) {
+        if (!p.specs.some((r) => r.label === label))
+          issues.push(`products[${p.slug}].specs: ${p.category} products need a '${label}' row`);
+      }
+    }
   });
 
   // The header/footer service list (client-side, lightweight) must match the services content.

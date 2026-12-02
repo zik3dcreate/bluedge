@@ -193,3 +193,24 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - Use British English (-ise, -our, -re): organisation, optimise, virtualisation, data centre. URL slugs keep their existing spelling (e.g. `cloud-virtualization`, `compute-data-center`) so links don't break. HTML tokens like `autocomplete="organization"` must stay as they are.
 - Run `npm run spell` (cspell, en-GB) before committing copy. Add genuine brand or technical terms to `cspell.json` `words`, never misspellings.
 - Avoid semicolons in headlines; use two short sentences.
+
+## Products pages
+
+- **`/products`:** hero (`products-hero`), a filterable catalogue, "Why buy through Bluedge" and a CTA. The server renders every `ProductCard` once; `ProductsExplorer` (client) only shows or hides them.
+  - Filters sync to `?category=&brand=&q=` and unknown values are ignored.
+  - Below md, the chips and brand select open in a bottom sheet (Radix Dialog).
+  - The `Suspense` fallback is the full, unfiltered grid, so the catalogue is crawlable.
+- **`/products/[slug]`** (static, unknown slugs 404) has, in order:
+  - a `ProductGallery`: one scroll-snap track that swipes on mobile and is driven by thumbnails on md+
+  - brand logo, key-feature badges and the datasheet download
+  - the specs table and use cases
+  - related products (same category, then same brand)
+  - a quote form (`#quote`, `ContactSection sectionId="quote"`) pre-filled with the product and its category's service
+  - Product JSON-LD (spec rows still marked TODO are left out)
+- **Product links:** build URLs only with `productHref()` / `productQuoteHref()` from `src/lib/products.ts`. `tests/product-links.test.ts` checks every card link resolves to a pre-rendered product page with the same name.
+- **Content rules** (enforced at build): every product has a `gallery` of 2–6 images, 3–5 `keyFeatures` and a `datasheet` that exists under `/public/datasheets`. Specs must include "Form factor" and "Warranty", and networking/security products also need "Ports" and "Throughput". Each product category links to a `service`. All products currently share `/datasheets/placeholder-datasheet.pdf`; replace it with the vendor datasheets.
+
+## Tests
+
+- `npm test` runs Vitest (`vitest.config.ts`, tests in `tests/`). The config stubs `server-only` with a small plugin (aliases don't intercept it under Vite 8) and compiles JSX through oxc (Next's tsconfig uses `jsx: preserve`).
+- **Before committing, run:** `npm run content:check`, `npm test`, `npm run spell`, `npx tsc --noEmit`, `npx next lint`.

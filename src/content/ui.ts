@@ -20,6 +20,7 @@ export const uiCopy = {
   mobileNav: "Menu",
   openMenu: "Open menu",
   closeMenu: "Close menu",
+  close: "Close",
   call: "Call us",
   whatsapp: "WhatsApp",
   whatsappChat: "Chat with us on WhatsApp",

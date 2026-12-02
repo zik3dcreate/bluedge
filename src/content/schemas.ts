@@ -113,6 +113,8 @@ export const productCategorySchema = z.object({
   ...editorial,
   slug,
   name: text(3, 40),
+  /** Related service slug (pre-selected in the product quote form). */
+  service: slug,
   icon: iconName,
   image: imageSlot,
   summary: text(30, 300),
@@ -126,10 +128,23 @@ export const productSchema = z.object({
   /** Partner slug (src/config/partners.ts). Optional: e.g. cabling with no listed partner. */
   brand: slug.optional(),
   category: slug,
+  /** Card / main image. */
   image: imageSlot,
+  /** Detail-page gallery (first item is shown first). */
+  gallery: z.array(imageSlot).min(2).max(6),
   summary: text(30, 300),
-  specs: z.array(z.object({ label: text(2, 40), value: text(1, 120) })).min(4),
+  /** Short badges shown under the product name. */
+  keyFeatures: z.array(text(2, 40)).min(3).max(5),
+  specs: z
+    .array(z.object({ label: text(2, 40), value: text(1, 120) }))
+    .min(4)
+    .refine(
+      (rows) => ["Form factor", "Warranty"].every((l) => rows.some((r) => r.label === l)),
+      "specs must include 'Form factor' and 'Warranty' rows",
+    ),
   useCases: z.array(text(10, 200)).min(3),
+  /** PDF under /public/datasheets (existence checked at build). */
+  datasheet: z.string().regex(/^\/datasheets\/[a-z0-9-]+\.pdf$/, "must be /datasheets/<name>.pdf"),
 });
 export type Product = z.infer<typeof productSchema>;
 

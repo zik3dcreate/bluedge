@@ -7,13 +7,14 @@ import { cn } from "@/lib/utils";
  * How the image is used on the page. Drives `sizes` and loading priority.
  * Only "hero" loads with priority; everything else lazy-loads.
  */
-export type ImageUsage = "hero" | "full" | "half" | "card" | "logo";
+export type ImageUsage = "hero" | "full" | "half" | "card" | "thumb" | "logo";
 
 const SIZES: Record<ImageUsage, string> = {
   hero: "100vw",
   full: "100vw",
   half: "(min-width: 1024px) 50vw, 100vw",
   card: "(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw",
+  thumb: "160px",
   logo: "160px",
 };
 
