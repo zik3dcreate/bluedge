@@ -1,6 +1,5 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -14,10 +13,15 @@ type AnimatedCounterProps = {
   className?: string;
 };
 
+/** easeOutExpo-like curve: fast start, gentle landing. */
+const ease = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
 /**
  * Counts up from 0 once when scrolled into view.
- * Server HTML shows the final value; screen readers always get the final
- * value (the animated digits are aria-hidden). Reduced motion: no animation.
+ * Dependency-free (IntersectionObserver + requestAnimationFrame) to keep
+ * the homepage bundle small. Server HTML shows the final value; screen
+ * readers always get the final value (animated digits are aria-hidden).
+ * Reduced motion: no animation.
  */
 export function AnimatedCounter({
   value,
@@ -28,9 +32,6 @@ export function AnimatedCounter({
   className,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
-  const started = useRef(false);
 
   const format = (n: number) =>
     `${prefix}${n.toLocaleString("en", {
@@ -38,28 +39,36 @@ export function AnimatedCounter({
       maximumFractionDigits: decimals,
     })}${suffix}`;
 
-  // Reset to 0 before it scrolls into view (only if it starts off-screen).
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce) return;
-    if (el.getBoundingClientRect().top > window.innerHeight) el.textContent = format(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on screen at load: leave the final value (no flash back to 0).
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !inView || reduce || started.current) return;
-    started.current = true;
-    const controls = animate(0, value, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (n) => {
-        el.textContent = format(n);
+    el.textContent = format(0);
+    let frame = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / (duration * 1000), 1);
+          el.textContent = format(value * ease(t));
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
       },
-    });
-    return () => controls.stop();
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+      el.textContent = format(value);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, reduce, value, duration]);
+  }, [value, duration, decimals, prefix, suffix]);
 
   const final = format(value);
   return (

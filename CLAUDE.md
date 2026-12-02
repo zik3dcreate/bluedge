@@ -156,3 +156,9 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Placeholders to replace before launch:** the stats band figures, case studies, testimonials, client logos (`src/config/clients.ts`; only use real ones with the client's permission) and the software stack (`src/config/technologies.ts`). Each is marked in its content file.
 - **Contact form** (`src/components/forms/contact-form.tsx`): react-hook-form with the zod schema in `src/lib/validation/contact.ts`. Submitting currently validates and shows a preview notice; nothing is sent until prompt 15. Reuse the schema on the server.
 - **Checks:** run `npx next lint` as well as `npm run lint`; `next build` runs Next's lint, which catches things the plain ESLint run misses.
+
+### Performance
+
+- Homepage first-load JS budget: about 140 kB (103 kB is the shared Next/React runtime). Check `npm run build` output after adding client components.
+- `AnimatedCounter` has no dependencies (IntersectionObserver + rAF); don't reintroduce framer-motion for small effects. Keep framer-motion for complex animations only, inside components that need it.
+- Use `LazyContactForm` on content pages: it loads react-hook-form, zod and the resolver only when the form is about 600px from the viewport, behind a placeholder sized to the real form (57.5rem mobile / 44.25rem from sm). Update those heights if the form's fields change. A dedicated /contact page can import `ContactForm` directly.

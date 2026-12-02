@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
-import { ContactForm } from "@/components/forms/contact-form";
+import { LazyContactForm } from "@/components/forms/lazy-contact-form";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { CircuitPattern } from "@/components/ui/circuit-pattern";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -83,7 +83,7 @@ export function ContactSection() {
               </div>
             </div>
           </div>
-          <ContactForm idPrefix="home-contact" />
+          <LazyContactForm idPrefix="home-contact" />
         </div>
       </FadeIn>
     </Section>
