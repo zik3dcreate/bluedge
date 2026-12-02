@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en-GB",
+  "import": [
+    "@cspell/dict-en-gb/cspell-ext.json"
+  ],
+  "files": [
+    "src/content/**/*.{ts,mdx}",
+    "src/app/**/*.tsx",
+    "src/components/**/*.tsx",
+    "src/config/site.ts",
+    "CLAUDE.md"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    ".next",
+    "public"
+  ],
+  "words": [
+    "Alletra",
+    "backhaul",
+    "beamforming",
+    "Bluedge",
+    "CrowdStrike",
+    "datasheet",
+    "extrabold",
+    "Forti",
+    "FortiGate",
+    "frontmatter",
+    "GBASE",
+    "headshot",
+    "hyperconverged",
+    "Inara",
+    "kebab",
+    "MTTR",
+    "multigigabit",
+    "NGFW",
+    "OTDR",
+    "PoweredGe",
+    "PowerEdge",
+    "PowerStore",
+    "ProLiant",
+    "PSEB",
+    "SIEM",
+    "styleguide",
+    "subcopy",
+    "Supermicro",
+    "tiering",
+    "UPOE",
+    "VAPT",
+    "Veeam",
+    "Veritas",
+    "WCAG",
+    "wordmark",
+    "wordmarks",
+    "Wifi"
+  ],
+  "ignoreWords": [
+    "Dialog",
+    "vars",
+    "incl",
+    "centered",
+    "unoptimized",
+    "Liant"
+  ]
+}

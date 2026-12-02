@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 type ContactFormProps = {
   /** Unique prefix so the form can appear twice on a page without id clashes. */
   idPrefix?: string;
+  /** Pre-select a service (value from contactFormContent.serviceOptions, e.g. a service slug). */
+  defaultService?: string;
   className?: string;
 };
 
@@ -22,7 +24,11 @@ type ContactFormProps = {
  * ⚠ Preview: submitting validates and shows a notice; nothing is sent.
  * The server action, email, spam protection and storage arrive in prompt 15.
  */
-export function ContactForm({ idPrefix = "contact", className }: ContactFormProps) {
+export function ContactForm({
+  idPrefix = "contact",
+  defaultService = "",
+  className,
+}: ContactFormProps) {
   const [previewSubmitted, setPreviewSubmitted] = useState(false);
   const {
     register,
@@ -30,7 +36,14 @@ export function ContactForm({ idPrefix = "contact", className }: ContactFormProp
     formState: { errors, isSubmitting },
   } = useForm<ContactInput, unknown, ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", phone: "", company: "", service: "", message: "" },
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      company: "",
+      service: c.serviceOptions.some((o) => o.value === defaultService) ? defaultService : "",
+      message: "",
+    },
     mode: "onTouched",
   });
 

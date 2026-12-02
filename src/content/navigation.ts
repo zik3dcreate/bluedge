@@ -34,8 +34,8 @@ export const navServices: NavService[] = [
   },
   {
     slug: "compute-data-center",
-    name: "Compute & Data Center",
-    description: "Servers, virtualization and HCI",
+    name: "Compute & Data Centre",
+    description: "Servers, virtualisation and HCI",
     icon: Cpu,
   },
   {
@@ -52,7 +52,7 @@ export const navServices: NavService[] = [
   },
   {
     slug: "cloud-virtualization",
-    name: "Cloud & Virtualization",
+    name: "Cloud & Virtualisation",
     description: "Private, public and hybrid cloud",
     icon: Cloud,
   },

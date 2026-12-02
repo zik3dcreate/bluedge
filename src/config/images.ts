@@ -157,7 +157,7 @@ export const slotDefinitions = {
     ...SERVICE,
     unsplashId: "photo-1644088379091-d574269d422f",
     alt: "Blue abstract pattern of connected lines and dots",
-    subject: "Virtualization / cloud abstract",
+    subject: "Virtualisation / cloud abstract",
   },
   "svc-storage": {
     ...SERVICE,

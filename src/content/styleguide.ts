@@ -143,8 +143,8 @@ export const styleguideContent = {
         },
         {
           slug: "compute",
-          title: "Compute & Data Center",
-          text: "Servers, virtualization and hyperconverged infrastructure sized and built for your applications.",
+          title: "Compute & Data Centre",
+          text: "Servers, virtualisation and hyperconverged infrastructure sized and built for your applications.",
         },
         {
           slug: "security",
@@ -158,7 +158,7 @@ export const styleguideContent = {
         },
         {
           slug: "cloud",
-          title: "Cloud & Virtualization",
+          title: "Cloud & Virtualisation",
           text: "Private, public and hybrid cloud platforms with migration, governance and cost control.",
         },
         {
@@ -257,7 +257,7 @@ export const styleguideContent = {
           image: "svc-compute",
           brand: "dell-technologies",
           name: "Rack servers",
-          text: "General-purpose and GPU-ready rack servers for virtualization.",
+          text: "General-purpose and GPU-ready rack servers for virtualisation.",
         },
         {
           image: "svc-storage",

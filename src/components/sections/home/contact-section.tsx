@@ -27,8 +27,24 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
 const linkClass =
   "rounded-sm text-brand-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
-/** 9. Contact block: details + map placeholder (left), contact form UI (right). */
-export function ContactSection() {
+type ContactSectionProps = {
+  eyebrow?: string;
+  /** Headline; defaults to the homepage two-tone heading. */
+  title?: ReactNode;
+  lead?: string;
+  /** Pre-select a service in the form (service slug). */
+  defaultService?: string;
+  idPrefix?: string;
+};
+
+/** Contact block: details + map placeholder (left), contact form UI (right). Reused on service pages. */
+export function ContactSection({
+  eyebrow = c.eyebrow,
+  title = <TwoTone before={c.titleBefore} highlight={c.titleHighlight} />,
+  lead = c.lead,
+  defaultService,
+  idPrefix = "home-contact",
+}: ContactSectionProps = {}) {
   const { contact } = siteConfig;
   const l = footerContent.contactLabels;
   return (
@@ -36,12 +52,7 @@ export function ContactSection() {
       <FadeIn>
         <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="flex min-w-0 flex-col gap-8">
-            <SectionHeading
-              id="contact-title"
-              eyebrow={c.eyebrow}
-              title={<TwoTone before={c.titleBefore} highlight={c.titleHighlight} />}
-              lead={c.lead}
-            />
+            <SectionHeading id="contact-title" eyebrow={eyebrow} title={title} lead={lead} />
             <ul className="flex flex-col gap-5">
               <Row icon={<MapPin aria-hidden className="size-5" />} label={l.address}>
                 <address className="not-italic">{formatAddress(contact)}</address>
@@ -83,7 +94,7 @@ export function ContactSection() {
               </div>
             </div>
           </div>
-          <LazyContactForm idPrefix="home-contact" />
+          <LazyContactForm idPrefix={idPrefix} defaultService={defaultService} />
         </div>
       </FadeIn>
     </Section>

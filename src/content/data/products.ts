@@ -25,7 +25,7 @@ export const productCategories: ProductCategory[] = [
     name: "Compute",
     icon: "server",
     image: "svc-compute",
-    summary: "Rack servers and GPU systems for virtualization, databases and AI workloads.",
+    summary: "Rack servers and GPU systems for virtualisation, databases and AI workloads.",
   },
   {
     draft: true,
@@ -141,7 +141,7 @@ export const products: Product[] = [
     brand: "dell-technologies",
     category: "compute",
     image: "svc-compute",
-    summary: "1U and 2U two-socket servers for virtualization, databases and general workloads.",
+    summary: "1U and 2U two-socket servers for virtualisation, databases and general workloads.",
     specs: [
       { label: "Form factor", value: "1U / 2U rack" },
       { label: "Processors", value: "Up to 2 × current-generation server CPUs" },
@@ -149,7 +149,7 @@ export const products: Product[] = [
       { label: "Storage", value: "NVMe, SAS and SATA drive options" },
       { label: "Management", value: "Integrated remote management controller" },
     ],
-    useCases: ["Virtualization clusters", "Database and ERP servers", "Branch-office compute"],
+    useCases: ["Virtualisation clusters", "Database and ERP servers", "Branch-office compute"],
   },
   {
     draft: true,
@@ -169,7 +169,7 @@ export const products: Product[] = [
     ],
     useCases: [
       "Core business applications",
-      "Hyperconverged and virtualization nodes",
+      "Hyperconverged and virtualisation nodes",
       "Secure workloads with hardware root of trust",
     ],
   },
@@ -214,7 +214,7 @@ export const products: Product[] = [
       { label: "Protection", value: "Snapshots and replication" },
     ],
     useCases: [
-      "Virtualized and database workloads",
+      "Virtualised and database workloads",
       "File services consolidation",
       "Replication for disaster recovery",
     ],

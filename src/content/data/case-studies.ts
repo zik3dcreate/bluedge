@@ -61,7 +61,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     vendors: ["microsoft", "crowdstrike", "palo-alto-networks"],
     results: [
-      { value: "6 wks", label: "From kickoff to live SOC" },
+      { value: "6 wks", label: "From kick-off to live SOC" },
       { value: "91%", label: "Fewer unhandled alerts" },
       { value: "2,000+", label: "Users protected" },
       { value: "<15 min", label: "Critical alert triage target" },

@@ -47,6 +47,12 @@
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 800;
 
+  /* Inner-page H1 (homepage hero uses text-display) */
+  --text-h1: clamp(2.25rem, 1.722rem + 2.254vw, 3.75rem); /* 36 → 60px */
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 800;
+
   --text-h2: clamp(2rem, 1.648rem + 1.502vw, 3rem); /* 32 → 48px */
   --text-h2--line-height: 1.05;
   --text-h2--letter-spacing: -0.02em;
@@ -233,6 +239,13 @@
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
+    /* In-page anchors land below the fixed header */
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-body text-foreground antialiased;

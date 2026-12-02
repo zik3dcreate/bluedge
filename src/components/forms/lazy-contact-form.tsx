@@ -25,6 +25,7 @@ const ContactForm = dynamic(
 
 type LazyContactFormProps = {
   idPrefix?: string;
+  defaultService?: string;
   className?: string;
 };
 
@@ -32,7 +33,7 @@ type LazyContactFormProps = {
  * Loads the contact form's code when it comes within ~600px of the viewport.
  * The form needs JavaScript to work anyway, so nothing is lost for no-JS users.
  */
-export function LazyContactForm({ idPrefix, className }: LazyContactFormProps) {
+export function LazyContactForm({ idPrefix, defaultService, className }: LazyContactFormProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
 
@@ -55,7 +56,7 @@ export function LazyContactForm({ idPrefix, className }: LazyContactFormProps) {
   return (
     <div ref={ref} className="min-w-0">
       {show ? (
-        <ContactForm idPrefix={idPrefix} className={className} />
+        <ContactForm idPrefix={idPrefix} defaultService={defaultService} className={className} />
       ) : (
         <FormSkeleton className={className} />
       )}

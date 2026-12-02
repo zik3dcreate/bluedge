@@ -2,7 +2,12 @@ import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { cn } from "@/lib/utils";
 
 type StatCardProps = {
-  value: number;
+  /**
+   * A number, or a display string such as "99.9%", "24/7", "<15 min" or
+   * "2,000+". Strings with a leading number animate that number; others
+   * (e.g. "N+1", "Monthly") render as-is.
+   */
+  value: number | string;
   prefix?: string;
   suffix?: string;
   decimals?: number;
@@ -14,7 +19,17 @@ type StatCardProps = {
   className?: string;
 };
 
-/** Big animated number + label. Works on white, ice and navy surfaces. */
+/** Splits "<15 min" into { prefix: "<", value: 15, decimals: 0, suffix: " min" }. */
+function parseStat(value: string) {
+  const m = value.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  if (!m) return null;
+  const [, prefix = "", num = "", suffix = ""] = m;
+  const n = Number(num.replace(/,/g, ""));
+  if (!Number.isFinite(n)) return null;
+  return { prefix, value: n, decimals: num.split(".")[1]?.length ?? 0, suffix };
+}
+
+/** Big (animated where possible) stat + label. Works on white, ice and navy surfaces. */
 export function StatCard({
   value,
   prefix,
@@ -26,17 +41,31 @@ export function StatCard({
   className,
 }: StatCardProps) {
   const card = variant === "card";
+  const parsed =
+    typeof value === "number"
+      ? { prefix: prefix ?? "", value, decimals: decimals ?? 0, suffix: suffix ?? "" }
+      : parseStat(value);
+
   return (
     <div
       data-tone={card ? "light" : undefined}
       className={cn(
         "flex flex-col gap-2",
-        card && "rounded-card border bg-white p-6 shadow-card sm:p-8",
+        card && "h-full rounded-card border bg-white p-6 shadow-card sm:p-8",
         className,
       )}
     >
       <p className="font-heading text-h2 text-navy-700 on-dark:text-white">
-        <AnimatedCounter value={value} prefix={prefix} suffix={suffix} decimals={decimals} />
+        {parsed ? (
+          <AnimatedCounter
+            value={parsed.value}
+            prefix={parsed.prefix}
+            suffix={parsed.suffix}
+            decimals={parsed.decimals}
+          />
+        ) : (
+          value
+        )}
       </p>
       <p className="font-semibold text-navy-700 on-dark:text-accent-400">{label}</p>
       {description && <p className="text-sm text-slate-600 on-dark:text-ice-50">{description}</p>}

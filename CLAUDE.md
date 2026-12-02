@@ -172,3 +172,24 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Drafts:** everything is `draft: true` with `todo` notes for facts to confirm; `content:check` prints the counts. Drafts are shown unless `CONTENT_HIDE_DRAFTS=true`.
 - **Icons:** content stores icon names (`src/content/icon-names.ts`), and `CONTENT_ICONS` / `<ContentIcon>` map them to Lucide components. Add new icons in both places.
 - **Homepage:** `src/content/home.ts` keeps homepage-only copy (headings, stats band, CTA); industries, case studies and testimonials come from the content API.
+
+## Services pages
+
+- **`/services`:** hero, all 8 services, the 5-step approach, CTA. **`/services/[slug]`:** statically generated with `generateStaticParams` from `getServices()`; `dynamicParams = false`, so unknown slugs 404. Page copy lives in `src/content/services-page.ts`, per-service copy in `src/content/data/services.ts`.
+- **Template order:** breadcrumbs and hero (H1 = `heroHeadline`), problem + 3 stats, what's included (6), challenges (5) with `detailImage` (desktop only), approach (`StepsTimeline`), partners (`#tech-stack`), related case study (falls back to the first case study), FAQ accordion + FAQPage JSON-LD, then `ContactSection` with the service pre-selected.
+- **Metadata:** each page sets its title, description, canonical URL and an Open Graph/Twitter image from the service's hero slot.
+- **Shared pieces:**
+  - `StepsTimeline` (`src/components/sections/shared/`)
+  - `FeatureCard`
+  - `JsonLd`
+  - `ContactSection` props (eyebrow, title, lead, defaultService)
+  - `ContactForm defaultService`
+  - `StatCard` accepts display strings like "24/7" or "<15 min" and animates the number when there is one
+- **Type sizes:** `text-h1` (36→60px) is the inner-page H1 and is the default for `SectionHeading as="h1"`. `text-display` is reserved for the homepage hero.
+- In-page anchors land below the fixed header (`scroll-padding-top` on `html`); smooth scrolling is on only when reduced motion is not requested.
+
+## Copy and proofreading
+
+- Use British English (-ise, -our, -re): organisation, optimise, virtualisation, data centre. URL slugs keep their existing spelling (e.g. `cloud-virtualization`, `compute-data-center`) so links don't break. HTML tokens like `autocomplete="organization"` must stay as they are.
+- Run `npm run spell` (cspell, en-GB) before committing copy. Add genuine brand or technical terms to `cspell.json` `words`, never misspellings.
+- Avoid semicolons in headlines; use two short sentences.

@@ -18,6 +18,11 @@ export const services: Service[] = [
     heroHeadline: "Networks built for the way your business actually works",
     summary:
       "We design, deploy and support campus, data centre and wide-area networks that stay fast, segmented and visible, from the core switch to the last access point.",
+    problem: {
+      title: "When the network struggles, everything struggles",
+      text: "Every application, call and transaction crosses your network. Slow links, flat designs and missing visibility turn small faults into company-wide outages, and most teams only find out when users complain. A well-designed, monitored network removes that risk.",
+    },
+    detailImage: "products-hero",
     stats: [
       { value: "99.9%", label: "Target network availability" },
       { value: "24/7", label: "Monitoring available" },
@@ -125,12 +130,17 @@ export const services: Service[] = [
     draft: true,
     todo: [STATS_TODO],
     slug: "compute-data-center",
-    title: "Compute & Data Center",
+    title: "Compute & Data Centre",
     icon: "cpu",
     image: "svc-compute",
     heroHeadline: "Compute capacity that keeps pace with your workloads",
     summary:
       "From rack servers and hyperconverged clusters to GPU nodes and data centre power and cooling, we size, build and support the platforms your applications run on.",
+    problem: {
+      title: "Your applications are only as reliable as the platform underneath",
+      text: "Ageing servers, crowded server rooms and expired warranties are a quiet risk until a host fails during the busiest week of the year. Right-sized, redundant compute keeps applications running and makes growth a planned decision instead of an emergency.",
+    },
+    detailImage: "case-3",
     stats: [
       { value: "30%", label: "Typical consolidation saving" },
       { value: "N+1", label: "Redundancy as standard" },
@@ -142,7 +152,7 @@ export const services: Service[] = [
         text: "Right-sized rack and blade servers based on measured workload data, not guesswork.",
       },
       {
-        title: "Virtualization platforms",
+        title: "Virtualisation platforms",
         text: "Hypervisor clusters with high availability, live migration and capacity headroom.",
       },
       {
@@ -244,6 +254,11 @@ export const services: Service[] = [
     heroHeadline: "Security that protects the business without slowing it down",
     summary:
       "Next-generation firewalls, endpoint protection, zero-trust access and regular testing, designed as one layered defence and run by engineers who understand your network.",
+    problem: {
+      title: "Attackers need one gap. You need to close them all.",
+      text: "Ransomware, phishing and stolen credentials hit organisations of every size, and the cost is measured in days of downtime and lost trust. Layered controls, constant monitoring and regular testing make you a much harder target.",
+    },
+    detailImage: "hero-security",
     stats: [
       { value: "<15 min", label: "Target critical alert triage" },
       { value: "24/7", label: "Threat monitoring option" },
@@ -363,6 +378,11 @@ export const services: Service[] = [
     heroHeadline: "Round-the-clock eyes on your network and security",
     summary:
       "Our network and security operations centres monitor your infrastructure 24/7, fix issues before users notice and respond to threats, with clear SLAs and monthly reporting.",
+    problem: {
+      title: "Problems don't wait for office hours",
+      text: "Most outages and attacks start when nobody is watching: overnight, at weekends and during holidays. Building an in-house team to cover every hour is expensive and hard to staff. A managed NOC and SOC gives you that coverage with clear accountability.",
+    },
+    detailImage: "case-2",
     stats: [
       { value: "24/7/365", label: "Monitoring coverage" },
       { value: "15 min", label: "Target P1 response" },
@@ -470,12 +490,17 @@ export const services: Service[] = [
     draft: true,
     todo: [STATS_TODO],
     slug: "cloud-virtualization",
-    title: "Cloud & Virtualization",
+    title: "Cloud & Virtualisation",
     icon: "cloud",
     image: "svc-cloud",
     heroHeadline: "The right workload in the right place, on-premises or in the cloud",
     summary:
       "We help you decide what belongs in public cloud, private cloud or on-premises, then migrate, secure and run it with clear costs and governance.",
+    problem: {
+      title: "Cloud is a tool, not a strategy",
+      text: "Moving to the cloud without a plan often brings higher bills, new security gaps and applications that run worse than before. The right result comes from deciding, workload by workload, where each system belongs and running it with clear costs and governance.",
+    },
+    detailImage: "hero-cloud",
     stats: [
       { value: "20–40%", label: "Typical cost optimisation" },
       { value: "Hybrid", label: "On-prem + cloud designs" },
@@ -589,6 +614,11 @@ export const services: Service[] = [
     heroHeadline: "Storage that scales and backups you can actually restore",
     summary:
       "Enterprise storage, immutable backups and tested disaster recovery, so your data is fast to access, safe from ransomware and recoverable when it matters.",
+    problem: {
+      title: "A backup you haven't restored is only a hope",
+      text: "Data grows every month, and ransomware now targets backups first. Many organisations discover their backups are incomplete or too slow to restore only when they need them. Protected, tested backups turn a potential disaster into a planned recovery.",
+    },
+    detailImage: "hero-main",
     stats: [
       { value: "3-2-1", label: "Backup rule as standard" },
       { value: "Immutable", label: "Ransomware-resistant copies" },
@@ -702,6 +732,11 @@ export const services: Service[] = [
     heroHeadline: "Calls and meetings that just work, in every room",
     summary:
       "IP telephony, contact centres and video-equipped meeting rooms integrated with the tools your team already uses, deployed and supported end to end.",
+    problem: {
+      title: "Every minute lost to meeting-room tech adds up",
+      text: "Meetings that start late, calls that drop and remote colleagues who can't be heard waste time across the whole organisation. Simple, standardised rooms and reliable calling make hybrid work feel effortless.",
+    },
+    detailImage: "about-story",
     stats: [
       { value: "1-touch", label: "Join meetings in one tap" },
       { value: "Hybrid", label: "Office + remote ready" },
@@ -815,6 +850,11 @@ export const services: Service[] = [
     heroHeadline: "Custom software, built to scale and built to last",
     summary:
       "Web and mobile applications, integrations and modernisation projects delivered in short, transparent sprints, with the infrastructure expertise to run them reliably.",
+    problem: {
+      title: "Off-the-shelf software rarely fits the way you work",
+      text: "Teams end up working around tools that don't match their processes, re-keying data between systems and maintaining fragile spreadsheets. Well-built custom software and integrations remove that friction and grow with the business.",
+    },
+    detailImage: "hero-software",
     stats: [
       { value: "2-week", label: "Sprint cadence" },
       { value: "CI/CD", label: "Automated delivery" },

@@ -44,10 +44,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Heading
         id={id}
-        className={cn(
-          Heading === "h1" ? "text-display" : "text-h2",
-          "text-navy-700 on-dark:text-white",
-        )}
+        className={cn(Heading === "h1" ? "text-h1" : "text-h2", "text-navy-700 on-dark:text-white")}
       >
         {title}
       </Heading>

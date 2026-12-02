@@ -77,6 +77,10 @@ export const serviceSchema = z.object({
   image: imageSlot,
   heroHeadline: text(10, 90),
   summary: text(60, 400),
+  /** Problem statement shown beside the 3 stats. */
+  problem: z.object({ title: text(10, 90), text: text(80, 700) }),
+  /** Image beside "Challenges we solve" (desktop only). */
+  detailImage: imageSlot,
   stats: z.array(statSchema).length(3),
   included: z.array(titledText).length(6),
   challenges: z.array(titledText).length(5),

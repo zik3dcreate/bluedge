@@ -48,7 +48,7 @@ export const homeHero = {
     {
       id: "cloud",
       label: "Cloud",
-      eyebrow: "Cloud & virtualization",
+      eyebrow: "Cloud & virtualisation",
       subcopy:
         "Private, public and hybrid cloud platforms, migrated and managed with clear costs and SLAs.",
       image: "hero-cloud",
