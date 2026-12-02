@@ -64,8 +64,13 @@ export const siteConfig: SiteConfig = {
   primaryCta: { label: "Talk to an Engineer", href: "/contact" },
   secondaryCta: { label: "Explore Services", href: "/services" },
 
-  // TODO: add real profile URLs; leave keys out until they exist.
-  social: {},
+  // TODO: replace with the real profile URLs. Remove a key to hide its icon.
+  social: {
+    linkedin: "https://www.linkedin.com/company/TODO",
+    facebook: "https://www.facebook.com/TODO",
+    instagram: "https://www.instagram.com/TODO",
+    x: "https://x.com/TODO",
+  },
 };
 
 /* Derived helpers: use these instead of building links by hand. */

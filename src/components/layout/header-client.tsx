@@ -10,6 +10,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { siteConfig } from "@/config/site";
 import { mainNav, navServices, serviceHref, servicesNav } from "@/content/navigation";
 import { uiCopy } from "@/content/ui";
+import { setMobileNavOpen } from "@/lib/ui-state";
 import { cn } from "@/lib/utils";
 
 /** Routes whose first section is a dark hero: header starts transparent over it. */
@@ -52,6 +53,11 @@ export function HeaderClient({ megaMenuFeature }: HeaderClientProps) {
     setServicesOpen(false);
     setMobileOpen(false);
   }, [pathname]);
+
+  /* Share drawer state (e.g. the floating WhatsApp button hides while open) */
+  useEffect(() => {
+    setMobileNavOpen(mobileOpen);
+  }, [mobileOpen]);
 
   const closeServices = useCallback((returnFocus = false) => {
     setServicesOpen(false);

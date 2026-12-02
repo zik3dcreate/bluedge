@@ -21,5 +21,6 @@ export const uiCopy = {
   closeMenu: "Close menu",
   call: "Call us",
   whatsapp: "WhatsApp",
+  whatsappChat: "Chat with us on WhatsApp",
   homeLink: (name: string) => `${name} home`,
 } as const;
