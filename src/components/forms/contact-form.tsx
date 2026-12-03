@@ -11,6 +11,7 @@ import { FormError, FormSuccess, Honeypot } from "@/components/forms/form-status
 import { Turnstile, type TurnstileHandle } from "@/components/forms/turnstile";
 import { contactFormContent as c } from "@/content/contact-form";
 import { formStatusCopy, type FormStatusCode } from "@/content/forms";
+import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import { submitContact } from "@/lib/forms/actions";
 import {
@@ -100,6 +101,7 @@ export function ContactForm({
       if (result.ok) {
         reset();
         setStatus("success");
+        track("form_submit", { form_type: kind, location: idPrefix });
         return;
       }
       Object.entries(result.fieldErrors ?? {}).forEach(([name, message], i) =>

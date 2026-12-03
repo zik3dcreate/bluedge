@@ -25,7 +25,7 @@ export type SiteContact = {
     mapUrl?: string;
     /**
      * Optional map embed URL (e.g. Google Maps "Embed a map" src). Until it is set,
-     * <MapEmbed> shows a placeholder. TODO: add once the address is final (prompt 17).
+     * <MapEmbed> shows a placeholder; once set it's a click-to-load map. TODO: add once the address is final.
      */
     mapEmbedUrl?: string;
   };
@@ -111,6 +111,12 @@ export function contactLinksFor(contact: SiteContact): ContactLinks {
     mailto: `mailto:${contact.email}`,
     whatsapp: `https://wa.me/${contact.whatsapp}`,
   };
+}
+
+/** wa.me link with a pre-filled message. Use <WhatsAppLink> in components (adds the current page). */
+export function whatsappHref(number: string, message?: string): string {
+  const base = `https://wa.me/${number}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
 export function formatAddress(contact: SiteContact): string {

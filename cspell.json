@@ -57,7 +57,9 @@
     "wordmark",
     "wordmarks",
     "GROQ",
-    "Stega"
+    "Stega",
+    "Brevo",
+    "lifecyclestage"
   ],
   "ignoreWords": [
     "Dialog",

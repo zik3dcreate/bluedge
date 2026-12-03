@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
+import { LazyNewsletterForm } from "@/components/forms/lazy-newsletter-form";
 import { FooterColumn } from "@/components/layout/footer-column";
 import { Logo } from "@/components/layout/logo";
 import {
@@ -12,7 +14,11 @@ import {
 } from "@/components/ui/brand-icons";
 import { contactLinksFor, formatAddress, siteConfig, type SiteConfig } from "@/config/site";
 import { getSiteSettings } from "@/lib/content";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
+import { integrations } from "@/config/integrations";
+import { consentContent } from "@/content/consent";
 import { footerContent as f, socialLabels } from "@/content/footer";
+import { newsletterContent as n } from "@/content/insights-page";
 import { navServices, serviceHref } from "@/content/navigation";
 
 type SocialKey = keyof SiteConfig["social"];
@@ -127,17 +133,14 @@ export async function SiteFooter() {
                   {contact.email}
                 </a>
               </p>
-              <p className="flex gap-3">
-                <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-accent-400" />
-                <a
-                  href={links.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={footerLink}
-                >
-                  {f.contactLabels.whatsappAction}
-                </a>
-              </p>
+              {integrations.whatsapp.enabled && (
+                <p className="flex gap-3">
+                  <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-accent-400" />
+                  <WhatsAppLink number={contact.whatsapp} className={footerLink}>
+                    {f.contactLabels.whatsappAction}
+                  </WhatsAppLink>
+                </p>
+              )}
               <p className="flex gap-3">
                 <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
                 <span>
@@ -149,8 +152,31 @@ export async function SiteFooter() {
           </FooterColumn>
         </div>
 
+        {/* Newsletter (double opt-in, same action as /insights) */}
+        <div
+          data-track-location="footer_newsletter"
+          className="mt-12 grid gap-5 border-t border-white/15 pt-8 lg:grid-cols-2 lg:items-center lg:gap-12"
+        >
+          <div>
+            <h2 className="font-heading text-lg font-bold text-white">{f.newsletter.title}</h2>
+            <p className="mt-1 text-sm">{f.newsletter.text}</p>
+          </div>
+          <LazyNewsletterForm
+            copy={{
+              label: n.label,
+              placeholder: n.placeholder,
+              submit: n.submit,
+              submitting: n.submitting,
+              error: n.error,
+              success: n.success,
+              rateLimited: n.rateLimited,
+              serverError: n.serverError,
+            }}
+          />
+        </div>
+
         {/* Certifications (TODO: placeholders, confirm before launch) */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6">
           <h2 className="text-xs font-semibold tracking-[0.12em] text-white uppercase">
             {f.certifications.label}
           </h2>
@@ -183,6 +209,11 @@ export async function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {integrations.consent.enabled && (
+              <li>
+                <CookieSettingsButton label={consentContent.footerLink} className={footerLink} />
+              </li>
+            )}
           </ul>
         </div>
       </div>

@@ -126,6 +126,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               <a
                 href={cs.pdf}
                 download
+                data-track="case_study_download"
+                data-track-label={cs.slug}
                 className="inline-flex h-14 items-center justify-center gap-2 rounded-button bg-accent-400 px-8 text-base font-semibold text-navy-900 transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
               >
                 <FileDown aria-hidden className="size-5" />

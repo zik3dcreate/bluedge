@@ -205,6 +205,6 @@ export const homeContact = {
   titleBefore: "Let's discuss your",
   titleHighlight: "environment",
   lead: "Call, message or send the form. We usually reply within one business day.",
-  mapPlaceholder: "Map placeholder: an interactive office map is added in prompt 17.",
+  mapPlaceholder: "The office map will appear here once our address is confirmed.",
   mapLabel: "Office location",
 };

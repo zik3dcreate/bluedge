@@ -1,5 +1,8 @@
 import { MapPin } from "lucide-react";
+import { ClickToLoadEmbed } from "@/components/ui/click-to-load-embed";
 import { CircuitPattern } from "@/components/ui/circuit-pattern";
+import { integrations } from "@/config/integrations";
+import { embedContent } from "@/content/consent";
 import { cn } from "@/lib/utils";
 
 type MapEmbedProps = {
@@ -13,31 +16,33 @@ type MapEmbedProps = {
 };
 
 /**
- * Office map. Renders a lazy-loaded iframe once a map embed URL is set (Site
- * settings in Sanity, or src/config/site.ts); until then, a branded placeholder. (Third-party maps
- * set cookies: gate behind cookie consent when enabled, prompt 17.)
+ * Office map (Google Maps embed URL from Site settings). Click-to-load: a
+ * branded placeholder first, the iframe only after a click or once embedded
+ * content is allowed in the cookie preferences, for performance and privacy.
+ * Without a URL (or with NEXT_PUBLIC_MAPS_ENABLED=false) it stays a static placeholder.
  */
 export function MapEmbed({ label, placeholder, embedUrl, className }: MapEmbedProps) {
-  const frame = "relative isolate aspect-video overflow-hidden rounded-card border bg-white";
-  if (embedUrl) {
+  if (embedUrl && integrations.maps.enabled) {
     return (
-      <div className={cn(frame, className)}>
-        <iframe
-          src={embedUrl}
-          title={label}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 size-full border-0"
-          allowFullScreen
-        />
-      </div>
+      <ClickToLoadEmbed
+        title={label}
+        src={embedUrl}
+        icon={<MapPin className="size-8" />}
+        buttonLabel={embedContent.mapButton}
+        notice={embedContent.mapNotice}
+        frameClassName="aspect-video"
+        className={className}
+      />
     );
   }
   return (
     <div
       role="img"
       aria-label={label}
-      className={cn(frame, "flex items-center justify-center p-6 text-center", className)}
+      className={cn(
+        "relative isolate flex aspect-video items-center justify-center overflow-hidden rounded-card border bg-white p-6 text-center",
+        className,
+      )}
     >
       <CircuitPattern className="absolute inset-0 -z-10 size-full text-brand-500/15" />
       <div className="flex flex-col items-center gap-2">

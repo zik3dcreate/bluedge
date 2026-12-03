@@ -11,6 +11,7 @@ import { Turnstile, type TurnstileHandle } from "@/components/forms/turnstile";
 import { Button } from "@/components/ui/button";
 import { applicationFormContent as c } from "@/content/careers-page";
 import type { FormStatusCode } from "@/content/forms";
+import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import { requestCvUpload, submitApplication } from "@/lib/forms/actions";
 import { CV_MIME_BY_EXT, cvExtension } from "@/lib/forms/cv";
@@ -119,6 +120,7 @@ export function ApplicationForm({
       if (!result.ok) return showErrors(result);
       reset();
       setStatus("success");
+      track("form_submit", { form_type: "application", job: fields.jobSlug });
     } catch {
       setStatus("network");
     } finally {

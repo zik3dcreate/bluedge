@@ -24,5 +24,8 @@ export const uiCopy = {
   call: "Call us",
   whatsapp: "WhatsApp",
   whatsappChat: "Chat with us on WhatsApp",
+  /** Pre-filled WhatsApp message; the page URL tells the team what the visitor was reading. */
+  whatsappMessage: (pageUrl: string) =>
+    `Hello Bluedge, I'd like to talk to an engineer. I was looking at: ${pageUrl}`,
   homeLink: (name: string) => `${name} home`,
 } as const;

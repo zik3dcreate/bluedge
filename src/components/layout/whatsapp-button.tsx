@@ -1,6 +1,7 @@
 "use client";
 
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { uiCopy } from "@/content/ui";
 import { useMobileNavOpen } from "@/lib/ui-state";
 import { cn } from "@/lib/utils";
@@ -10,14 +11,13 @@ import { cn } from "@/lib/utils";
  * drawer is open. Brand colours (navy-900 glyph on accent-400 = 7.51:1)
  * rather than WhatsApp green, which fails 3:1 with a white glyph.
  */
-export function WhatsAppButton({ href }: { href: string }) {
+export function WhatsAppButton({ number }: { number: string }) {
   const drawerOpen = useMobileNavOpen();
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <WhatsAppLink
+      number={number}
+      data-track-location="floating_button"
       aria-label={uiCopy.whatsappChat}
       aria-hidden={drawerOpen || undefined}
       tabIndex={drawerOpen ? -1 : undefined}
@@ -30,6 +30,6 @@ export function WhatsAppButton({ href }: { href: string }) {
       )}
     >
       <WhatsAppIcon className="size-7" />
-    </a>
+    </WhatsAppLink>
   );
 }

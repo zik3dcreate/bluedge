@@ -74,13 +74,13 @@ export function Button(props: ButtonProps) {
     const external = /^(https?:|mailto:|tel:)/.test(href);
     if (external) {
       return (
-        <a href={href} className={classes} {...(rest as ComponentPropsWithoutRef<"a">)}>
+        <a href={href} className={classes} data-cta="" {...(rest as ComponentPropsWithoutRef<"a">)}>
           {content}
         </a>
       );
     }
     return (
-      <Link href={href} className={classes} {...rest}>
+      <Link href={href} className={classes} data-cta="" {...rest}>
         {content}
       </Link>
     );

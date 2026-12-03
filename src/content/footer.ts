@@ -42,6 +42,11 @@ export const footerContent = {
     ],
   },
 
+  newsletter: {
+    title: "Bluedge Insights, once a month",
+    text: "Practical security and infrastructure advice from our engineers. No spam; unsubscribe any time.",
+  },
+
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms-of-service" },

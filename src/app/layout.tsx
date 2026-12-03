@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { ConsentManager } from "@/components/consent/consent-manager";
 import { DraftModeBanner } from "@/components/layout/draft-mode-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { UtmCapture } from "@/components/layout/utm-capture";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { colors } from "@/config/tokens";
-import { contactLinksFor, siteConfig } from "@/config/site";
+import { integrations } from "@/config/integrations";
+import { siteConfig } from "@/config/site";
 import { uiCopy } from "@/content/ui";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
@@ -70,6 +72,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const { contact } = await getSiteSettings();
+  // The banner is only needed when something on the site actually needs consent.
+  const consentNeeded =
+    integrations.analytics.enabled ||
+    integrations.calendly.enabled ||
+    (integrations.maps.enabled && Boolean(contact.address.mapEmbedUrl));
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="flex min-h-dvh flex-col">
@@ -84,8 +91,13 @@ export default async function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <WhatsAppButton href={contactLinksFor(contact).whatsapp} />
+        {integrations.whatsapp.enabled && <WhatsAppButton number={contact.whatsapp} />}
         <UtmCapture />
+        <ConsentManager
+          enabled={integrations.consent.enabled}
+          needed={consentNeeded}
+          gaId={integrations.analytics.enabled ? integrations.analytics.gaId : undefined}
+        />
         <DraftModeBanner />
       </body>
     </html>

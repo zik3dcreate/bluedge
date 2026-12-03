@@ -156,6 +156,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <a
                 href={product.datasheet}
                 download
+                data-track="datasheet_download"
+                data-track-label={product.slug}
                 className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-button border-2 border-navy-700 px-8 text-base font-semibold text-navy-700 transition-colors hover:bg-navy-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:w-auto"
               >
                 <FileDown aria-hidden className="size-5" />

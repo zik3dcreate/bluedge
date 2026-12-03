@@ -1,5 +1,6 @@
 import { CaseStudyCard } from "@/components/cards/case-study-card";
 import { HeaderClient } from "@/components/layout/header-client";
+import { integrations } from "@/config/integrations";
 import { contactLinksFor } from "@/config/site";
 import { megaMenuFeature as f } from "@/content/navigation";
 import { getSiteSettings } from "@/lib/content";
@@ -15,7 +16,7 @@ export async function SiteHeader() {
     <HeaderClient
       quickContact={{
         tel: links.tel,
-        whatsapp: links.whatsapp,
+        whatsapp: integrations.whatsapp.enabled ? contact.whatsapp : null,
         phoneDisplay: contact.phoneDisplay,
       }}
       megaMenuFeature={

@@ -2,6 +2,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { LazyContactForm } from "@/components/forms/lazy-contact-form";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
+import { integrations } from "@/config/integrations";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
@@ -74,16 +76,13 @@ export async function ContactSection({
                   {contact.email}
                 </a>
               </Row>
-              <Row icon={<WhatsAppIcon className="size-5" />} label={l.whatsapp}>
-                <a
-                  href={links.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  {l.whatsappAction}
-                </a>
-              </Row>
+              {integrations.whatsapp.enabled && (
+                <Row icon={<WhatsAppIcon className="size-5" />} label={l.whatsapp}>
+                  <WhatsAppLink number={contact.whatsapp} className={linkClass}>
+                    {l.whatsappAction}
+                  </WhatsAppLink>
+                </Row>
+              )}
               <Row icon={<Clock aria-hidden className="size-5" />} label={l.hours}>
                 {contact.hours}
               </Row>

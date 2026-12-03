@@ -31,7 +31,9 @@ function setup(overrides: Partial<FormDeps> = {}) {
     createQuote: vi.fn(async () => ({ id: "quote_1" })),
     createApplication: vi.fn(async () => ({ id: "app_1" })),
     upsertSubscriber: vi.fn(async () => ({ confirmed: false })),
-    confirmSubscriber: vi.fn(async () => true),
+    confirmSubscriber: vi.fn(
+      async () => ({ email: "reader@example.com" }) as { email: string } | null,
+    ),
   } satisfies SubmissionRepo;
   const sent: EmailMessage[] = [];
   const files = new Map<string, { bytes: Uint8Array; contentType: string }>();
@@ -206,6 +208,48 @@ describe("handleContact", () => {
       ok: true,
     });
     expect(deps.log).toHaveBeenCalledWith(expect.stringMatching(/email failed/), expect.any(Error));
+  });
+
+  it("pushes quotes to the CRM with readable labels when one is configured", async () => {
+    const crm = { name: "hubspot", pushLead: vi.fn(async () => {}) };
+    const { deps } = setup({ crm });
+    const values = {
+      ...enquiry,
+      kind: "quote",
+      company: "Acme Textiles",
+      product: "2 × firewalls",
+      scope: "",
+      budget: "1m-5m",
+      timeline: "asap",
+    };
+    expect(await handleContact({ values, meta: meta() }, ctx, deps)).toEqual({ ok: true });
+    expect(crm.pushLead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "quote",
+        email: "ayesha@example.com",
+        company: "Acme Textiles",
+        service: "Cybersecurity",
+        reference: "quote_1",
+        sourcePage: "/services/cybersecurity",
+        details: expect.arrayContaining([{ label: "Budget range", value: "PKR 1–5 million" }]),
+      }),
+    );
+  });
+
+  it("still succeeds (and logs) when the CRM push fails", async () => {
+    const crm = { name: "hubspot", pushLead: vi.fn(async () => Promise.reject(new Error("429"))) };
+    const { deps, repo } = setup({ crm });
+    expect(await handleContact({ values: enquiry, meta: meta() }, ctx, deps)).toEqual({ ok: true });
+    expect(repo.createLead).toHaveBeenCalled();
+    expect(deps.log).toHaveBeenCalledWith(expect.stringMatching(/hubspot/), expect.any(Error));
+  });
+
+  it("doesn't push honeypot or invalid submissions to the CRM", async () => {
+    const crm = { name: "hubspot", pushLead: vi.fn(async () => {}) };
+    const { deps } = setup({ crm });
+    await handleContact({ values: enquiry, meta: meta({ website: "spam" }) }, ctx, deps);
+    await handleContact({ values: { ...enquiry, email: "nope" }, meta: meta() }, ctx, deps);
+    expect(crm.pushLead).not.toHaveBeenCalled();
   });
 });
 
@@ -399,9 +443,9 @@ describe("Prisma repo (mocked client)", () => {
       quoteRequest: { create: vi.fn() },
       jobApplication: { create: vi.fn() },
       newsletterSubscriber: {
-        findUnique: vi.fn(async () => ({ confirmed: true })),
+        findUnique: vi.fn(async () => ({ id: "sub_1", email: "a@b.co", confirmed: true })),
         upsert: vi.fn(),
-        updateMany: vi.fn(async () => ({ count: 1 })),
+        update: vi.fn(async () => ({})),
       },
     };
     const repo = prismaSubmissionRepo(prisma as never);
@@ -409,10 +453,15 @@ describe("Prisma repo (mocked client)", () => {
       confirmed: true,
     });
     expect(prisma.newsletterSubscriber.upsert).not.toHaveBeenCalled();
-    expect(await repo.confirmSubscriber("t")).toBe(true);
-    expect(prisma.newsletterSubscriber.updateMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { confirmToken: "t" } }),
+    expect(await repo.confirmSubscriber("t")).toEqual({ email: "a@b.co" });
+    expect(prisma.newsletterSubscriber.findUnique).toHaveBeenLastCalledWith({
+      where: { confirmToken: "t" },
+    });
+    expect(prisma.newsletterSubscriber.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: "sub_1" } }),
     );
+    prisma.newsletterSubscriber.findUnique.mockResolvedValueOnce(null as never);
+    expect(await repo.confirmSubscriber("unknown")).toBeNull();
   });
 });
 

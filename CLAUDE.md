@@ -269,7 +269,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Both tabs use `ContactForm`: `kind="enquiry"` or `kind="quote"`. The quote kind adds product, scope, budget and timeline, and makes company required.
   - The form comes first in the DOM, so it's first on mobile; on desktop it sits on the right.
 - **Contact schema:** a discriminated union on `kind`, so quote-only errors show in the same pass as the base errors. Don't put required-field rules in an object-level refine: Zod only runs it after every other field is valid.
-- **`MapEmbed`** renders an iframe once `siteConfig.contact.address.mapEmbedUrl` is set, and a placeholder until then. Gate it behind cookie consent in prompt 17.
+- **`MapEmbed`** is a static placeholder until `contact.address.mapEmbedUrl` is set (Site settings), then a click-to-load embed (see "Integrations").
 - **`TwoTone`:** a trailing `after` that starts with punctuation gets no leading space (e.g. ", not boxes").
 
 ## Forms backend
@@ -331,3 +331,35 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - It uploads both crops of every slot (falling back to the local SVG when Unsplash fails) and the partner wordmarks.
   - Builders live in `src/sanity/migrate.ts`; `tests/sanity.test.ts` round-trips them through the query shape and validation.
 - **Versions:** next-sanity 12+ needs Next 16 and React 19.2, so the project uses next-sanity 11 + Sanity 4 until Next is upgraded.
+
+## Integrations
+
+Every integration has an env flag and is documented in `.env.example`. Public flags live in `src/config/integrations.ts` (`integrations.*`, `envFlag()`); server-only ones (Brevo, HubSpot, Sentry server DSN) are read in their own modules. Account-based integrations stay off until their ID, URL or key is set.
+
+- **Cookie consent** (`src/components/consent/`, store in `src/lib/consent.ts`):
+  - One first-party cookie, `bluedge_consent` (`{v, analytics, embeds, at}`, about 6 months). Bump `CONSENT_VERSION` to ask everyone again.
+  - Categories: Essential (always on), Analytics (GA4) and Embedded content (Maps and Calendly load automatically).
+  - `<ConsentManager>` in the layout renders nothing on the server. It shows `ConsentBanner` (bottom sheet on mobile, compact bar from md) until a choice is made, and opens `ConsentPreferences` (Radix Dialog, switches) from the footer's "Cookie settings" button (`openConsentSettings()`).
+  - Accept and reject are one click each. The banner doesn't steal focus.
+  - Banner, preferences and GA are `next/dynamic` chunks, so returning visitors download none of them.
+  - The banner only appears when something needs consent: GA4, Calendly, or a map embed URL.
+  - Read consent in client components with `useConsent()` (`src/lib/use-consent.ts`).
+- **GA4** (`@next/third-parties`, `src/components/analytics/google-analytics.tsx`): rendered only once analytics is allowed. Withdrawing consent sets `ga-disable-<ID>` and deletes the `_ga*` cookies.
+  - Events: `track()` in `src/lib/analytics.ts` is a no-op until GA loads, so callers never check consent.
+  - One delegated click listener classifies clicks with the pure `classifyClick()`: `phone_click`, `email_click`, `whatsapp_click` (by href, no label, so no numbers or emails are sent), `datasheet_download` and `case_study_download` (`data-track` + `data-track-label`, or by URL), and `cta_click` (every `Button` link renders `data-cta`; label = button text).
+  - `location` comes from the nearest `data-track-location`, else header/footer, else the section id.
+  - Forms call `track("form_submit", { form_type })` on success (enquiry, quote, application, newsletter).
+- **WhatsApp:** `<WhatsAppLink number>` (client) builds `wa.me` links with `whatsappHref()` and a pre-filled message (`uiCopy.whatsappMessage`) that includes the current page URL. Use it for every WhatsApp link: the floating button, footer, contact page, contact section and mobile menu. `NEXT_PUBLIC_WHATSAPP_ENABLED=false` hides them all.
+- **Maps and Calendly:** `<ClickToLoadEmbed>` shows a branded placeholder (no third-party requests) until the visitor clicks, or loads lazily if Embedded content is allowed. After a click, focus moves into the iframe.
+  - `MapEmbed` uses it for `contact.address.mapEmbedUrl`.
+  - `BookCallSection` (on /contact) uses it for `NEXT_PUBLIC_CALENDLY_URL` (`https://calendly.com/<user>/<event>`).
+- **Newsletter:** double opt-in stays ours (Resend email, then `/newsletter/confirm`). `confirmNewsletter()` (`src/lib/newsletter/confirm.ts`) confirms in the database, then adds the email to the provider.
+  - `NEWSLETTER_PROVIDER=brevo` with `BREVO_API_KEY` and `BREVO_LIST_ID` syncs (Contacts API, `updateEnabled`). A provider failure is logged; the confirmation stands.
+  - The signup block is on /insights and in the footer; both post to `subscribeNewsletter`.
+- **HubSpot** (optional, `HUBSPOT_ENABLED=true` + `HUBSPOT_ACCESS_TOKEN`): `handleContact` pushes each saved enquiry or quote via `FormDeps.crm` (`src/lib/crm/hubspot.ts`).
+  - It creates a contact (`lifecyclestage: lead`); on 409 it updates the existing contact by email without touching its stage. It then adds a note with the request.
+  - Only standard properties are used. CRM failures are logged and never fail the form.
+- **Sentry:** `src/instrumentation.ts` (server, `onRequestError`), `src/instrumentation-client.ts` (browser) and `src/app/global-error.tsx`. Each loads `@sentry/nextjs` with a dynamic import only when a DSN is set (`NEXT_PUBLIC_SENTRY_DSN`, optional `SENTRY_DSN`), so it costs nothing otherwise.
+  - Options (`src/lib/sentry-options.ts`): errors only (tracing at 0 unless `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` is set), `sendDefaultPii: false`.
+  - `next.config.ts` wraps with `withSentryConfig` (from `@sentry/nextjs/config`) only for source-map upload, when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` are all set.
+- **Privacy policy:** the `cookies` section (`src/content/legal.ts`) names GA4, Maps, Calendly and Sentry. Keep it in sync when adding an integration (and add a consent category if it sets cookies).

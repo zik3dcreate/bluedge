@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
+import { BookCallSection } from "@/components/sections/contact/book-call-section";
 import { ContactTabs } from "@/components/sections/contact/contact-tabs";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
+import { integrations } from "@/config/integrations";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { Section } from "@/components/ui/section";
@@ -79,7 +82,10 @@ export default async function ContactPage() {
             </Suspense>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-8 lg:order-1">
+          <div
+            data-track-location="contact_details"
+            className="flex min-w-0 flex-col gap-8 lg:order-1"
+          >
             <h2 className="text-h3">{c.detailsTitle}</h2>
             <ul className="flex flex-col gap-5">
               <Row icon={<MapPin aria-hidden className="size-5" />} label={l.address}>
@@ -99,15 +105,16 @@ export default async function ContactPage() {
                 {contact.hours}
               </Row>
             </ul>
-            <a
-              href={links.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-button bg-accent-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:w-auto sm:self-start"
-            >
-              <WhatsAppIcon className="size-5" />
-              {c.whatsappCta}
-            </a>
+            {integrations.whatsapp.enabled && (
+              <WhatsAppLink
+                number={contact.whatsapp}
+                data-track-location="contact_page"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-button bg-accent-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:w-auto sm:self-start"
+              >
+                <WhatsAppIcon className="size-5" />
+                {c.whatsappCta}
+              </WhatsAppLink>
+            )}
             <MapEmbed
               label={c.mapLabel}
               placeholder={c.mapPlaceholder}
@@ -116,6 +123,8 @@ export default async function ContactPage() {
           </div>
         </div>
       </Section>
+
+      <BookCallSection />
     </>
   );
 }

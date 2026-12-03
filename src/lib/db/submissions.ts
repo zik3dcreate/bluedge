@@ -27,8 +27,8 @@ export interface SubmissionRepo {
     confirmToken: string;
     sourcePage?: string | null;
   }): Promise<{ confirmed: boolean }>;
-  /** Confirms the subscriber that owns `token`. False if the token is unknown. */
-  confirmSubscriber(token: string): Promise<boolean>;
+  /** Confirms the subscriber that owns `token`; returns their email, or null for an unknown token. */
+  confirmSubscriber(token: string): Promise<{ email: string } | null>;
 }
 
 /** Prisma-backed repo (production). */
@@ -38,7 +38,7 @@ export function prismaSubmissionRepo(prisma: {
   jobApplication: Pick<Prisma.JobApplicationDelegate, "create">;
   newsletterSubscriber: Pick<
     Prisma.NewsletterSubscriberDelegate,
-    "findUnique" | "upsert" | "updateMany"
+    "findUnique" | "upsert" | "update"
   >;
 }): SubmissionRepo {
   const id = { select: { id: true } } as const;
@@ -57,11 +57,15 @@ export function prismaSubmissionRepo(prisma: {
       return { confirmed: false };
     },
     async confirmSubscriber(token) {
-      const { count } = await prisma.newsletterSubscriber.updateMany({
+      const found = await prisma.newsletterSubscriber.findUnique({
         where: { confirmToken: token },
+      });
+      if (!found) return null;
+      await prisma.newsletterSubscriber.update({
+        where: { id: found.id },
         data: { confirmed: true, confirmedAt: new Date(), confirmToken: null },
       });
-      return count > 0;
+      return { email: found.email };
     },
   };
 }

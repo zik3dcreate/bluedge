@@ -22,3 +22,10 @@ export const notFoundContent = {
     },
   ],
 };
+
+/** Copy for src/app/global-error.tsx (shown only if the whole layout fails). */
+export const globalErrorContent = {
+  title: "Something went wrong",
+  text: "Sorry, this page couldn't load. Please try again. If it keeps happening, call or email us and we'll help directly.",
+  retry: "Try again",
+};

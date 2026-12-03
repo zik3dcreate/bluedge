@@ -15,6 +15,5 @@ export const contactPage = {
   tabsLabel: "Choose a form",
   tabs: { enquiry: "General enquiry", quote: "Request a quote" },
   mapLabel: "Office location",
-  mapPlaceholder:
-    "Map placeholder: the interactive office map is added with the integrations (prompt 17).",
+  mapPlaceholder: "The office map will appear here once our address is confirmed.",
 };

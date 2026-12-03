@@ -12,6 +12,7 @@ import { createElement } from "react";
 import type { z } from "zod";
 import { contactFormContent } from "@/content/contact-form";
 import { emailCopy } from "@/content/emails";
+import type { Crm, CrmLead } from "@/lib/crm/hubspot";
 import type { SubmissionRepo } from "@/lib/db/submissions";
 import type { EmailMessage, Mailer } from "@/lib/email/mailer";
 import { CustomerEmail } from "@/lib/email/templates/customer-email";
@@ -42,6 +43,8 @@ export type FormDeps = {
   teamEmail: string;
   siteUrl: string;
   log?: (message: string, err?: unknown) => void;
+  /** Optional CRM (HubSpot); new enquiries and quotes are pushed after saving. */
+  crm?: Crm | null;
 };
 
 /* ------------------------------------------------------------------ */
@@ -152,8 +155,46 @@ export async function handleContact(
     return fail("server");
   }
 
-  await sendAll(deps, contactEmails(v, id, meta.attribution, deps));
+  await Promise.all([
+    sendAll(deps, contactEmails(v, id, meta.attribution, deps)),
+    pushToCrm(deps, crmLead(v, id, meta.attribution)),
+  ]);
   return OK;
+}
+
+/** CRM failures are logged; the submission is already saved and emailed. */
+async function pushToCrm(deps: FormDeps, lead: CrmLead) {
+  if (!deps.crm) return;
+  try {
+    await deps.crm.pushLead(lead);
+  } catch (err) {
+    deps.log?.(`[forms] could not push lead to ${deps.crm.name}`, err);
+  }
+}
+
+function crmLead(v: ContactValues, id: string, attribution: Attribution | undefined): CrmLead {
+  const c = contactFormContent;
+  const t = emailCopy.team.labels;
+  return {
+    kind: v.kind,
+    name: v.name,
+    email: v.email,
+    phone: blank(v.phone),
+    company: blank(v.company),
+    service: label(c.serviceOptions, v.service),
+    message: v.message,
+    details:
+      v.kind === "quote"
+        ? [
+            { label: t.product, value: v.product },
+            ...(v.scope ? [{ label: t.quantity, value: v.scope }] : []),
+            { label: t.budget, value: label(c.budgetOptions, v.budget) },
+            { label: t.timeline, value: label(c.timelineOptions, v.timeline) },
+          ]
+        : undefined,
+    reference: id,
+    sourcePage: attribution?.sourcePage ?? null,
+  };
 }
 
 function contactEmails(

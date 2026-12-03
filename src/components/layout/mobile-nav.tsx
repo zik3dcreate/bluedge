@@ -5,13 +5,15 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Accordion as AccordionPrimitive, Dialog } from "radix-ui";
 import { Logo } from "@/components/layout/logo";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
+import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { mainNav, navServices, serviceHref, servicesNav } from "@/content/navigation";
 import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
 
-export type QuickContact = { tel: string; whatsapp: string; phoneDisplay: string };
+/** `whatsapp` is the number (digits) or null when WhatsApp is turned off. */
+export type QuickContact = { tel: string; whatsapp: string | null; phoneDisplay: string };
 
 type MobileNavProps = {
   quickContact: QuickContact;
@@ -152,21 +154,24 @@ export function MobileNav({ open, onOpenChange, pathname, quickContact }: Mobile
             </ul>
 
             {/* Quick contact links (from Site settings via SiteHeader) */}
-            <div className="mt-6 grid grid-cols-2 gap-3 border-t pt-6">
+            <div
+              data-track-location="mobile_menu"
+              className={cn(
+                "mt-6 grid gap-3 border-t pt-6",
+                quickContact.whatsapp ? "grid-cols-2" : "grid-cols-1",
+              )}
+            >
               <a href={quickContact.tel} className={quickLink}>
                 <Phone aria-hidden className="size-4 text-brand-600" />
                 {uiCopy.call}
                 <span className="sr-only">: {quickContact.phoneDisplay}</span>
               </a>
-              <a
-                href={quickContact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={quickLink}
-              >
-                <WhatsAppIcon className="size-4 text-brand-600" />
-                {uiCopy.whatsapp}
-              </a>
+              {quickContact.whatsapp && (
+                <WhatsAppLink number={quickContact.whatsapp} className={quickLink}>
+                  <WhatsAppIcon className="size-4 text-brand-600" />
+                  {uiCopy.whatsapp}
+                </WhatsAppLink>
+              )}
             </div>
           </nav>
 

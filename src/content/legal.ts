@@ -59,7 +59,8 @@ export const privacyPolicy: LegalDoc = {
       id: "cookies",
       heading: "Cookies and analytics",
       paragraphs: [
-        "[Placeholder] We use essential cookies to run the site and, with your consent, analytics cookies to understand how it is used. You can change your choice at any time through the cookie settings.",
+        "[Placeholder] We use essential cookies to run the site, including one that remembers your cookie choice for six months. With your consent we also use Google Analytics 4 to understand which pages and buttons help visitors (no advertising), and load embedded Google Maps and Calendly content, which set their own cookies. Without consent, maps and calendars load only when you click to show them.",
+        "[Placeholder] You can change your choice at any time through “Cookie settings” in the footer. We also use an error-monitoring service (Sentry) that records technical details of errors, without cookies or personal data, to keep the site working.",
       ],
     },
     {

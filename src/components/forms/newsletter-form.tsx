@@ -5,6 +5,7 @@ import { useId, useRef, useState } from "react";
 import { Honeypot } from "@/components/forms/form-status";
 import { Button } from "@/components/ui/button";
 import { inputClass } from "@/components/forms/field";
+import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import { subscribeNewsletter } from "@/lib/forms/actions";
 import { cn } from "@/lib/utils";
@@ -57,8 +58,10 @@ export function NewsletterForm({ copy, className }: NewsletterFormProps) {
             email,
             meta: { website: honeypot.current?.value ?? "", attribution: getAttribution() },
           });
-          if (result.ok) setDone(true);
-          else
+          if (result.ok) {
+            setDone(true);
+            track("form_submit", { form_type: "newsletter" });
+          } else
             setError(
               result.code === "validation"
                 ? copy.error

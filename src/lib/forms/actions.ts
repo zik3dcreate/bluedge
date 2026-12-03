@@ -6,6 +6,7 @@
  */
 import { headers } from "next/headers";
 import { siteConfig } from "@/config/site";
+import { getCrm } from "@/lib/crm/hubspot";
 import { getPrisma } from "@/lib/db/client";
 import { prismaSubmissionRepo, type SubmissionRepo } from "@/lib/db/submissions";
 import { getMailer } from "@/lib/email/mailer";
@@ -42,6 +43,7 @@ function deps(): FormDeps {
     teamEmail: siteConfig.notifications.teamEmail,
     siteUrl: siteConfig.url.replace(/\/$/, ""),
     log: (message, err) => console.error(message, err),
+    crm: getCrm(),
   };
 }
 

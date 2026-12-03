@@ -5,6 +5,8 @@ import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { newsletterConfirmContent as c } from "@/content/insights-page";
 import { getPrisma } from "@/lib/db/client";
 import { prismaSubmissionRepo } from "@/lib/db/submissions";
+import { confirmNewsletter } from "@/lib/newsletter/confirm";
+import { getNewsletterProvider } from "@/lib/newsletter/provider";
 import { INSIGHTS_PATH } from "@/lib/insights";
 
 export const metadata: Metadata = {
@@ -15,9 +17,12 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 async function confirm(token: string | undefined): Promise<boolean> {
-  if (!token || !/^[a-f0-9]{64}$/.test(token)) return false;
   try {
-    return await prismaSubmissionRepo(getPrisma()).confirmSubscriber(token);
+    return await confirmNewsletter(token, {
+      repo: prismaSubmissionRepo(getPrisma()),
+      provider: getNewsletterProvider(),
+      log: (message, err) => console.error(message, err),
+    });
   } catch (err) {
     console.error("[newsletter] confirmation failed", err);
     return false;
