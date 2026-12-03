@@ -13,11 +13,11 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { productsHub, productTemplate as t } from "@/content/products-page";
 import { uiCopy } from "@/content/ui";
 import {
+  getImageSlot,
   getPartnerBySlug,
   getProductBySlug,
   getProductCategoryBySlug,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return {};
-  const img = images[product.image].desktop;
+  const img = (await getImageSlot(product.image)).desktop;
   const url = productHref(product.slug);
   return {
     title: product.name,
@@ -73,7 +73,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     name: product.name,
     description: product.summary,
     url,
-    image: product.gallery.map((s) => images[s].desktop.src),
+    image: (await Promise.all(product.gallery.map((s) => getImageSlot(s)))).map(
+      (i) => i.desktop.src,
+    ),
     category: category?.name,
     ...(brand ? { brand: { "@type": "Brand", name: brand.name } } : {}),
     additionalProperty: product.specs

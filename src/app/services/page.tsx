@@ -9,25 +9,27 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { homeProcess } from "@/content/home";
 import { servicesHub as c } from "@/content/services-page";
-import { getServices } from "@/lib/content";
+import { getImageSlot, getServices } from "@/lib/content";
 
-const heroImg = images[c.heroImage].desktop;
-
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const heroImg = (await getImageSlot(c.heroImage)).desktop;
+  return {
+    title: c.meta.title,
     description: c.meta.description,
-    url: "/services",
-    images: [{ url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title }],
-  },
-};
+    alternates: { canonical: "/services" },
+    openGraph: {
+      title: `${c.meta.title} | ${siteConfig.name}`,
+      description: c.meta.description,
+      url: "/services",
+      images: [
+        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
+      ],
+    },
+  };
+}
 
 export default async function ServicesPage() {
   const services = await getServices();

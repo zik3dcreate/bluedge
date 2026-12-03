@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Placeholder photos (see src/config/images.ts). Remove once all real photos are local.
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+      // Images uploaded in Sanity (resized by Sanity's CDN or next/image).
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
     ],
   },
 };

@@ -1,9 +1,10 @@
 /**
  * Single source of truth for company identity and contact details.
  *
- * RULE: every component that shows a phone number, email, WhatsApp link,
- * address or opening hours MUST read it from `siteConfig.contact` (or the
- * helpers below). Never hard-code contact details anywhere else. The
+ * RULE: contact details and social links are editable in Sanity (Site
+ * settings). Components read them through `getSiteSettings()` in
+ * src/lib/content.ts, which falls back to the defaults below field by field.
+ * Never hard-code contact details anywhere else. The
  * competitor site showed conflicting details in different places; we won't.
  */
 
@@ -91,15 +92,28 @@ export const siteConfig: SiteConfig = {
   },
 };
 
+/** Editable in Sanity (Site settings). */
+export type SiteSettings = { contact: SiteContact; social: SiteConfig["social"] };
+
+/** Used when Sanity isn't configured, and for any field left empty there. */
+export const defaultSiteSettings: SiteSettings = {
+  contact: siteConfig.contact,
+  social: siteConfig.social,
+};
+
 /* Derived helpers: use these instead of building links by hand. */
 
-export const contactLinks = {
-  tel: `tel:${siteConfig.contact.phoneE164}`,
-  mailto: `mailto:${siteConfig.contact.email}`,
-  whatsapp: `https://wa.me/${siteConfig.contact.whatsapp}`,
-} as const;
+export type ContactLinks = { tel: string; mailto: string; whatsapp: string };
 
-export function formatAddress(contact: SiteContact = siteConfig.contact): string {
+export function contactLinksFor(contact: SiteContact): ContactLinks {
+  return {
+    tel: `tel:${contact.phoneE164}`,
+    mailto: `mailto:${contact.email}`,
+    whatsapp: `https://wa.me/${contact.whatsapp}`,
+  };
+}
+
+export function formatAddress(contact: SiteContact): string {
   const { line1, line2, city, country } = contact.address;
   return [line1, line2, city, country].filter(Boolean).join(", ");
 }

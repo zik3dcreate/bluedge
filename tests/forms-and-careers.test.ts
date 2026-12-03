@@ -116,7 +116,7 @@ describe("careers", () => {
 
   it("JobPosting JSON-LD has the required fields", () => {
     for (const job of content.jobs) {
-      const ld = jobPostingJsonLd(job, ["Benefit"]);
+      const ld = jobPostingJsonLd(job, ["Benefit"], "Karachi");
       expect(ld["@type"]).toBe("JobPosting");
       expect(ld.title).toBe(job.title);
       expect(ld.datePosted).toBe(job.postedAt);

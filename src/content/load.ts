@@ -2,8 +2,9 @@
  * Loads and validates ALL site content. Pure Node (no "server-only"), so the
  * build-time check (scripts/validate-content.ts) can run it too.
  *
- * Today: local TS data + MDX files. In prompt 16 a CMS adapter replaces the
- * raw sources here; the schemas and cross-reference checks stay the same.
+ * Two raw sources feed the same checks: the local TS data + MDX files
+ * (readLocalContent) and Sanity (src/sanity/content.ts). Either way the
+ * schemas and cross-reference checks below are identical.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,7 +31,6 @@ import {
   industrySchema,
   jobSchema,
   partnerSchema,
-  postFrontmatterSchema,
   postSchema,
   productCategorySchema,
   productSchema,
@@ -63,6 +63,9 @@ export type SiteContent = {
   testimonials: Testimonial[];
   faqs: FAQ[];
 };
+
+/** Unvalidated content from any source. Posts carry frontmatter fields + slug + body. */
+export type RawContent = { [K in keyof SiteContent]: unknown[] };
 
 export const POSTS_DIR = join(process.cwd(), "src", "content", "posts");
 const WORDS_PER_MINUTE = 200;
@@ -102,7 +105,8 @@ function parseAll<T>(
 const bySlug = (item: unknown, i: number) =>
   (item as { slug?: string; id?: string })?.slug ?? (item as { id?: string })?.id ?? String(i);
 
-function readPosts(issues: string[]): Post[] {
+/** Reads the MDX posts as raw objects (frontmatter + slug + body). */
+function readLocalPosts(issues: string[]): unknown[] {
   let files: string[] = [];
   try {
     files = readdirSync(POSTS_DIR).filter((f) => f.endsWith(".mdx"));
@@ -110,27 +114,45 @@ function readPosts(issues: string[]): Post[] {
     issues.push(`posts: directory not found (${POSTS_DIR})`);
     return [];
   }
-  const posts: Post[] = [];
-  for (const file of files) {
-    const slug = file.replace(/\.mdx$/, "");
+  return files.map((file) => {
     const { data, content } = matter(readFileSync(join(POSTS_DIR, file), "utf8"));
-    const fm = postFrontmatterSchema.safeParse(data);
-    if (!fm.success) {
-      issues.push(...formatZod(`posts[${file}] frontmatter`, fm.error));
-      continue;
-    }
-    const body = content.trim();
+    return { ...data, slug: file.replace(/\.mdx$/, ""), body: content.trim() };
+  });
+}
+
+/** Adds reading time, validates and sorts newest first. */
+function parsePosts(raw: unknown[], issues: string[]): Post[] {
+  const posts: Post[] = [];
+  raw.forEach((item, i) => {
+    const r = (item ?? {}) as Record<string, unknown>;
+    const body = typeof r.body === "string" ? r.body.trim() : "";
     const words = body.split(/\s+/).filter(Boolean).length;
     const post = postSchema.safeParse({
-      ...fm.data,
-      slug,
+      ...r,
       body,
       readingMinutes: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),
     });
     if (post.success) posts.push(post.data);
-    else issues.push(...formatZod(`posts[${file}]`, post.error));
-  }
+    else issues.push(...formatZod(`posts[${bySlug(item, i)}]`, post.error));
+  });
   return posts.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** The local content files (src/content/data, src/config/partners.ts, src/content/posts). */
+export function readLocalContent(issues: string[] = []): RawContent {
+  return {
+    services: rawServices,
+    industries: rawIndustries,
+    productCategories: rawCategories,
+    products: rawProducts,
+    partners: rawPartners,
+    caseStudies: rawCaseStudies,
+    posts: readLocalPosts(issues),
+    team: rawTeam,
+    jobs: rawJobs,
+    testimonials: rawTestimonials,
+    faqs: rawFaqs,
+  };
 }
 
 function unique(name: string, keys: string[], issues: string[]) {
@@ -153,28 +175,35 @@ function refs(
   }
 }
 
-/** Parse + cross-check everything. Returns content and the list of issues (empty = valid). */
-export function validateContent(): { content: SiteContent; issues: string[] } {
+/**
+ * Parse + cross-check everything. Returns content and the list of issues
+ * (empty = valid). Defaults to the local files; the Sanity adapter passes its own.
+ */
+export function validateContent(
+  raw?: RawContent,
+  { checkFiles = true }: { checkFiles?: boolean } = {},
+): { content: SiteContent; issues: string[] } {
   const issues: string[] = [];
+  const r = raw ?? readLocalContent(issues);
 
   const content: SiteContent = {
-    services: parseAll("services", serviceSchema, rawServices, bySlug, issues),
-    industries: parseAll("industries", industrySchema, rawIndustries, bySlug, issues),
+    services: parseAll("services", serviceSchema, r.services, bySlug, issues),
+    industries: parseAll("industries", industrySchema, r.industries, bySlug, issues),
     productCategories: parseAll(
       "productCategories",
       productCategorySchema,
-      rawCategories,
+      r.productCategories,
       bySlug,
       issues,
     ),
-    products: parseAll("products", productSchema, rawProducts, bySlug, issues),
-    partners: parseAll("partners", partnerSchema, rawPartners, bySlug, issues),
-    caseStudies: parseAll("caseStudies", caseStudySchema, rawCaseStudies, bySlug, issues),
-    posts: readPosts(issues),
-    team: parseAll("team", teamMemberSchema, rawTeam, bySlug, issues),
-    jobs: parseAll("jobs", jobSchema, rawJobs, bySlug, issues),
-    testimonials: parseAll("testimonials", testimonialSchema, rawTestimonials, bySlug, issues),
-    faqs: parseAll("faqs", faqSchema, rawFaqs, bySlug, issues),
+    products: parseAll("products", productSchema, r.products, bySlug, issues),
+    partners: parseAll("partners", partnerSchema, r.partners, bySlug, issues),
+    caseStudies: parseAll("caseStudies", caseStudySchema, r.caseStudies, bySlug, issues),
+    posts: parsePosts(r.posts, issues),
+    team: parseAll("team", teamMemberSchema, r.team, bySlug, issues),
+    jobs: parseAll("jobs", jobSchema, r.jobs, bySlug, issues),
+    testimonials: parseAll("testimonials", testimonialSchema, r.testimonials, bySlug, issues),
+    faqs: parseAll("faqs", faqSchema, r.faqs, bySlug, issues),
   };
 
   const c = content;
@@ -282,7 +311,12 @@ export function validateContent(): { content: SiteContent; issues: string[] } {
   });
 
   c.products.forEach((p) => {
-    if (!existsSync(join(process.cwd(), "public", p.datasheet)))
+    // Local paths must exist in /public; uploaded files (Sanity CDN URLs) are checked by Sanity.
+    if (
+      checkFiles &&
+      p.datasheet.startsWith("/") &&
+      !existsSync(join(process.cwd(), "public", p.datasheet))
+    )
       issues.push(`products[${p.slug}].datasheet: file not found in /public (${p.datasheet})`);
     if (["networking", "security"].includes(p.category)) {
       for (const label of ["Ports", "Throughput"]) {
@@ -304,9 +338,9 @@ export function validateContent(): { content: SiteContent; issues: string[] } {
   return { content, issues };
 }
 
-/** Load content or throw a ContentError listing every problem. */
-export function loadContent(): SiteContent {
-  const { content, issues } = validateContent();
+/** Load content (local files by default) or throw a ContentError listing every problem. */
+export function loadContent(raw?: RawContent): SiteContent {
+  const { content, issues } = validateContent(raw);
   if (issues.length) throw new ContentError(issues);
   return content;
 }

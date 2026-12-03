@@ -6,7 +6,8 @@ import { MapEmbed } from "@/components/ui/map-embed";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { contactLinks, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { footerContent } from "@/content/footer";
 import { homeContact as c } from "@/content/home";
 
@@ -41,7 +42,7 @@ type ContactSectionProps = {
 };
 
 /** Contact block: details + map placeholder (left), contact form UI (right). Reused on service pages. */
-export function ContactSection({
+export async function ContactSection({
   eyebrow = c.eyebrow,
   title = <TwoTone before={c.titleBefore} highlight={c.titleHighlight} />,
   lead = c.lead,
@@ -50,7 +51,8 @@ export function ContactSection({
   idPrefix = "home-contact",
   sectionId = "contact",
 }: ContactSectionProps = {}) {
-  const { contact } = siteConfig;
+  const { contact } = await getSiteSettings();
+  const links = contactLinksFor(contact);
   const l = footerContent.contactLabels;
   return (
     <Section variant="ice" id={sectionId} aria-labelledby="contact-title">
@@ -63,18 +65,18 @@ export function ContactSection({
                 <address className="not-italic">{formatAddress(contact)}</address>
               </Row>
               <Row icon={<Phone aria-hidden className="size-5" />} label={l.phone}>
-                <a href={contactLinks.tel} className={linkClass}>
+                <a href={links.tel} className={linkClass}>
                   {contact.phoneDisplay}
                 </a>
               </Row>
               <Row icon={<Mail aria-hidden className="size-5" />} label={l.email}>
-                <a href={contactLinks.mailto} className={linkClass}>
+                <a href={links.mailto} className={linkClass}>
                   {contact.email}
                 </a>
               </Row>
               <Row icon={<WhatsAppIcon className="size-5" />} label={l.whatsapp}>
                 <a
-                  href={contactLinks.whatsapp}
+                  href={links.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}
@@ -86,7 +88,11 @@ export function ContactSection({
                 {contact.hours}
               </Row>
             </ul>
-            <MapEmbed label={c.mapLabel} placeholder={c.mapPlaceholder} />
+            <MapEmbed
+              label={c.mapLabel}
+              placeholder={c.mapPlaceholder}
+              embedUrl={contact.address.mapEmbedUrl}
+            />
           </div>
           <LazyContactForm
             idPrefix={idPrefix}

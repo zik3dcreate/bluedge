@@ -10,25 +10,27 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { productsHub as c } from "@/content/products-page";
-import { getPartners, getProductCategories, getProducts } from "@/lib/content";
+import { getImageSlot, getPartners, getProductCategories, getProducts } from "@/lib/content";
 import { buildProductCards } from "@/lib/products";
 
-const heroImg = images[c.heroImage].desktop;
-
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/products" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const heroImg = (await getImageSlot(c.heroImage)).desktop;
+  return {
+    title: c.meta.title,
     description: c.meta.description,
-    url: "/products",
-    images: [{ url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title }],
-  },
-};
+    alternates: { canonical: "/products" },
+    openGraph: {
+      title: `${c.meta.title} | ${siteConfig.name}`,
+      description: c.meta.description,
+      url: "/products",
+      images: [
+        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
+      ],
+    },
+  };
+}
 
 const WHY_ICONS = [BadgeCheck, Layers, Wrench];
 

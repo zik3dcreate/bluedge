@@ -15,13 +15,13 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { caseStudyHref } from "@/lib/insights";
 import { siteConfig } from "@/config/site";
 import { servicesHub, serviceTemplate as t } from "@/content/services-page";
 import {
   getCaseStudies,
   getCaseStudiesForService,
+  getImageSlot,
   getIndustries,
   getPartnersBySlugs,
   getServiceBySlug,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return {};
-  const img = images[service.image].desktop;
+  const img = (await getImageSlot(service.image)).desktop;
   const url = `/services/${service.slug}`;
   return {
     title: service.title,

@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { DraftModeBanner } from "@/components/layout/draft-mode-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { UtmCapture } from "@/components/layout/utm-capture";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { colors } from "@/config/tokens";
-import { siteConfig } from "@/config/site";
+import { contactLinksFor, siteConfig } from "@/config/site";
 import { uiCopy } from "@/content/ui";
+import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 
 // Body / UI font → --font-inter → Tailwind `font-sans`
@@ -62,11 +64,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { contact } = await getSiteSettings();
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="flex min-h-dvh flex-col">
@@ -81,8 +84,9 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <WhatsAppButton />
+        <WhatsAppButton href={contactLinksFor(contact).whatsapp} />
         <UtmCapture />
+        <DraftModeBanner />
       </body>
     </html>
   );

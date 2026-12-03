@@ -5,7 +5,8 @@ import { ServiceCard } from "@/components/cards/service-card";
 import { ComponentsShowcase } from "./_sections/components-showcase";
 import { styleguideContent as c } from "@/content/styleguide";
 import { breakpoints, colors } from "@/config/tokens";
-import { images, type ImageCrop } from "@/config/images";
+import type { ImageCrop } from "@/config/images";
+import { getImageSlots } from "@/lib/content";
 import { partners } from "@/config/partners";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { contrastRatio, wcagLevel } from "@/lib/contrast";
@@ -58,7 +59,8 @@ function CropPreview({ crop, alt, label }: { crop: ImageCrop; alt: string; label
   );
 }
 
-export default function StyleguidePage() {
+export default async function StyleguidePage() {
+  const images = await getImageSlots();
   return (
     <div>
       {/* Header */}

@@ -1,7 +1,9 @@
-import { getImageProps } from "next/image";
+import { getImageProps, type ImageLoader } from "next/image";
 import type { CSSProperties } from "react";
-import { images, type ImageSlotId } from "@/config/images";
+import type { ImageCrop, ImageSlotId } from "@/config/images";
+import { getImageSlot } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { sanityImageUrl } from "@/sanity/image";
 
 /**
  * How the image is used on the page. Drives `sizes` and loading priority.
@@ -39,10 +41,26 @@ type ResponsiveImageProps = {
 };
 
 /**
- * Art-directed image from the manifest (src/config/images.ts):
- * mobile crop below 768px, desktop crop above, each with its own focal point.
+ * Sanity photos are resized by Sanity's image CDN (cut around the editor's
+ * hotspot at the crop's aspect ratio); manifest photos by next/image.
  */
-export function ResponsiveImage({
+function cropOptions(crop: ImageCrop, quality: number) {
+  if (crop.sanity) {
+    const source = crop.sanity;
+    const loader: ImageLoader = ({ width, quality: q }) =>
+      sanityImageUrl(source, width, (width * crop.height) / crop.width, q ?? quality);
+    return { loader };
+  }
+  return { unoptimized: crop.src.endsWith(".svg") };
+}
+
+/**
+ * Art-directed image for a slot (src/config/images.ts, with any photo
+ * replaced in Sanity applied): mobile crop below 768px, desktop crop above,
+ * each with its own focal point. Async server component: slot data comes
+ * from the content API, so pass it pre-rendered into client components.
+ */
+export async function ResponsiveImage({
   slot,
   usage = "card",
   fill = false,
@@ -52,7 +70,7 @@ export function ResponsiveImage({
   imgClassName,
   quality = 75,
 }: ResponsiveImageProps) {
-  const image = images[slot];
+  const image = await getImageSlot(slot);
   const { desktop, mobile } = image;
   const priority = usage === "hero";
 
@@ -70,7 +88,7 @@ export function ResponsiveImage({
     src: desktop.src,
     width: desktop.width,
     height: desktop.height,
-    unoptimized: desktop.src.endsWith(".svg"),
+    ...cropOptions(desktop, quality),
   });
 
   const {
@@ -80,7 +98,7 @@ export function ResponsiveImage({
     src: mobile.src,
     width: mobile.width,
     height: mobile.height,
-    unoptimized: mobile.src.endsWith(".svg"),
+    ...cropOptions(mobile, quality),
   });
 
   // Per-crop aspect ratio and focal point, switched at the md breakpoint via CSS vars.

@@ -17,9 +17,10 @@ Read before building anything new:
 - Utilities: `cn()` in `src/lib/utils.ts` (clsx + tailwind-merge)
 - Prettier + prettier-plugin-tailwindcss (class sorting), ESLint (next config)
 - Backend: PostgreSQL + Prisma 7, Resend + React Email, Cloudflare Turnstile, Upstash rate limiting, S3-compatible CV storage
-- Planned: Sanity CMS, Vercel
+- CMS: Sanity (Studio embedded at `/studio`, next-sanity 11, Sanity 4) with a local-files fallback
+- Planned: Vercel
 
-Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm run format:check` · `npm run db:start` (local Postgres) · `npm run db:migrate`
+Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm run format:check` · `npm run db:start` (local Postgres) · `npm run db:migrate` · `npm run sanity:migrate` (one-off CMS import)
 
 ## Folder rules
 
@@ -33,13 +34,14 @@ Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format`
 | `src/components/forms`       | Form components (contact, newsletter…)                                                                                      |
 | `src/content`                | Typed site content (all copy)                                                                                               |
 | `src/lib`                    | `utils.ts`, `validation/` (zod schemas), `email/`, `db/`                                                                    |
-| `src/config`                 | `site.ts` (identity + contact details), `images.ts` (image manifest)                                                        |
+| `src/config`                 | `site.ts` (identity + default contact details), `images.ts` (image manifest)                                                |
+| `src/sanity`                 | Sanity env, clients, GROQ, result mapper, image URL builder, Studio schemas and structure (`sanity.config.ts` at the root)  |
 | `public/images/placeholders` | Placeholder images until real photos arrive                                                                                 |
 
 ## Non-negotiable rules
 
-- **Contact details come only from `src/config/site.ts`** (`siteConfig.contact`, `contactLinks`, `formatAddress`). Never hard-code a phone, email, WhatsApp, address or hours anywhere else.
-- **All images come from `src/config/images.ts`.** No `/images/...` string literals in components.
+- **Contact details come only from `getSiteSettings()`** (`src/lib/content.ts`: Sanity Site settings, falling back field by field to `src/config/site.ts`). Build links with `contactLinksFor(contact)` and `formatAddress(contact)`. Client components get them as props from a server wrapper. Never hard-code a phone, email, WhatsApp, address or hours anywhere else.
+- **All images come from image slots** (`src/config/images.ts`, with photos replaced in Sanity applied on top). No `/images/...` string literals in components. Use `<ResponsiveImage slot>` or `await getImageSlot(slot)` (e.g. for Open Graph images), never `images[slot]` directly.
 - **All copy lives in `src/content`** (typed). Components receive content as props or import it; no marketing copy hard-coded in JSX.
 - **Server Components by default.** Add `"use client"` only for components that are interactive (state, effects, event handlers, Framer Motion, browser APIs), and keep those client components as small leaf components.
 - **Mobile-first.** Write base styles for mobile, then `sm:`/`md:`/`lg:`/`xl:`. Test every page at **375 / 768 / 1280 / 1440 px**.
@@ -168,8 +170,8 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 - **Schemas** (zod + types) live in `src/content/schemas.ts`: Service, Product, ProductCategory, Industry, Partner, CaseStudy, Post, TeamMember, Job, Testimonial, FAQ. They are the contract a CMS must satisfy in prompt 16.
 - **Data:** `src/content/data/*.ts` holds the collections; blog/whitepaper/news posts are MDX files with frontmatter in `src/content/posts/`. Partners stay in `src/config/partners.ts`.
-- **Reading content:** pages and sections read only through the async API in `src/lib/content.ts` (`getServices()`, `getServiceBySlug()`, `getCaseStudiesForService()` and so on). Never import `src/content/data` directly in components. The API is `server-only`; pass plain data to client components.
-- **Validation:** `src/content/load.ts` validates schemas, unique slugs, cross-references (partners, services, industries, categories, authors, image slots), "≥3 products per category" and that `navServices` matches the services content. `npm run build` runs `content:check` first (the `prebuild` script) and **fails on any issue**. Run `npm run content:check` while editing.
+- **Reading content:** pages and sections read only through the async API in `src/lib/content.ts` (`getServices()`, `getServiceBySlug()`, `getCaseStudiesForService()`, `getPartners()`, `getSiteSettings()`, `getImageSlot()` and so on). Never import `src/content/data` or `src/config/partners.ts` directly in components. The API is `server-only`; pass plain data to client components.
+- **Validation:** `src/content/load.ts` (`validateContent(raw?)`, same checks for local files and Sanity) validates schemas, unique slugs, cross-references (partners, services, industries, categories, authors, image slots), "≥3 products per category" and that `navServices` matches the services content. `npm run build` runs `content:check` first (the `prebuild` script) and **fails on any issue**. Run `npm run content:check` while editing.
 - **Drafts:** everything is `draft: true` with `todo` notes for facts to confirm; `content:check` prints the counts. Drafts are shown unless `CONTENT_HIDE_DRAFTS=true`.
 - **Icons:** content stores icon names (`src/content/icon-names.ts`), and `CONTENT_ICONS` / `<ContentIcon>` map them to Lucide components. Add new icons in both places.
 - **Homepage:** `src/content/home.ts` keeps homepage-only copy (headings, stats band, CTA); industries, case studies and testimonials come from the content API.
@@ -297,3 +299,35 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Admin actions and route handlers re-check auth themselves.
   - CSV cells are formula-escaped.
 - **Env:** every variable is documented in `.env.example`. Local test credentials live in `.env.local` (gitignored).
+
+## Sanity CMS
+
+- **Source switch:** with `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` set, `src/lib/content.ts` reads Sanity; without them it reads the local files, so the site always builds locally. Function signatures are the same either way.
+- **Query:** one GROQ query for the whole site (`src/sanity/queries.ts`). Projections return exactly the zod field names: references as slugs, image fields as slot IDs, uploaded files as CDN URLs over the imported placeholder paths.
+  - `src/sanity/content.ts` maps the result: `stripNulls`, `toRawContent`, `toImageOverrides`, `toSiteSettings`.
+  - Then `validateContent(raw, { checkFiles: false })` runs. Invalid CMS items are left out and logged rather than taking the site down.
+  - Schemas accept `https://cdn.sanity.io/` for partner logos, datasheets, case-study PDFs and whitepaper downloads.
+- **Caching:** `fetch` with the `sanity` tag and a daily safety revalidate, deduplicated per request with React `cache()`. Pages stay static (ISR).
+  - `/api/revalidate` (`SANITY_REVALIDATE_SECRET`, verified by `parseBody`) calls `revalidateTag("sanity")` on publish.
+  - Sanity webhook settings: POST to `/api/revalidate`, on create/update/delete, projection `{_type, "slug": slug.current}`.
+- **Draft Mode:** the Studio's Presentation tool calls `/api/draft-mode/enable` (validated with `SANITY_API_READ_TOKEN`). In Draft Mode the query uses the `drafts` perspective with no cache.
+  - `<DraftModeBanner>` (in the layout) shows an exit link and renders `<VisualEditing>`. Neither ships to normal visitors.
+  - Stega is off: invisible characters would break the zod checks (slugs, "?" endings).
+- **Studio:** `/studio` (`src/app/studio/[[...tool]]/page.tsx`, `sanity.config.ts`).
+  - Access needs a Sanity login (project members only). The middleware also adds the admin Basic auth when `ADMIN_USER`/`ADMIN_PASSWORD` are set.
+  - It covers the site header and footer with a fixed full-screen layer.
+  - Add the site origin (and `http://localhost:3000`) to the project's CORS origins with credentials.
+  - Schemas in `src/sanity/schemaTypes/` mirror the zod limits.
+  - "Needs confirming" is our `draft` flag, not Sanity's draft/publish.
+  - Site settings is a singleton.
+- **Image slots:** one `imageSlot` document per slot ID: required alt text, a desktop photo with crop and hotspot, and an optional mobile photo (falls back to the desktop photo). Crop sizes stay in `src/config/images.ts`.
+  - `ResponsiveImage` is an async server component. For Sanity photos it passes a `loader` to `getImageProps`, so Sanity's CDN cuts every srcset width at the slot's aspect ratio around the hotspot.
+  - Never render `ResponsiveImage` from a client component; pass it in pre-rendered.
+- **Posts** are Markdown/MDX text in Sanity (same renderer, `<Callout>` and `<Figure>` still work).
+- **Not in the CMS:** `navServices` (`src/content/navigation.ts`, the header/footer service list) is static; `content:check` reports a mismatch if services are added in Sanity.
+- **Migration:** `npm run sanity:migrate -- --dry-run`, then without the flag. It needs `SANITY_API_WRITE_TOKEN` (an Editor token; delete it after the import).
+  - IDs are deterministic (`<type>-<slug>`, no dots, since dotted IDs are private), so re-running replaces rather than duplicates.
+  - It refuses a non-empty dataset without `--force`.
+  - It uploads both crops of every slot (falling back to the local SVG when Unsplash fails) and the partner wordmarks.
+  - Builders live in `src/sanity/migrate.ts`; `tests/sanity.test.ts` round-trips them through the query shape and validation.
+- **Versions:** next-sanity 12+ needs Next 16 and React 19.2, so the project uses next-sanity 11 + Sanity 4 until Next is upgraded.

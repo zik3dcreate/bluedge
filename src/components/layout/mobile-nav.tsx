@@ -6,12 +6,15 @@ import { Accordion as AccordionPrimitive, Dialog } from "radix-ui";
 import { Logo } from "@/components/layout/logo";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
-import { contactLinks, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { mainNav, navServices, serviceHref, servicesNav } from "@/content/navigation";
 import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
 
+export type QuickContact = { tel: string; whatsapp: string; phoneDisplay: string };
+
 type MobileNavProps = {
+  quickContact: QuickContact;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   pathname: string;
@@ -34,7 +37,7 @@ const quickLink =
  * Radix Dialog provides focus trap, body scroll lock, Escape to close and
  * focus return. Closes on route change (parent) and on any link click.
  */
-export function MobileNav({ open, onOpenChange, pathname }: MobileNavProps) {
+export function MobileNav({ open, onOpenChange, pathname, quickContact }: MobileNavProps) {
   const close = () => onOpenChange(false);
   const servicesActive = isActive(pathname, servicesNav.href);
 
@@ -148,15 +151,15 @@ export function MobileNav({ open, onOpenChange, pathname }: MobileNavProps) {
               ))}
             </ul>
 
-            {/* Quick contact links (from src/config/site.ts) */}
+            {/* Quick contact links (from Site settings via SiteHeader) */}
             <div className="mt-6 grid grid-cols-2 gap-3 border-t pt-6">
-              <a href={contactLinks.tel} className={quickLink}>
+              <a href={quickContact.tel} className={quickLink}>
                 <Phone aria-hidden className="size-4 text-brand-600" />
                 {uiCopy.call}
-                <span className="sr-only">: {siteConfig.contact.phoneDisplay}</span>
+                <span className="sr-only">: {quickContact.phoneDisplay}</span>
               </a>
               <a
-                href={contactLinks.whatsapp}
+                href={quickContact.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={quickLink}

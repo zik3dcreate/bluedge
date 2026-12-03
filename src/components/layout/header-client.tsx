@@ -6,7 +6,7 @@ import { ChevronDown, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
-import { MobileNav } from "@/components/layout/mobile-nav";
+import { MobileNav, type QuickContact } from "@/components/layout/mobile-nav";
 import { siteConfig } from "@/config/site";
 import { mainNav, navServices, serviceHref, servicesNav } from "@/content/navigation";
 import { uiCopy } from "@/content/ui";
@@ -25,12 +25,14 @@ const HOVER_CLOSE_DELAY = 150;
 type HeaderClientProps = {
   /** Featured card for the Services mega menu (rendered on the server). */
   megaMenuFeature: ReactNode;
+  /** Phone/WhatsApp links for the mobile drawer (from Site settings). */
+  quickContact: QuickContact;
 };
 
 const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
-export function HeaderClient({ megaMenuFeature }: HeaderClientProps) {
+export function HeaderClient({ megaMenuFeature, quickContact }: HeaderClientProps) {
   const pathname = usePathname();
   const overlayTone = OVERLAY_ROUTES[pathname];
   const overlay = overlayTone !== undefined;
@@ -196,7 +198,12 @@ export function HeaderClient({ megaMenuFeature }: HeaderClientProps) {
             >
               {siteConfig.primaryCta.label}
             </Button>
-            <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} pathname={pathname} />
+            <MobileNav
+              open={mobileOpen}
+              onOpenChange={setMobileOpen}
+              pathname={pathname}
+              quickContact={quickContact}
+            />
           </div>
         </div>
 

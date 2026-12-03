@@ -10,7 +10,7 @@ import { Section } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { careersPage, jobTemplate as t } from "@/content/careers-page";
 import { jobHref, jobPostingJsonLd } from "@/lib/careers";
-import { getJobBySlug, getJobs } from "@/lib/content";
+import { getJobBySlug, getJobs, getSiteSettings } from "@/lib/content";
 import { formatDate } from "@/lib/insights";
 
 type Params = { slug: string };
@@ -56,6 +56,7 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const job = await getJobBySlug(slug);
   if (!job) notFound();
+  const { contact } = await getSiteSettings();
 
   const facts = [
     { icon: Users, label: t.facts.department, value: job.department },
@@ -67,7 +68,7 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
 
   return (
     <>
-      <JsonLd data={jobPostingJsonLd(job, careersPage.benefits)} />
+      <JsonLd data={jobPostingJsonLd(job, careersPage.benefits, contact.address.city)} />
 
       <Section variant="ice" className="pt-10 lg:pt-14">
         <Breadcrumbs

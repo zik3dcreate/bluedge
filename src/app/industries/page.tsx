@@ -7,24 +7,26 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { industriesHub as c } from "@/content/industries-page";
-import { getIndustries } from "@/lib/content";
+import { getImageSlot, getIndustries } from "@/lib/content";
 
-const heroImg = images[c.heroImage].desktop;
-
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/industries" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const heroImg = (await getImageSlot(c.heroImage)).desktop;
+  return {
+    title: c.meta.title,
     description: c.meta.description,
-    url: "/industries",
-    images: [{ url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title }],
-  },
-};
+    alternates: { canonical: "/industries" },
+    openGraph: {
+      title: `${c.meta.title} | ${siteConfig.name}`,
+      description: c.meta.description,
+      url: "/industries",
+      images: [
+        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
+      ],
+    },
+  };
+}
 
 export default async function IndustriesPage() {
   const industries = await getIndustries();

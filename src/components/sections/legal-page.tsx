@@ -3,7 +3,8 @@ import { TriangleAlert } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { contactLinks, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { legalLabels, legalReviewNotice, type LegalDoc } from "@/content/legal";
 
 /** Metadata for a legal page: noindex until the document is legally reviewed. */
@@ -16,8 +17,9 @@ export function legalMetadata(doc: LegalDoc): Metadata {
   };
 }
 
-export function LegalPage({ doc }: { doc: LegalDoc }) {
-  const { contact } = siteConfig;
+export async function LegalPage({ doc }: { doc: LegalDoc }) {
+  const { contact } = await getSiteSettings();
+  const links = contactLinksFor(contact);
   return (
     <>
       <Section variant="ice" className="pb-12 lg:pb-16">
@@ -87,10 +89,10 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               <address className="flex flex-col gap-1 text-slate-600 not-italic">
                 <span className="font-semibold text-navy-700">{siteConfig.name}</span>
                 <span>{formatAddress(contact)}</span>
-                <a href={contactLinks.mailto} className="text-brand-600 underline">
+                <a href={links.mailto} className="text-brand-600 underline">
                   {contact.email}
                 </a>
-                <a href={contactLinks.tel} className="text-brand-600 underline">
+                <a href={links.tel} className="text-brand-600 underline">
                   {contact.phoneDisplay}
                 </a>
               </address>

@@ -1,8 +1,8 @@
 /**
  * Content schemas (zod) + types. The single contract between content and
  * components. Today the data lives in src/content/data and src/content/posts;
- * in prompt 16 a CMS adapter must return objects that pass these schemas,
- * so no component changes.
+ * Sanity (src/sanity/content.ts) must return objects that pass these
+ * schemas too, so no component changes.
  */
 import { z } from "zod";
 import { slotDefinitions, type ImageSlotId } from "@/config/images";
@@ -17,6 +17,10 @@ export const slug = z
 export const imageSlot = z.enum(Object.keys(slotDefinitions) as [ImageSlotId, ...ImageSlotId[]]);
 
 export const iconName = z.enum(ICON_NAMES);
+
+/** Files and images uploaded in Sanity are served from its CDN. */
+export const SANITY_CDN = "https://cdn.sanity.io/";
+const sanityAsset = z.string().startsWith(SANITY_CDN);
 
 /** Every item can be a draft and carry TODO notes for facts that need confirming. */
 const editorial = {
@@ -60,7 +64,8 @@ export const partnerDomain = z.enum([
 export const partnerSchema = z.object({
   name: text(2, 60),
   slug,
-  logo: z.string().startsWith("/images/"),
+  /** Local file under /images/ or a logo uploaded in Sanity. */
+  logo: z.union([z.string().startsWith("/images/"), sanityAsset]),
   domain: z.array(partnerDomain).min(1),
   website: z.url(),
   level: text(2, 60),
@@ -153,8 +158,11 @@ export const productSchema = z.object({
       "specs must include 'Form factor' and 'Warranty' rows",
     ),
   useCases: z.array(text(10, 200)).min(3),
-  /** PDF under /public/datasheets (existence checked at build). */
-  datasheet: z.string().regex(/^\/datasheets\/[a-z0-9-]+\.pdf$/, "must be /datasheets/<name>.pdf"),
+  /** PDF under /public/datasheets (existence checked at build) or a PDF uploaded in Sanity. */
+  datasheet: z.union([
+    z.string().regex(/^\/datasheets\/[a-z0-9-]+\.pdf$/, "must be /datasheets/<name>.pdf"),
+    sanityAsset,
+  ]),
 });
 export type Product = z.infer<typeof productSchema>;
 
@@ -168,8 +176,14 @@ export const caseStudySchema = z.object({
   client: text(3, 80),
   /** Publish date (sorting, RSS, JSON-LD). */
   date: z.iso.date(),
-  /** Downloadable PDF: must be /case-studies/<slug>.pdf and exist in /public (checked at build). */
-  pdf: z.string().regex(/^\/case-studies\/[a-z0-9-]+\.pdf$/, "must be /case-studies/<slug>.pdf"),
+  /**
+   * Downloadable PDF: /case-studies/<slug>.pdf in /public (checked at build),
+   * or a PDF uploaded in Sanity.
+   */
+  pdf: z.union([
+    z.string().regex(/^\/case-studies\/[a-z0-9-]+\.pdf$/, "must be /case-studies/<slug>.pdf"),
+    sanityAsset,
+  ]),
   industry: slug,
   services: z.array(slug).min(1),
   image: imageSlot,
@@ -199,7 +213,7 @@ export const postFrontmatterSchema = z.object({
   tags: z.array(slug).min(1),
   image: imageSlot,
   /** Whitepapers: PDF path, once it exists. */
-  downloadUrl: z.string().startsWith("/").optional(),
+  downloadUrl: z.union([z.string().startsWith("/"), sanityAsset]).optional(),
 });
 
 export const postSchema = postFrontmatterSchema.extend({

@@ -2,7 +2,9 @@
  * Image manifest: the ONE file to edit when swapping images.
  *
  * Components never reference image paths directly; they use
- * <ResponsiveImage slot="..." /> (or read `images[slot]`).
+ * <ResponsiveImage slot="..." /> (or `await getImageSlot(slot)` for metadata).
+ * Editors can replace a slot's photo, alt text and hotspot in Sanity (Image
+ * slots); crop sizes stay here because they are design decisions.
  *
  * Every slot has a desktop crop and a separate mobile crop (portrait/narrow
  * screens), each with its own focal point (CSS object-position).
@@ -19,6 +21,7 @@
  * always uses the navy overlay.
  */
 
+import type { SanityImageSource } from "@/sanity/image";
 import fallbacks from "./image-fallbacks.json";
 
 export type ImageCrop = {
@@ -27,6 +30,8 @@ export type ImageCrop = {
   height: number;
   /** CSS object-position, e.g. "50% 50%" or "30% 40%". */
   focal: string;
+  /** Set when the photo comes from Sanity: ResponsiveImage builds sized URLs from it. */
+  sanity?: SanityImageSource;
 };
 
 export type ImageSlot = {
@@ -38,7 +43,7 @@ export type ImageSlot = {
   desktop: ImageCrop;
   mobile: ImageCrop;
   /** Where the current file comes from. */
-  source: "unsplash" | "local";
+  source: "unsplash" | "local" | "sanity";
 };
 
 /* ---------- helpers ---------- */

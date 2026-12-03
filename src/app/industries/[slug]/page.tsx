@@ -12,13 +12,13 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { caseStudyHref } from "@/lib/insights";
 import { siteConfig } from "@/config/site";
 import { industriesHub, industryTemplate as t } from "@/content/industries-page";
 import {
   getCaseStudies,
   getCaseStudiesForIndustry,
+  getImageSlot,
   getIndustries,
   getIndustryBySlug,
   getServices,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const industry = await getIndustryBySlug(slug);
   if (!industry) return {};
-  const img = images[industry.image].desktop;
+  const img = (await getImageSlot(industry.image)).desktop;
   const url = `/industries/${industry.slug}`;
   return {
     title: `${industry.name} IT Solutions`,

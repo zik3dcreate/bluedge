@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import type { ImageSlotId } from "@/config/images";
-import { partners } from "@/config/partners";
 import { uiCopy } from "@/content/ui";
+import { getPartnerBySlug } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { cardInteractive, cardSurface, stretchedLink } from "./card-styles";
 
 type ProductCardProps = {
   image: ImageSlotId;
-  /** Partner slug from src/config/partners.ts; shows that brand's logo. Optional (e.g. cabling). */
+  /** Partner slug (content API); shows that brand's logo. Optional (e.g. cabling). */
   brand?: string;
   name: string;
   /** One-line description. */
@@ -28,7 +28,7 @@ type ProductCardProps = {
  * Product card. With `href`, the whole card links to the product page
  * (stretched link); the "Request quote" button stays separately clickable.
  */
-export function ProductCard({
+export async function ProductCard({
   image,
   brand,
   name,
@@ -39,7 +39,7 @@ export function ProductCard({
   headingLevel: Heading = "h3",
   className,
 }: ProductCardProps) {
-  const partner = brand ? partners.find((p) => p.slug === brand) : undefined;
+  const partner = brand ? await getPartnerBySlug(brand) : undefined;
   return (
     <article data-tone="light" className={cn(cardSurface, href && cardInteractive, className)}>
       <ResponsiveImage slot={image} usage="card" />

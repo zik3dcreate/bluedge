@@ -55,7 +55,9 @@
     "WCAG",
     "Wifi",
     "wordmark",
-    "wordmarks"
+    "wordmarks",
+    "GROQ",
+    "Stega"
   ],
   "ignoreWords": [
     "Dialog",

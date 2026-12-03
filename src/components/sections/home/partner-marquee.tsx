@@ -1,7 +1,7 @@
 import { LogoTile } from "@/components/cards/logo-tile";
 import { Marquee } from "@/components/ui/marquee";
-import { partners } from "@/config/partners";
 import { homePartners } from "@/content/home";
+import { getPartners } from "@/lib/content";
 
 /**
  * Partner logo strip directly below the hero.
@@ -9,7 +9,8 @@ import { homePartners } from "@/content/home";
  * inert, and the strip is wider than any viewport, so no logo appears twice
  * on screen). Greyscale → colour on hover; alt = brand name.
  */
-export function PartnerMarquee() {
+export async function PartnerMarquee() {
+  const partners = await getPartners();
   return (
     <section
       aria-labelledby="partners-caption"

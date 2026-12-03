@@ -12,11 +12,10 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { insightsHub, postTemplate as t } from "@/content/insights-page";
 import { LOGO } from "@/components/layout/logo";
-import { getPostBySlug, getPosts, getTeamMemberBySlug } from "@/lib/content";
+import { getImageSlot, getPostBySlug, getPosts, getTeamMemberBySlug } from "@/lib/content";
 import {
   buildInsightItems,
   CATEGORY_LABELS,
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = await getPostBySlug(slug);
   if (!post) return {};
   const author = await getTeamMemberBySlug(post.author);
-  const img = images[post.image].desktop;
+  const img = (await getImageSlot(post.image)).desktop;
   const url = postHref(post.slug);
   return {
     title: post.title,
@@ -68,7 +67,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const toc = extractToc(post.body);
   const related = buildInsightItems(relatedPosts(post, all), []);
   const absoluteUrl = new URL(postHref(post.slug), siteConfig.url).toString();
-  const cover = images[post.image];
+  const cover = await getImageSlot(post.image);
 
   const articleJsonLd = {
     "@context": "https://schema.org",

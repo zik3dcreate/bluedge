@@ -10,7 +10,8 @@ import {
   WhatsAppIcon,
   XIcon,
 } from "@/components/ui/brand-icons";
-import { contactLinks, formatAddress, siteConfig, type SiteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress, siteConfig, type SiteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/content";
 import { footerContent as f, socialLabels } from "@/content/footer";
 import { navServices, serviceHref } from "@/content/navigation";
 
@@ -29,10 +30,11 @@ const SOCIAL_ORDER: SocialKey[] = ["linkedin", "facebook", "instagram", "x"];
 const footerLink =
   "rounded-sm text-white/80 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-export function SiteFooter() {
-  const { contact } = siteConfig;
+export async function SiteFooter() {
+  const { contact, social } = await getSiteSettings();
+  const links = contactLinksFor(contact);
   const year = new Date().getFullYear();
-  const socials = SOCIAL_ORDER.filter((key) => siteConfig.social[key] && SOCIAL_ICONS[key]);
+  const socials = SOCIAL_ORDER.filter((key) => social[key] && SOCIAL_ICONS[key]);
 
   return (
     <footer data-tone="dark" className="bg-navy-band text-white/80">
@@ -52,7 +54,7 @@ export function SiteFooter() {
                     return (
                       <li key={key}>
                         <a
-                          href={siteConfig.social[key]}
+                          href={social[key]}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={socialLabels[key]}
@@ -113,14 +115,14 @@ export function SiteFooter() {
               </p>
               <p className="flex gap-3">
                 <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
-                <a href={contactLinks.tel} className={footerLink}>
+                <a href={links.tel} className={footerLink}>
                   <span className="sr-only">{f.contactLabels.phone}: </span>
                   {contact.phoneDisplay}
                 </a>
               </p>
               <p className="flex gap-3">
                 <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
-                <a href={contactLinks.mailto} className={`${footerLink} break-all`}>
+                <a href={links.mailto} className={`${footerLink} break-all`}>
                   <span className="sr-only">{f.contactLabels.email}: </span>
                   {contact.email}
                 </a>
@@ -128,7 +130,7 @@ export function SiteFooter() {
               <p className="flex gap-3">
                 <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-accent-400" />
                 <a
-                  href={contactLinks.whatsapp}
+                  href={links.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={footerLink}

@@ -12,12 +12,12 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { caseStudyTemplate as t, insightsHub } from "@/content/insights-page";
 import {
   getCaseStudies,
   getCaseStudyBySlug,
+  getImageSlot,
   getIndustries,
   getPartnersBySlugs,
   getServices,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const cs = await getCaseStudyBySlug(slug);
   if (!cs) return {};
-  const img = images[cs.image].desktop;
+  const img = (await getImageSlot(cs.image)).desktop;
   const url = caseStudyHref(cs.slug);
   return {
     title: cs.title,
@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
     "@type": "Article",
     headline: cs.title,
     description: cs.summary,
-    image: [images[cs.image].desktop.src],
+    image: [(await getImageSlot(cs.image)).desktop.src],
     datePublished: cs.date,
     dateModified: cs.date,
     author: { "@type": "Organization", name: siteConfig.name },

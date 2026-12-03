@@ -1,15 +1,26 @@
 /**
  * Content API: the ONLY way pages and sections read site content.
  *
- * Every function is async so a CMS (prompt 16) can replace the
- * implementation without changing any caller. Results always match the
- * zod schemas in src/content/schemas.ts.
+ * Source: Sanity when NEXT_PUBLIC_SANITY_PROJECT_ID and _DATASET are set,
+ * otherwise the local files (src/content/data, src/content/posts,
+ * src/config/partners.ts), so the site always builds locally. Function
+ * signatures don't depend on the source, and results always match the zod
+ * schemas in src/content/schemas.ts.
  *
- * Drafts: shown by default (the site is pre-launch and all content is
- * draft). Set CONTENT_HIDE_DRAFTS=true to hide items marked `draft: true`.
+ * Caching (Sanity): one GROQ query per request, deduplicated with React
+ * `cache()` and stored in Next's data cache under the "sanity" tag. Pages
+ * stay static (ISR); /api/revalidate calls revalidateTag("sanity") when an
+ * editor publishes. In Draft Mode the query bypasses the cache and reads drafts.
+ *
+ * Drafts: items marked `draft: true` are shown by default (the site is
+ * pre-launch). Set CONTENT_HIDE_DRAFTS=true to hide them.
  */
 import "server-only";
-import { loadContent, type SiteContent } from "@/content/load";
+import { draftMode } from "next/headers";
+import { cache } from "react";
+import { images, type ImageSlot, type ImageSlotId } from "@/config/images";
+import { defaultSiteSettings, type SiteSettings } from "@/config/site";
+import { loadContent, validateContent, type SiteContent } from "@/content/load";
 import type {
   CaseStudy,
   FAQ,
@@ -24,13 +35,87 @@ import type {
   TeamMember,
   Testimonial,
 } from "@/content/schemas";
+import { previewClient, sanityClient } from "@/sanity/client";
+import {
+  toImageOverrides,
+  toRawContent,
+  toSiteSettings,
+  type ImageOverrides,
+  type SiteQueryResult,
+} from "@/sanity/content";
+import { sanityConfigured } from "@/sanity/env";
+import { SITE_QUERY } from "@/sanity/queries";
 
-let cache: SiteContent | undefined;
+/** Cache tag for everything fetched from Sanity (revalidated by /api/revalidate). */
+export const SANITY_TAG = "sanity";
+/** Safety net: refetch at least daily even if a webhook is missed. */
+const REVALIDATE_SECONDS = 60 * 60 * 24;
 
-/** Validated content, loaded once per server process (build or runtime). */
-function content(): SiteContent {
-  cache ??= loadContent();
-  return cache;
+type Loaded = { content: SiteContent; imageOverrides: ImageOverrides; settings: SiteSettings };
+
+let localCache: Loaded | undefined;
+
+/** Local files, validated once per server process. Throws on invalid content. */
+function fromLocal(): Loaded {
+  localCache ??= { content: loadContent(), imageOverrides: {}, settings: defaultSiteSettings };
+  return localCache;
+}
+
+/** Draft Mode is request-scoped; outside a request (e.g. generateStaticParams) it's off. */
+async function isDraftMode(): Promise<boolean> {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sanity content for this request. Invalid items are left out and logged
+ * rather than taking the site down; fetch errors throw, so ISR keeps serving
+ * the last good page.
+ */
+const fromSanity = cache(async (draft: boolean): Promise<Loaded> => {
+  const result = draft
+    ? await previewClient().fetch<SiteQueryResult>(SITE_QUERY, {}, { cache: "no-store" })
+    : await sanityClient!.fetch<SiteQueryResult>(
+        SITE_QUERY,
+        {},
+        { next: { tags: [SANITY_TAG], revalidate: REVALIDATE_SECONDS } },
+      );
+  const { content, issues } = validateContent(toRawContent(result), { checkFiles: false });
+  if (issues.length) {
+    console.warn(
+      `[content] Sanity content has ${issues.length} issue(s):\n  - ${issues.join("\n  - ")}`,
+    );
+  }
+  return {
+    content,
+    imageOverrides: toImageOverrides(result.imageSlots),
+    settings: toSiteSettings(result.settings),
+  };
+});
+
+async function load(): Promise<Loaded> {
+  return sanityConfigured ? fromSanity(await isDraftMode()) : fromLocal();
+}
+
+async function content(): Promise<SiteContent> {
+  return (await load()).content;
+}
+
+/* Site settings (contact details, social links) */
+export async function getSiteSettings(): Promise<SiteSettings> {
+  return (await load()).settings;
+}
+
+/* Image slots: the manifest, with photos replaced in Sanity applied on top */
+export async function getImageSlot(id: ImageSlotId): Promise<ImageSlot> {
+  return (await load()).imageOverrides[id] ?? images[id];
+}
+export async function getImageSlots(): Promise<Record<ImageSlotId, ImageSlot>> {
+  const { imageOverrides } = await load();
+  return { ...images, ...imageOverrides };
 }
 
 const hideDrafts = () => process.env.CONTENT_HIDE_DRAFTS === "true";
@@ -44,7 +129,7 @@ const find = <T extends { slug: string }>(items: T[], slug: string) =>
 
 /* Services */
 export async function getServices(): Promise<Service[]> {
-  return visible(content().services);
+  return visible((await content()).services);
 }
 export async function getServiceBySlug(slug: string): Promise<Service | undefined> {
   return find(await getServices(), slug);
@@ -52,7 +137,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | undefine
 
 /* Industries */
 export async function getIndustries(): Promise<Industry[]> {
-  return visible(content().industries);
+  return visible((await content()).industries);
 }
 export async function getIndustryBySlug(slug: string): Promise<Industry | undefined> {
   return find(await getIndustries(), slug);
@@ -60,13 +145,13 @@ export async function getIndustryBySlug(slug: string): Promise<Industry | undefi
 
 /* Products */
 export async function getProductCategories(): Promise<ProductCategory[]> {
-  return visible(content().productCategories);
+  return visible((await content()).productCategories);
 }
 export async function getProductCategoryBySlug(slug: string): Promise<ProductCategory | undefined> {
   return find(await getProductCategories(), slug);
 }
 export async function getProducts(): Promise<Product[]> {
-  return visible(content().products);
+  return visible((await content()).products);
 }
 export async function getProductsByCategory(category: string): Promise<Product[]> {
   return (await getProducts()).filter((p) => p.category === category);
@@ -77,19 +162,19 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
 
 /* Partners */
 export async function getPartners(): Promise<Partner[]> {
-  return content().partners;
+  return (await content()).partners;
 }
 export async function getPartnerBySlug(slug: string): Promise<Partner | undefined> {
-  return find(content().partners, slug);
+  return find((await content()).partners, slug);
 }
 export async function getPartnersBySlugs(slugs: string[]): Promise<Partner[]> {
-  const all = content().partners;
+  const all = (await content()).partners;
   return slugs.map((s) => find(all, s)).filter((p): p is Partner => Boolean(p));
 }
 
 /* Case studies */
 export async function getCaseStudies(): Promise<CaseStudy[]> {
-  return visible(content().caseStudies);
+  return visible((await content()).caseStudies);
 }
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | undefined> {
   return find(await getCaseStudies(), slug);
@@ -103,7 +188,7 @@ export async function getCaseStudiesForIndustry(industry: string): Promise<CaseS
 
 /* Posts (blog / whitepaper / news) */
 export async function getPosts(type?: PostType): Promise<Post[]> {
-  const posts = visible(content().posts);
+  const posts = visible((await content()).posts);
   return type ? posts.filter((p) => p.type === type) : posts;
 }
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
@@ -112,21 +197,21 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
 
 /* People */
 export async function getTeam(group?: TeamMember["group"]): Promise<TeamMember[]> {
-  const team = visible(content().team);
+  const team = visible((await content()).team);
   return group ? team.filter((m) => m.group === group) : team;
 }
 export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | undefined> {
-  return find(content().team, slug);
+  return find((await content()).team, slug);
 }
 export async function getJobs(): Promise<Job[]> {
-  return visible(content().jobs);
+  return visible((await content()).jobs);
 }
 export async function getJobBySlug(slug: string): Promise<Job | undefined> {
   return find(await getJobs(), slug);
 }
 export async function getTestimonials(): Promise<Testimonial[]> {
-  return visible(content().testimonials);
+  return visible((await content()).testimonials);
 }
 export async function getFaqs(): Promise<FAQ[]> {
-  return content().faqs;
+  return (await content()).faqs;
 }

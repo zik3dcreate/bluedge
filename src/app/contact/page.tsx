@@ -8,9 +8,10 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { contactLinks, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
 import { contactPage as c } from "@/content/contact-page";
 import { footerContent } from "@/content/footer";
+import { getSiteSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -50,8 +51,9 @@ function FormSkeleton() {
   );
 }
 
-export default function ContactPage() {
-  const { contact } = siteConfig;
+export default async function ContactPage() {
+  const { contact } = await getSiteSettings();
+  const links = contactLinksFor(contact);
   const l = footerContent.contactLabels;
 
   return (
@@ -84,12 +86,12 @@ export default function ContactPage() {
                 <address className="not-italic">{formatAddress(contact)}</address>
               </Row>
               <Row icon={<Phone aria-hidden className="size-5" />} label={l.phone}>
-                <a href={contactLinks.tel} className={linkClass}>
+                <a href={links.tel} className={linkClass}>
                   {contact.phoneDisplay}
                 </a>
               </Row>
               <Row icon={<Mail aria-hidden className="size-5" />} label={l.email}>
-                <a href={contactLinks.mailto} className={linkClass}>
+                <a href={links.mailto} className={linkClass}>
                   {contact.email}
                 </a>
               </Row>
@@ -98,7 +100,7 @@ export default function ContactPage() {
               </Row>
             </ul>
             <a
-              href={contactLinks.whatsapp}
+              href={links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-button bg-accent-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:w-auto sm:self-start"
@@ -106,7 +108,11 @@ export default function ContactPage() {
               <WhatsAppIcon className="size-5" />
               {c.whatsappCta}
             </a>
-            <MapEmbed label={c.mapLabel} placeholder={c.mapPlaceholder} />
+            <MapEmbed
+              label={c.mapLabel}
+              placeholder={c.mapPlaceholder}
+              embedUrl={contact.address.mapEmbedUrl}
+            />
           </div>
         </div>
       </Section>

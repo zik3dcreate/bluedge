@@ -1,6 +1,5 @@
 import { MapPin } from "lucide-react";
 import { CircuitPattern } from "@/components/ui/circuit-pattern";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 type MapEmbedProps = {
@@ -8,22 +7,17 @@ type MapEmbedProps = {
   label: string;
   /** Text shown until a map embed URL is configured. */
   placeholder: string;
-  /** Defaults to siteConfig.contact.address.mapEmbedUrl. */
+  /** From getSiteSettings().contact.address.mapEmbedUrl; placeholder until set. */
   embedUrl?: string;
   className?: string;
 };
 
 /**
- * Office map. Renders a lazy-loaded iframe once a map embed URL is set in
- * src/config/site.ts; until then, a branded placeholder. (Third-party maps
+ * Office map. Renders a lazy-loaded iframe once a map embed URL is set (Site
+ * settings in Sanity, or src/config/site.ts); until then, a branded placeholder. (Third-party maps
  * set cookies: gate behind cookie consent when enabled, prompt 17.)
  */
-export function MapEmbed({
-  label,
-  placeholder,
-  embedUrl = siteConfig.contact.address.mapEmbedUrl,
-  className,
-}: MapEmbedProps) {
+export function MapEmbed({ label, placeholder, embedUrl, className }: MapEmbedProps) {
   const frame = "relative isolate aspect-video overflow-hidden rounded-card border bg-white";
   if (embedUrl) {
     return (

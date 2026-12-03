@@ -13,29 +13,32 @@ import { MapEmbed } from "@/components/ui/map-embed";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { images } from "@/config/images";
-import { contactLinks, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
 import { aboutPage as c } from "@/content/about-page";
 import { contactPage } from "@/content/contact-page";
-import { getFaqs, getTeam } from "@/lib/content";
+import { getFaqs, getImageSlot, getSiteSettings, getTeam } from "@/lib/content";
 
-const heroImg = images[c.heroImage].desktop;
-
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const heroImg = (await getImageSlot(c.heroImage)).desktop;
+  return {
+    title: c.meta.title,
     description: c.meta.description,
-    url: "/about",
-    images: [{ url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title }],
-  },
-};
+    alternates: { canonical: "/about" },
+    openGraph: {
+      title: `${c.meta.title} | ${siteConfig.name}`,
+      description: c.meta.description,
+      url: "/about",
+      images: [
+        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
+      ],
+    },
+  };
+}
 
 export default async function AboutPage() {
   const [leaders, faqs] = await Promise.all([getTeam("leadership"), getFaqs()]);
-  const { contact } = siteConfig;
+  const { contact } = await getSiteSettings();
+  const links = contactLinksFor(contact);
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -232,16 +235,13 @@ export default async function AboutPage() {
                   </li>
                   <li className="flex gap-3">
                     <Phone aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
-                    <a href={contactLinks.tel} className="text-brand-600 hover:underline">
+                    <a href={links.tel} className="text-brand-600 hover:underline">
                       {contact.phoneDisplay}
                     </a>
                   </li>
                   <li className="flex gap-3">
                     <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
-                    <a
-                      href={contactLinks.mailto}
-                      className="break-all text-brand-600 hover:underline"
-                    >
+                    <a href={links.mailto} className="break-all text-brand-600 hover:underline">
                       {contact.email}
                     </a>
                   </li>
@@ -253,7 +253,11 @@ export default async function AboutPage() {
               </div>
               <p className="text-sm text-slate-600">{c.officesNote}</p>
             </div>
-            <MapEmbed label={contactPage.mapLabel} placeholder={contactPage.mapPlaceholder} />
+            <MapEmbed
+              label={contactPage.mapLabel}
+              placeholder={contactPage.mapPlaceholder}
+              embedUrl={contact.address.mapEmbedUrl}
+            />
           </div>
         </FadeIn>
       </Section>

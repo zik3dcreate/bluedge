@@ -2,13 +2,13 @@ import { CircleCheck } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { partners } from "@/config/partners";
 import { technologies } from "@/config/technologies";
 import { homeTechStack as c } from "@/content/home";
+import { getPartners } from "@/lib/content";
 import { TechStackGrid, type TechItem } from "./tech-stack-grid";
 
 /* Partners carry their own domains; storage counts as compute here. */
-const items: TechItem[] = [
+const techItems = (partners: Awaited<ReturnType<typeof getPartners>>): TechItem[] => [
   ...partners.map((p) => ({
     key: p.slug,
     name: p.name,
@@ -24,7 +24,8 @@ const items: TechItem[] = [
 ];
 
 /** 4. Technology stack: reasons on the left, filterable logo grid on the right. */
-export function TechStackSection() {
+export async function TechStackSection() {
+  const items = techItems(await getPartners());
   return (
     <Section variant="white" aria-labelledby="tech-title">
       <FadeIn>

@@ -20,9 +20,9 @@ const list = (title: string, items?: string[]) =>
 
 /**
  * Google JobPosting JSON-LD. `validThrough` defaults to 60 days after
- * posting. The location uses the city from site config (TODO until set).
+ * posting. `city` comes from Site settings (getSiteSettings()).
  */
-export function jobPostingJsonLd(job: Job, benefits: string[]) {
+export function jobPostingJsonLd(job: Job, benefits: string[], city: string) {
   const posted = new Date(`${job.postedAt}T00:00:00Z`);
   const validThrough = new Date(posted.getTime() + 60 * 24 * 60 * 60 * 1000);
   return {
@@ -52,7 +52,7 @@ export function jobPostingJsonLd(job: Job, benefits: string[]) {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressLocality: siteConfig.contact.address.city,
+        addressLocality: city,
         addressCountry: "PK",
       },
     },
