@@ -249,3 +249,22 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Each case study needs a `date` and a `pdf` that equals `/case-studies/<slug>.pdf` and exists in `/public`; both are checked by `content:check` and `tests/insights.test.ts`.
   - The current PDFs are placeholders.
 - **Newsletter block:** `NewsletterForm` validates the email but sends nothing until prompt 17.
+
+## About, careers and contact
+
+- **`/about`** (copy in `src/content/about-page.ts`):
+  - hero, story with a `Timeline` (vertical below lg, horizontal from lg)
+  - mission and vision, 4 values
+  - leadership `TeamCard`s with bio (from `getTeam("leadership")`; placeholders until real names arrive)
+  - teams, certification badges (placeholders), offices with `MapEmbed`
+  - FAQ from `getFaqs()`, plus FAQPage JSON-LD
+  - Timeline years are "20XX" until confirmed.
+- **`/careers`** has culture and benefits (benefits TODO, to be confirmed with HR), roles with department chips (`RolesExplorer`) and `JobCard`s, and a general application (`LazyApplicationForm`). **`/careers/[slug]`** (static) has the role details, the `ApplicationForm` and JobPosting JSON-LD (`jobPostingJsonLd()` in `src/lib/careers.ts`). Build role URLs with `jobHref()`.
+- **Application form:** CV must be PDF or DOCX (checked by extension and MIME type) and at most 5 MB (`src/lib/validation/application.ts`, unit-tested). It sends nothing until prompt 15.
+- **`/contact`** is static.
+  - `ContactTabs` (client, inside Suspense) reads `?service=` (pre-selects "Service of interest") and `?tab=quote`.
+  - Both tabs use `ContactForm`: `kind="enquiry"` or `kind="quote"`. The quote kind adds product, scope, budget and timeline, and makes company required.
+  - The form comes first in the DOM, so it's first on mobile; on desktop it sits on the right.
+- **Contact schema:** a discriminated union on `kind`, so quote-only errors show in the same pass as the base errors. Don't put required-field rules in an object-level refine: Zod only runs it after every other field is valid.
+- **`MapEmbed`** renders an iframe once `siteConfig.contact.address.mapEmbedUrl` is set, and a placeholder until then. Gate it behind cookie consent in prompt 17.
+- **`TwoTone`:** a trailing `after` that starts with punctuation gets no leading space (e.g. ", not boxes").

@@ -8,30 +8,42 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, SelectInput, TextArea, TextInput, fieldAria } from "@/components/forms/field";
 import { contactFormContent as c } from "@/content/contact-form";
-import { contactSchema, type ContactInput, type ContactValues } from "@/lib/validation/contact";
+import {
+  contactSchema,
+  type ContactInput,
+  type ContactKind,
+  type ContactValues,
+} from "@/lib/validation/contact";
 import { cn } from "@/lib/utils";
 
 type ContactFormProps = {
+  /** "enquiry" (default) or "quote" (adds product, scope, budget, timeline; company required). */
+  kind?: ContactKind;
   /** Unique prefix so the form can appear twice on a page without id clashes. */
   idPrefix?: string;
   /** Pre-select a service (value from contactFormContent.serviceOptions, e.g. a service slug). */
   defaultService?: string;
   /** Pre-fill the message, e.g. "I'd like a quote for …". */
   defaultMessage?: string;
+  /** Override the form heading (e.g. hide it when a tab already labels the form). */
+  title?: string;
   className?: string;
 };
 
 /**
- * Contact form UI with client-side validation (react-hook-form + zod).
+ * Contact / quote form UI with client-side validation (react-hook-form + zod).
  * ⚠ Preview: submitting validates and shows a notice; nothing is sent.
  * The server action, email, spam protection and storage arrive in prompt 15.
  */
 export function ContactForm({
+  kind = "enquiry",
   idPrefix = "contact",
   defaultService = "",
   defaultMessage = "",
+  title,
   className,
 }: ContactFormProps) {
+  const isQuote = kind === "quote";
   const [previewSubmitted, setPreviewSubmitted] = useState(false);
   const {
     register,
@@ -40,18 +52,24 @@ export function ContactForm({
   } = useForm<ContactInput, unknown, ContactValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
+      kind,
       name: "",
       email: "",
       phone: "",
       company: "",
       service: c.serviceOptions.some((o) => o.value === defaultService) ? defaultService : "",
       message: defaultMessage,
+      product: "",
+      scope: "",
+      budget: "",
+      timeline: "",
     },
     mode: "onTouched",
   });
 
   const id = (name: string) => `${idPrefix}-${name}`;
   const f = c.fields;
+  const message = isQuote ? f.quoteMessage : f.message;
 
   const onSubmit = async () => {
     // TODO (prompt 15): send to the server action.
@@ -67,8 +85,9 @@ export function ContactForm({
       className={cn("rounded-card border bg-white p-6 shadow-card sm:p-8", className)}
     >
       <h3 id={id("title")} className="mb-6 text-h3">
-        {c.title}
+        {title ?? (isQuote ? c.quoteTitle : c.title)}
       </h3>
+      <input type="hidden" {...register("kind")} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id={id("name")} label={f.name.label} error={errors.name?.message}>
@@ -104,10 +123,15 @@ export function ContactForm({
             autoComplete={f.phone.autoComplete}
           />
         </Field>
-        <Field id={id("company")} label={f.company.label} optionalLabel={c.optional}>
+        <Field
+          id={id("company")}
+          label={f.company.label}
+          optionalLabel={isQuote ? undefined : c.optional}
+          error={errors.company?.message}
+        >
           <TextInput
             {...register("company")}
-            {...fieldAria(id("company"))}
+            {...fieldAria(id("company"), errors.company?.message)}
             placeholder={f.company.placeholder}
             autoComplete={f.company.autoComplete}
           />
@@ -130,9 +154,65 @@ export function ContactForm({
             ))}
           </SelectInput>
         </Field>
+
+        {isQuote && (
+          <>
+            <Field
+              id={id("product")}
+              label={f.product.label}
+              error={errors.product?.message}
+              className="sm:col-span-2"
+            >
+              <TextInput
+                {...register("product")}
+                {...fieldAria(id("product"), errors.product?.message)}
+                placeholder={f.product.placeholder}
+              />
+            </Field>
+            <Field
+              id={id("scope")}
+              label={f.scope.label}
+              optionalLabel={c.optional}
+              className="sm:col-span-2"
+            >
+              <TextInput
+                {...register("scope")}
+                {...fieldAria(id("scope"))}
+                placeholder={f.scope.placeholder}
+              />
+            </Field>
+            <Field id={id("budget")} label={f.budget.label} error={errors.budget?.message}>
+              <SelectInput
+                {...register("budget")}
+                {...fieldAria(id("budget"), errors.budget?.message)}
+              >
+                <option value="">{f.budget.placeholder}</option>
+                {c.budgetOptions.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </SelectInput>
+            </Field>
+            <Field id={id("timeline")} label={f.timeline.label} error={errors.timeline?.message}>
+              <SelectInput
+                {...register("timeline")}
+                {...fieldAria(id("timeline"), errors.timeline?.message)}
+              >
+                <option value="">{f.timeline.placeholder}</option>
+                {c.timelineOptions.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </SelectInput>
+            </Field>
+          </>
+        )}
+
         <Field
           id={id("message")}
-          label={f.message.label}
+          label={message.label}
           error={errors.message?.message}
           className="sm:col-span-2"
         >
@@ -140,7 +220,7 @@ export function ContactForm({
             rows={5}
             {...register("message")}
             {...fieldAria(id("message"), errors.message?.message)}
-            placeholder={f.message.placeholder}
+            placeholder={message.placeholder}
           />
         </Field>
 
@@ -170,7 +250,7 @@ export function ContactForm({
 
       <Button type="submit" size="lg" disabled={isSubmitting} className="mt-6 w-full sm:w-auto">
         <Send aria-hidden className="size-4" />
-        {isSubmitting ? c.submitting : c.submit}
+        {isSubmitting ? c.submitting : isQuote ? c.quoteSubmit : c.submit}
       </Button>
 
       <div role="status" aria-live="polite">

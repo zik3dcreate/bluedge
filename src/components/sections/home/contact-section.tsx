@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { LazyContactForm } from "@/components/forms/lazy-contact-form";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
-import { CircuitPattern } from "@/components/ui/circuit-pattern";
+import { MapEmbed } from "@/components/ui/map-embed";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
@@ -86,18 +86,7 @@ export function ContactSection({
                 {contact.hours}
               </Row>
             </ul>
-            {/* Map placeholder (interactive map: prompt 17) */}
-            <div
-              role="img"
-              aria-label={c.mapLabel}
-              className="relative isolate flex aspect-video items-center justify-center overflow-hidden rounded-card border bg-white p-6 text-center"
-            >
-              <CircuitPattern className="absolute inset-0 -z-10 size-full text-brand-500/15" />
-              <div className="flex flex-col items-center gap-2">
-                <MapPin aria-hidden className="size-8 text-brand-600" />
-                <p className="max-w-xs text-sm text-slate-600">{c.mapPlaceholder}</p>
-              </div>
-            </div>
+            <MapEmbed label={c.mapLabel} placeholder={c.mapPlaceholder} />
           </div>
           <LazyContactForm
             idPrefix={idPrefix}

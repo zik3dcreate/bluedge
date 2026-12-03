@@ -22,6 +22,11 @@ export type SiteContact = {
     country: string;
     /** Optional Google Maps link for the "Visit our office" map. */
     mapUrl?: string;
+    /**
+     * Optional map embed URL (e.g. Google Maps "Embed a map" src). Until it is set,
+     * <MapEmbed> shows a placeholder. TODO: add once the address is final (prompt 17).
+     */
+    mapEmbedUrl?: string;
   };
   /** Opening hours, as displayed. */
   hours: string;

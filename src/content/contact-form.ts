@@ -1,8 +1,9 @@
 import { navServices } from "@/content/navigation";
 
-/** Contact form copy. The schema lives in src/lib/validation/contact.ts. */
+/** Contact / quote form copy. The schema lives in src/lib/validation/contact.ts. */
 export const contactFormContent = {
   title: "Send us a message",
+  quoteTitle: "Request a quote",
   fields: {
     name: { label: "Full name", placeholder: "Your name", autoComplete: "name" },
     email: { label: "Work email", placeholder: "you@company.com", autoComplete: "email" },
@@ -13,8 +14,19 @@ export const contactFormContent = {
       autoComplete: "organization",
       optional: true,
     },
-    service: { label: "What do you need help with?", placeholder: "Choose a service" },
+    service: { label: "Service of interest", placeholder: "Choose a service" },
     message: { label: "Message", placeholder: "Tell us about your environment and goals" },
+    quoteMessage: {
+      label: "Requirements",
+      placeholder: "Sites, users, existing equipment, anything we should know",
+    },
+    product: {
+      label: "Product or solution",
+      placeholder: "e.g. 2 × firewalls, campus Wi-Fi refresh, managed SOC",
+    },
+    scope: { label: "Quantity or scope", placeholder: "e.g. 3 sites, 250 users, 40 access points" },
+    budget: { label: "Budget range", placeholder: "Choose a range" },
+    timeline: { label: "Timeline", placeholder: "When do you need it?" },
     consent: {
       label: "I agree that Bluedge Systems may contact me about this enquiry.",
       privacyLink: "Privacy Policy",
@@ -24,8 +36,24 @@ export const contactFormContent = {
     ...navServices.map((s) => ({ value: s.slug, label: s.name })),
     { value: "other", label: "Something else" },
   ],
+  /** TODO: confirm ranges with sales (PKR). */
+  budgetOptions: [
+    { value: "under-1m", label: "Under PKR 1 million" },
+    { value: "1m-5m", label: "PKR 1–5 million" },
+    { value: "5m-20m", label: "PKR 5–20 million" },
+    { value: "over-20m", label: "Over PKR 20 million" },
+    { value: "not-sure", label: "Not sure yet" },
+  ],
+  timelineOptions: [
+    { value: "asap", label: "As soon as possible" },
+    { value: "1-3-months", label: "Within 1–3 months" },
+    { value: "3-6-months", label: "Within 3–6 months" },
+    { value: "6-plus-months", label: "6 months or more" },
+    { value: "planning", label: "Just planning" },
+  ],
   optional: "optional",
   submit: "Send message",
+  quoteSubmit: "Request quote",
   submitting: "Sending…",
   /** Shown until the backend exists (prompt 15). Nothing is sent. */
   previewNotice:
@@ -34,8 +62,12 @@ export const contactFormContent = {
     name: "Please enter your name.",
     email: "Please enter a valid email address.",
     phone: "Please enter a valid phone number.",
+    company: "Please enter your company name.",
     service: "Please choose a service.",
     message: "Please add a short message (at least 20 characters).",
+    product: "Please tell us what you need a quote for.",
+    budget: "Please choose a budget range.",
+    timeline: "Please choose a timeline.",
     consent: "Please confirm we may contact you.",
   },
 };

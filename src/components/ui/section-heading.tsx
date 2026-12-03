@@ -67,7 +67,8 @@ export function TwoTone({
     <>
       {before && `${before} `}
       <Highlight>{highlight}</Highlight>
-      {after && ` ${after}`}
+      {/* No space before trailing punctuation: "outcomes, not boxes" */}
+      {after && (/^[,.;:!?]/.test(after) ? after : ` ${after}`)}
     </>
   );
 }

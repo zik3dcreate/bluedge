@@ -3,8 +3,7 @@ import { contactFormContent } from "@/content/contact-form";
 
 const e = contactFormContent.errors;
 
-/** Contact form schema: shared by the client form and (prompt 15) the server handler. */
-export const contactSchema = z.object({
+const base = {
   name: z.string().trim().min(2, e.name).max(100, e.name),
   email: z.string().trim().email(e.email).max(200, e.email),
   phone: z
@@ -15,8 +14,32 @@ export const contactSchema = z.object({
   company: z.string().trim().max(150),
   service: z.string().min(1, e.service),
   message: z.string().trim().min(20, e.message).max(5000, e.message),
+  product: z.string().trim().max(300),
+  scope: z.string().trim().max(300),
+  budget: z.string(),
+  timeline: z.string(),
   consent: z.literal(true, { error: e.consent }),
+};
+
+const enquirySchema = z.object({ ...base, kind: z.literal("enquiry") });
+
+/**
+ * Quote: company, product, budget and timeline are required at field level,
+ * so all errors show in one pass (an object-level refine would only run
+ * after every other field was valid).
+ */
+const quoteSchema = z.object({
+  ...base,
+  kind: z.literal("quote"),
+  company: z.string().trim().min(1, e.company).max(150),
+  product: z.string().trim().min(1, e.product).max(300),
+  budget: z.string().min(1, e.budget),
+  timeline: z.string().min(1, e.timeline),
 });
+
+/** Contact + quote form schema: shared by the client form and (prompt 15) the server handler. */
+export const contactSchema = z.discriminatedUnion("kind", [enquirySchema, quoteSchema]);
 
 export type ContactInput = z.input<typeof contactSchema>;
 export type ContactValues = z.output<typeof contactSchema>;
+export type ContactKind = ContactValues["kind"];

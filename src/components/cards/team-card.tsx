@@ -11,6 +11,8 @@ type TeamCardProps = {
   /** Headshot slot; defaults to the placeholder silhouette. */
   image?: ImageSlotId;
   linkedin?: string;
+  /** Short bio (1-3 sentences). */
+  bio?: string;
   headingLevel?: "h2" | "h3";
   className?: string;
 };
@@ -20,6 +22,7 @@ export function TeamCard({
   role,
   image = "team-placeholder",
   linkedin,
+  bio,
   headingLevel: Heading = "h3",
   className,
 }: TeamCardProps) {
@@ -29,7 +32,8 @@ export function TeamCard({
       <div className="flex items-start justify-between gap-3 p-5">
         <div>
           <Heading className="text-h3">{name}</Heading>
-          <p className="mt-1 text-sm text-slate-600">{role}</p>
+          <p className="mt-1 text-sm font-semibold text-brand-600">{role}</p>
+          {bio && <p className="mt-3 text-sm text-slate-600">{bio}</p>}
         </div>
         {linkedin && (
           <a
