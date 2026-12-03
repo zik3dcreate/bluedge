@@ -162,7 +162,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 ### Performance
 
-- Homepage first-load JS budget: about 140 kB (103 kB is the shared Next/React runtime). Check `npm run build` output after adding client components.
+- First-load JS budgets (104 kB of it is the shared Next/React runtime): **homepage about 145 kB**, other pages about 140 kB. The homepage was raised from 140 kB to 145 kB (Dec 2026) to make room for the cookie consent, click-to-load map and page-aware WhatsApp links. Check `npm run build` output after adding client components, and don't grow past these without a reason.
 - **Measuring:** compare `npm run build` "First Load JS" per route. Next doesn't count `error.tsx` or `next/dynamic` chunks there. To find what grew, build the earlier commit in a temporary `git worktree` and compare the route's chunks from `.next/app-build-manifest.json` (gzip). Current: home 145 kB, service pages 140 kB, products hub 151 kB (pre-prompt-17 baseline: 140 / 135).
 - **Keep client code out of every page:**
   - `LazyConsentManager` loads the consent UI after hydration (it renders nothing on the server).
