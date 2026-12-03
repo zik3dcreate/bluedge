@@ -6,7 +6,7 @@ import { InsightsExplorer } from "@/components/sections/insights/insights-explor
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
+
 import { insightsHub as c, newsletterContent as n, postTemplate } from "@/content/insights-page";
 import { getCaseStudies, getPosts } from "@/lib/content";
 import {
@@ -15,19 +15,17 @@ import {
   PAGE_SIZE,
   type InsightCategory,
 } from "@/lib/insights";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const meta = pageMetadata({
   title: c.meta.title,
   description: c.meta.description,
-  alternates: {
-    canonical: "/insights",
-    types: { "application/rss+xml": "/insights/rss.xml" },
-  },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
-    description: c.meta.description,
-    url: "/insights",
-  },
+  path: "/insights",
+});
+
+export const metadata: Metadata = {
+  ...meta,
+  alternates: { ...meta.alternates, types: { "application/rss+xml": "/insights/rss.xml" } },
 };
 
 /** Chip order from the brief. */

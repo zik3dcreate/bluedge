@@ -13,42 +13,25 @@ import { MapEmbed } from "@/components/ui/map-embed";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress } from "@/config/site";
 import { aboutPage as c } from "@/content/about-page";
 import { contactPage } from "@/content/contact-page";
-import { getFaqs, getImageSlot, getSiteSettings, getTeam } from "@/lib/content";
+import { getFaqs, getSiteSettings, getTeam } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { faqPageJsonLd } from "@/lib/structured-data";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const heroImg = (await getImageSlot(c.heroImage)).desktop;
-  return {
-    title: c.meta.title,
-    description: c.meta.description,
-    alternates: { canonical: "/about" },
-    openGraph: {
-      title: `${c.meta.title} | ${siteConfig.name}`,
-      description: c.meta.description,
-      url: "/about",
-      images: [
-        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
-      ],
-    },
-  };
-}
+export const metadata: Metadata = pageMetadata({
+  title: c.meta.title,
+  description: c.meta.description,
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const [leaders, faqs] = await Promise.all([getTeam("leadership"), getFaqs()]);
   const { contact } = await getSiteSettings();
   const links = contactLinksFor(contact);
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
+  const faqJsonLd = faqPageJsonLd(faqs);
 
   return (
     <>

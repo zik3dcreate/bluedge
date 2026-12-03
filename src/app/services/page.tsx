@@ -12,24 +12,14 @@ import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
 import { homeProcess } from "@/content/home";
 import { servicesHub as c } from "@/content/services-page";
-import { getImageSlot, getServices } from "@/lib/content";
+import { getServices } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const heroImg = (await getImageSlot(c.heroImage)).desktop;
-  return {
-    title: c.meta.title,
-    description: c.meta.description,
-    alternates: { canonical: "/services" },
-    openGraph: {
-      title: `${c.meta.title} | ${siteConfig.name}`,
-      description: c.meta.description,
-      url: "/services",
-      images: [
-        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
-      ],
-    },
-  };
-}
+export const metadata: Metadata = pageMetadata({
+  title: c.meta.title,
+  description: c.meta.description,
+  path: "/services",
+});
 
 export default async function ServicesPage() {
   const services = await getServices();

@@ -16,7 +16,7 @@ import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { caseStudyHref } from "@/lib/insights";
-import { siteConfig } from "@/config/site";
+
 import { servicesHub, serviceTemplate as t } from "@/content/services-page";
 import {
   getCaseStudies,
@@ -27,6 +27,9 @@ import {
   getServiceBySlug,
   getServices,
 } from "@/lib/content";
+import { describeService, pageMetadata } from "@/lib/seo";
+import { serviceHref } from "@/content/navigation";
+import { faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 type Params = { slug: string };
 
@@ -40,21 +43,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return {};
-  const img = (await getImageSlot(service.image)).desktop;
-  const url = `/services/${service.slug}`;
-  return {
+  return pageMetadata({
     title: service.title,
-    description: service.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title: `${service.title} | ${siteConfig.name}`,
-      description: service.summary,
-      url,
-      images: [{ url: img.src, width: img.width, height: img.height, alt: t.ogAlt(service.title) }],
-    },
-    twitter: { card: "summary_large_image", images: [img.src] },
-  };
+    description: describeService(service),
+    path: serviceHref(service.slug),
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
@@ -71,19 +64,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const caseStudy = related[0] ?? allCases[0];
   const industryName = (s: string) => industries.find((i) => i.slug === s)?.name;
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: service.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
+  const image = (await getImageSlot(service.image)).desktop.src;
+  const jsonLd = [
+    serviceJsonLd(service, serviceHref(service.slug), image),
+    faqPageJsonLd(service.faqs),
+  ];
 
   return (
     <>
-      <JsonLd data={faqJsonLd} />
+      <JsonLd data={jsonLd} />
 
       {/* 1. Hero */}
       <Section variant="ice" className="pt-10 lg:pt-14">

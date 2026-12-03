@@ -9,6 +9,19 @@ import { ServicesSection } from "@/components/sections/home/services-section";
 import { StatsBand } from "@/components/sections/home/stats-band";
 import { TechStackSection } from "@/components/sections/home/tech-stack-section";
 import { TestimonialsSection } from "@/components/sections/home/testimonials-section";
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/ui/json-ld";
+import { getSiteSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { organizationJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = pageMetadata({
+  title: siteConfig.name,
+  absoluteTitle: `${siteConfig.name} | ${siteConfig.brandLine}`,
+  description: siteConfig.description,
+  path: "/",
+});
 
 /**
  * Homepage. Backgrounds alternate: hero (white) · marquee (white, bordered) ·
@@ -16,9 +29,12 @@ import { TestimonialsSection } from "@/components/sections/home/testimonials-sec
  * industries (navy) · case studies (white) · testimonials (ice) ·
  * CTA (white with navy panel) · contact (ice) · footer (navy).
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const settings = await getSiteSettings();
   return (
     <>
+      {/* Organization + LocalBusiness + WebSite (other pages reference the org by @id). */}
+      <JsonLd data={organizationJsonLd(settings)} />
       <Hero />
       <PartnerMarquee />
       <ServicesSection />

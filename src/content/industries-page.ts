@@ -33,4 +33,5 @@ export const industryTemplate = {
   caseEyebrow: "Case study",
   caseEyebrowFallback: "Featured case study",
   ogAlt: (name: string) => `IT services for ${name} by Bluedge Systems`,
+  metaTitle: (name: string) => `${name} IT Solutions`,
 };

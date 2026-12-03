@@ -43,7 +43,7 @@ export function Carousel({
   className,
 }: CarouselProps) {
   const slides = Children.toArray(children);
-  const trackRef = useRef<HTMLUListElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -106,9 +106,11 @@ export function Carousel({
       aria-label={label}
       className={cn("min-w-0", className)}
     >
-      <ul
+      {/* Scrollable track: focusable so keyboard users can scroll it with the arrow keys. */}
+      <div
         ref={trackRef}
         tabIndex={0}
+        role="group"
         aria-label={label}
         className={cn(
           "-mx-1 no-scrollbar flex snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain px-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:gap-6",
@@ -116,7 +118,7 @@ export function Carousel({
         )}
       >
         {slides.map((slide, i) => (
-          <li
+          <div
             key={i}
             role="group"
             aria-roledescription="slide"
@@ -124,9 +126,9 @@ export function Carousel({
             className={cn("flex shrink-0 snap-start", slideClassName)}
           >
             {slide}
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
       <div
         className={cn(

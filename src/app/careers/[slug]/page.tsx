@@ -7,11 +7,12 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
-import { siteConfig } from "@/config/site";
+
 import { careersPage, jobTemplate as t } from "@/content/careers-page";
 import { jobHref, jobPostingJsonLd } from "@/lib/careers";
 import { getJobBySlug, getJobs, getSiteSettings } from "@/lib/content";
 import { formatDate } from "@/lib/insights";
+import { describeJob, pageMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -24,16 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const job = await getJobBySlug(slug);
   if (!job) return {};
-  return {
+  return pageMetadata({
     title: `${job.title} (${job.department})`,
-    description: job.summary,
-    alternates: { canonical: jobHref(job.slug) },
-    openGraph: {
-      title: `${job.title} | Careers at ${siteConfig.name}`,
-      description: job.summary,
-      url: jobHref(job.slug),
-    },
-  };
+    description: describeJob(job),
+    path: jobHref(job.slug),
+  });
 }
 
 function ListBlock({ title, items }: { title: string; items: string[] }) {
@@ -80,14 +76,12 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
         <p className="mt-4 max-w-3xl text-lead text-slate-600">{job.summary}</p>
         <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {facts.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-start gap-3 rounded-input border bg-white p-4">
-              <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
-              <div>
-                <dt className="text-xs font-semibold tracking-[0.12em] text-slate-600 uppercase">
-                  {label}
-                </dt>
-                <dd className="mt-0.5 font-semibold text-navy-700">{value}</dd>
-              </div>
+            <div key={label} className="rounded-input border bg-white p-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-slate-600 uppercase">
+                <Icon aria-hidden className="size-4 shrink-0 text-brand-600" />
+                {label}
+              </dt>
+              <dd className="mt-1 font-semibold text-navy-700">{value}</dd>
             </div>
           ))}
         </dl>

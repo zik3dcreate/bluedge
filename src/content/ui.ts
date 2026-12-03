@@ -24,6 +24,10 @@ export const uiCopy = {
   call: "Call us",
   whatsapp: "WhatsApp",
   whatsappChat: "Chat with us on WhatsApp",
+  /** Landmark around the floating WhatsApp button. */
+  quickContact: "Quick contact",
+  /** Name of the keyboard-scrollable wrapper around wide tables in posts. */
+  scrollableTable: "Table (scroll sideways to see all columns)",
   /** Pre-filled WhatsApp message; the page URL tells the team what the visitor was reading. */
   whatsappMessage: (pageUrl: string) =>
     `Hello Bluedge, I'd like to talk to an engineer. I was looking at: ${pageUrl}`,

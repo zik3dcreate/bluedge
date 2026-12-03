@@ -18,11 +18,12 @@ import { industriesHub, industryTemplate as t } from "@/content/industries-page"
 import {
   getCaseStudies,
   getCaseStudiesForIndustry,
-  getImageSlot,
   getIndustries,
   getIndustryBySlug,
   getServices,
 } from "@/lib/content";
+import { describeIndustry, pageMetadata } from "@/lib/seo";
+import { industryHref } from "@/content/navigation";
 
 type Params = { slug: string };
 
@@ -35,20 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const industry = await getIndustryBySlug(slug);
   if (!industry) return {};
-  const img = (await getImageSlot(industry.image)).desktop;
-  const url = `/industries/${industry.slug}`;
-  return {
-    title: `${industry.name} IT Solutions`,
-    description: industry.intro.slice(0, 160),
-    alternates: { canonical: url },
-    openGraph: {
-      title: `${industry.name} | ${siteConfig.name}`,
-      description: industry.summary,
-      url,
-      images: [{ url: img.src, width: img.width, height: img.height, alt: t.ogAlt(industry.name) }],
-    },
-    twitter: { card: "summary_large_image", images: [img.src] },
-  };
+  return pageMetadata({
+    title: t.metaTitle(industry.name),
+    description: describeIndustry(industry),
+    path: industryHref(industry.slug),
+  });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<Params> }) {

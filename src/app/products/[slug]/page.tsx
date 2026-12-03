@@ -13,7 +13,6 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
 import { productsHub, productTemplate as t } from "@/content/products-page";
 import { uiCopy } from "@/content/ui";
 import {
@@ -24,6 +23,8 @@ import {
   getProducts,
 } from "@/lib/content";
 import { productHref, productQuoteHref, relatedProducts } from "@/lib/products";
+import { describeProduct, pageMetadata } from "@/lib/seo";
+import { productJsonLd } from "@/lib/structured-data";
 
 type Params = { slug: string };
 
@@ -37,21 +38,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return {};
-  const img = (await getImageSlot(product.image)).desktop;
-  const url = productHref(product.slug);
-  return {
+  const [category, brand] = await Promise.all([
+    getProductCategoryBySlug(product.category),
+    product.brand ? getPartnerBySlug(product.brand) : Promise.resolve(undefined),
+  ]);
+  return pageMetadata({
     title: product.name,
-    description: product.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title: `${product.name} | ${siteConfig.name}`,
-      description: product.summary,
-      url,
-      images: [{ url: img.src, width: img.width, height: img.height, alt: t.ogAlt(product.name) }],
-    },
-    twitter: { card: "summary_large_image", images: [img.src] },
-  };
+    description: describeProduct(product, { brand: brand?.name, category: category?.name ?? "" }),
+    path: productHref(product.slug),
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
@@ -65,30 +60,22 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     getProducts(),
   ]);
   const related = relatedProducts(product, all);
-  const url = new URL(productHref(product.slug), siteConfig.url).toString();
 
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.summary,
-    url,
-    image: (await Promise.all(product.gallery.map((s) => getImageSlot(s)))).map(
+  const jsonLd = productJsonLd(product, {
+    path: productHref(product.slug),
+    images: (await Promise.all(product.gallery.map((g) => getImageSlot(g)))).map(
       (i) => i.desktop.src,
     ),
     category: category?.name,
-    ...(brand ? { brand: { "@type": "Brand", name: brand.name } } : {}),
-    additionalProperty: product.specs
-      .filter((s) => !s.value.startsWith("TODO"))
-      .map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
-  };
+    brand: brand?.name,
+  });
 
   const total = product.gallery.length;
   const thumbLabels = product.gallery.map((_, i) => t.showImage(i + 1, total));
 
   return (
     <>
-      <JsonLd data={productJsonLd} />
+      <JsonLd data={jsonLd} />
 
       {/* Hero: gallery + summary */}
       <Section variant="ice" className="pt-10 lg:pt-14">

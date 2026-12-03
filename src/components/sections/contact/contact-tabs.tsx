@@ -27,13 +27,25 @@ export function ContactTabs({ labels }: ContactTabsProps) {
           value: "enquiry",
           label: labels.enquiry,
           content: (
-            <ContactForm kind="enquiry" idPrefix="contact-enquiry" defaultService={service} />
+            <ContactForm
+              kind="enquiry"
+              idPrefix="contact-enquiry"
+              defaultService={service}
+              headingLevel="h2"
+            />
           ),
         },
         {
           value: "quote",
           label: labels.quote,
-          content: <ContactForm kind="quote" idPrefix="contact-quote" defaultService={service} />,
+          content: (
+            <ContactForm
+              kind="quote"
+              idPrefix="contact-quote"
+              defaultService={service}
+              headingLevel="h2"
+            />
+          ),
         },
       ]}
     />

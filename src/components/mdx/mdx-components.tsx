@@ -3,6 +3,7 @@ import { Info, Lightbulb, TriangleAlert } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import type { ImageSlotId } from "@/config/images";
+import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
 
 /* ---------- custom components available inside MDX ---------- */
@@ -119,7 +120,12 @@ export const mdxComponents = {
     />
   ),
   table: (p: ComponentPropsWithoutRef<"table">) => (
-    <div className="my-8 overflow-x-auto rounded-card border">
+    <div
+      role="region"
+      aria-label={uiCopy.scrollableTable}
+      tabIndex={0}
+      className="my-8 overflow-x-auto rounded-card border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+    >
       <table {...p} className="w-full min-w-[32rem] text-left text-sm sm:text-body" />
     </div>
   ),

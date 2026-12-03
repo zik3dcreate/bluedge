@@ -6,6 +6,7 @@ import {
   orderField,
   refArray,
   requiredUnless,
+  seoDescriptionField,
   slotRef,
   slugField,
   str,
@@ -50,6 +51,7 @@ export const caseStudy = defineType({
     refArray("services", "Services", "service", { min: 1 }),
     slotRef(),
     txt("summary", "Summary", 40, 300, 3),
+    seoDescriptionField,
     defineField({
       name: "featuredStat",
       title: "Card stat",
@@ -111,6 +113,7 @@ export const post = defineType({
       validation: (r) => r.required(),
     }),
     txt("excerpt", "Excerpt", 40, 300, 3),
+    seoDescriptionField,
     isoDate("date", "Published"),
     defineField({
       name: "author",
@@ -208,6 +211,7 @@ export const job = defineType({
     str("experience", "Experience", 2, 40, "e.g. “3–5 years”"),
     isoDate("postedAt", "Posted"),
     txt("summary", "Summary", 40, 500, 3),
+    seoDescriptionField,
     stringArray("responsibilities", "Responsibilities", { min: 3 }),
     stringArray("requirements", "Requirements", { min: 3 }),
     stringArray("niceToHave", "Nice to have", { min: 0 }),

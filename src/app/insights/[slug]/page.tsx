@@ -14,7 +14,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
 import { insightsHub, postTemplate as t } from "@/content/insights-page";
-import { LOGO } from "@/components/layout/logo";
+
 import { getImageSlot, getPostBySlug, getPosts, getTeamMemberBySlug } from "@/lib/content";
 import {
   buildInsightItems,
@@ -25,6 +25,8 @@ import {
   postHref,
   relatedPosts,
 } from "@/lib/insights";
+import { describePost, pageMetadata } from "@/lib/seo";
+import { postJsonLd } from "@/lib/structured-data";
 
 type Params = { slug: string };
 
@@ -38,24 +40,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = await getPostBySlug(slug);
   if (!post) return {};
   const author = await getTeamMemberBySlug(post.author);
-  const img = (await getImageSlot(post.image)).desktop;
-  const url = postHref(post.slug);
-  return {
+  return pageMetadata({
     title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      url,
-      publishedTime: post.date,
-      authors: author ? [author.name] : undefined,
-      tags: post.tags,
-      images: [{ url: img.src, width: img.width, height: img.height, alt: post.title }],
-    },
-    twitter: { card: "summary_large_image", images: [img.src] },
-  };
+    description: describePost(post, CATEGORY_LABELS[post.type]),
+    path: postHref(post.slug),
+    type: "article",
+    publishedTime: post.date,
+    authors: author ? [author.name] : undefined,
+    tags: post.tags,
+  });
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -69,29 +62,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const absoluteUrl = new URL(postHref(post.slug), siteConfig.url).toString();
   const cover = await getImageSlot(post.image);
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": post.type === "blog" ? "BlogPosting" : "Article",
-    headline: post.title,
-    description: post.excerpt,
-    image: [cover.desktop.src],
-    datePublished: post.date,
-    dateModified: post.date,
-    author: author
-      ? { "@type": author.group === "team" ? "Organization" : "Person", name: author.name }
-      : { "@type": "Organization", name: siteConfig.name },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: new URL(LOGO.color, siteConfig.url).toString() },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl },
-    keywords: post.tags.join(", "),
-  };
+  const jsonLd = postJsonLd(post, postHref(post.slug), cover.desktop.src, author);
 
   return (
     <>
-      <JsonLd data={articleJsonLd} />
+      <JsonLd data={jsonLd} />
 
       {/* Header */}
       <Section variant="ice" className="pt-10 pb-0 lg:pt-14 lg:pb-0">

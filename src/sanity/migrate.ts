@@ -23,9 +23,10 @@ const slug = (current: string) => ({ _type: "slug", current });
 const keyed = <T extends object>(items: T[], prefix: string) =>
   items.map((item, i) => ({ ...item, _key: `${prefix}${i}` }));
 const slotRef = (slot: string) => ref("imageSlot", slot);
-const editorial = (x: { draft: boolean; todo?: string[] }) => ({
+const editorial = (x: { draft: boolean; todo?: string[]; seoDescription?: string }) => ({
   draft: x.draft,
   ...(x.todo?.length ? { todo: x.todo } : {}),
+  ...(x.seoDescription ? { seoDescription: x.seoDescription } : {}),
 });
 
 /** "30% 40%" → hotspot centred there (crop sizes come from the slot definition). */

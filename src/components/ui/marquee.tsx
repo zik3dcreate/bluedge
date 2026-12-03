@@ -26,7 +26,7 @@ export function Marquee({ children, duration = 40, label, className }: MarqueePr
   const track = "flex shrink-0 items-center gap-4 pr-4 md:gap-6 md:pr-6";
   return (
     <div
-      role="region"
+      role="group"
       aria-label={label}
       style={{ "--marquee-duration": `${duration}s` } as CSSProperties}
       className={cn(

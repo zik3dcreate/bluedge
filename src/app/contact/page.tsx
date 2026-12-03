@@ -11,21 +11,17 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
+import { contactLinksFor, formatAddress } from "@/config/site";
 import { contactPage as c } from "@/content/contact-page";
 import { footerContent } from "@/content/footer";
 import { getSiteSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: c.meta.title,
   description: c.meta.description,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
-    description: c.meta.description,
-    url: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (

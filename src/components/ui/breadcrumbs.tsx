@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { JsonLd } from "@/components/ui/json-ld";
 import { uiCopy } from "@/content/ui";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 export type BreadcrumbItem = {
@@ -16,12 +18,16 @@ type BreadcrumbsProps = {
   className?: string;
 };
 
-/** Breadcrumb trail: nav landmark + ordered list, aria-current on the last item. */
+/**
+ * Breadcrumb trail: nav landmark + ordered list, aria-current on the last
+ * item. Also emits the matching BreadcrumbList JSON-LD.
+ */
 export function Breadcrumbs({ items, includeHome = true, className }: BreadcrumbsProps) {
   const all: BreadcrumbItem[] = includeHome ? [{ label: uiCopy.home, href: "/" }, ...items] : items;
 
   return (
     <nav aria-label={uiCopy.breadcrumb} className={className}>
+      <JsonLd data={breadcrumbJsonLd(all)} />
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">
         {all.map((item, i) => {
           const last = i === all.length - 1;

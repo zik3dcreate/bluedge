@@ -28,6 +28,12 @@ const editorial = {
   todo: z.array(z.string().min(1)).optional(),
 };
 
+/**
+ * Optional hand-written meta description (140–160 characters). Without it the
+ * page builds one from the item's summary (src/lib/seo.ts).
+ */
+const seoDescription = z.string().trim().min(140).max(160).optional();
+
 const text = (min = 1, max = 2000) => z.string().trim().min(min).max(max);
 
 export const statSchema = z.object({
@@ -78,6 +84,7 @@ export type Partner = z.infer<typeof partnerSchema>;
 
 export const serviceSchema = z.object({
   ...editorial,
+  seoDescription,
   slug,
   title: text(3, 60),
   icon: iconName,
@@ -101,6 +108,7 @@ export type Service = z.infer<typeof serviceSchema>;
 
 export const industrySchema = z.object({
   ...editorial,
+  seoDescription,
   slug,
   name: text(3, 40),
   icon: iconName,
@@ -138,6 +146,7 @@ export type ProductCategory = z.infer<typeof productCategorySchema>;
 
 export const productSchema = z.object({
   ...editorial,
+  seoDescription,
   slug,
   name: text(3, 80),
   /** Partner slug (src/config/partners.ts). Optional: e.g. cabling with no listed partner. */
@@ -170,6 +179,7 @@ export type Product = z.infer<typeof productSchema>;
 
 export const caseStudySchema = z.object({
   ...editorial,
+  seoDescription,
   slug,
   title: text(10, 90),
   /** Anonymised unless the client approved being named. */
@@ -204,6 +214,7 @@ export const postType = z.enum(["blog", "whitepaper", "news"]);
 
 export const postFrontmatterSchema = z.object({
   ...editorial,
+  seoDescription,
   title: text(10, 110),
   type: postType,
   excerpt: text(40, 300),
@@ -243,6 +254,7 @@ export type TeamMember = z.infer<typeof teamMemberSchema>;
 
 export const jobSchema = z.object({
   ...editorial,
+  seoDescription,
   slug,
   title: text(3, 80),
   department: text(2, 40),

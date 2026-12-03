@@ -6,6 +6,7 @@ import {
   iconField,
   orderField,
   refArray,
+  seoDescriptionField,
   requiredUnless,
   slotRef,
   slugField,
@@ -34,6 +35,7 @@ export const service = defineType({
     { ...slotRef("image", "Card and hero image"), group: "main" },
     { ...str("heroHeadline", "Hero headline (H1)", 10, 90), group: "main" },
     { ...txt("summary", "Summary", 60, 400, 3), group: "main" },
+    { ...seoDescriptionField, group: "main" },
     defineField({
       name: "problem",
       title: "Problem statement",
@@ -85,6 +87,7 @@ export const industry = defineType({
     str("summary", "Card summary (one line)", 20, 160),
     str("headline", "Hero headline (H1)", 10, 90),
     txt("intro", "Intro", 60, 600),
+    seoDescriptionField,
     titledArray("priorities", "Sector challenges", 4),
     refArray("services", "Recommended services", "service", { min: 2 }),
     defineField({
@@ -164,6 +167,7 @@ export const product = defineType({
       validation: (r) => r.required().min(2).max(6),
     }),
     txt("summary", "Summary", 30, 300, 3),
+    seoDescriptionField,
     stringArray("keyFeatures", "Key features (badges)", { min: 3, max: 5, itemMax: 40 }),
     defineField({
       name: "specs",

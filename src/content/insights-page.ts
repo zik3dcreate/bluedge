@@ -4,7 +4,7 @@ export const insightsHub = {
   meta: {
     title: "Insights",
     description:
-      "Articles, case studies, whitepapers and news from Bluedge Systems' engineers on networks, security, cloud and managed services.",
+      "Articles, case studies, whitepapers and news from Bluedge Systems' engineers on networks, security, cloud and managed services. Practical and vendor-neutral.",
   },
   breadcrumb: "Insights",
   eyebrow: "Insights",

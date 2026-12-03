@@ -11,27 +11,17 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
+
 import { careersPage as c, jobTemplate } from "@/content/careers-page";
 import { jobHref } from "@/lib/careers";
-import { getImageSlot, getJobs } from "@/lib/content";
+import { getJobs } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const heroImg = (await getImageSlot(c.heroImage)).desktop;
-  return {
-    title: c.meta.title,
-    description: c.meta.description,
-    alternates: { canonical: "/careers" },
-    openGraph: {
-      title: `${c.meta.title} | ${siteConfig.name}`,
-      description: c.meta.description,
-      url: "/careers",
-      images: [
-        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
-      ],
-    },
-  };
-}
+export const metadata: Metadata = pageMetadata({
+  title: c.meta.title,
+  description: c.meta.description,
+  path: "/careers",
+});
 
 const CULTURE_ICONS = [Rocket, GraduationCap, Users];
 

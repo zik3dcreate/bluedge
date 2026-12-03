@@ -5,14 +5,13 @@ import { ArrowRight, FileDown, Quote } from "lucide-react";
 import { LogoTile } from "@/components/cards/logo-tile";
 import { StatCard } from "@/components/cards/stat-card";
 import { CtaPanel } from "@/components/sections/home/cta-panel";
-import { LOGO } from "@/components/layout/logo";
+
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { FadeIn } from "@/components/ui/fade-in";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
 import { caseStudyTemplate as t, insightsHub } from "@/content/insights-page";
 import {
   getCaseStudies,
@@ -23,6 +22,8 @@ import {
   getServices,
 } from "@/lib/content";
 import { caseStudyHref, formatDate, industryNameFor, insightsCategoryHref } from "@/lib/insights";
+import { describeCaseStudy, pageMetadata } from "@/lib/seo";
+import { caseStudyJsonLd } from "@/lib/structured-data";
 
 type Params = { slug: string };
 
@@ -35,22 +36,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const cs = await getCaseStudyBySlug(slug);
   if (!cs) return {};
-  const img = (await getImageSlot(cs.image)).desktop;
-  const url = caseStudyHref(cs.slug);
-  return {
+  const industry = industryNameFor(await getIndustries(), cs.industry);
+  return pageMetadata({
     title: cs.title,
-    description: cs.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      title: cs.title,
-      description: cs.summary,
-      url,
-      publishedTime: cs.date,
-      images: [{ url: img.src, width: img.width, height: img.height, alt: cs.title }],
-    },
-    twitter: { card: "summary_large_image", images: [img.src] },
-  };
+    description: describeCaseStudy(cs, industry),
+    path: caseStudyHref(cs.slug),
+    type: "article",
+    publishedTime: cs.date,
+  });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<Params> }) {
@@ -70,25 +63,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const csServices = cs.services
     .map((s) => services.find((x) => x.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
-  const absoluteUrl = new URL(caseStudyHref(cs.slug), siteConfig.url).toString();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: cs.title,
-    description: cs.summary,
-    image: [(await getImageSlot(cs.image)).desktop.src],
-    datePublished: cs.date,
-    dateModified: cs.date,
-    author: { "@type": "Organization", name: siteConfig.name },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: new URL(LOGO.color, siteConfig.url).toString() },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl },
-    about: industry,
-  };
+  const jsonLd = caseStudyJsonLd(
+    cs,
+    caseStudyHref(cs.slug),
+    (await getImageSlot(cs.image)).desktop.src,
+    industry,
+  );
 
   const facts = [
     { label: t.client, value: cs.client },

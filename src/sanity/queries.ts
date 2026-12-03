@@ -9,7 +9,7 @@
 import { groq } from "next-sanity";
 
 const ordered = "| order(coalesce(order, 999) asc, _createdAt asc)";
-const editorial = `"draft": coalesce(draft, false), todo`;
+const editorial = `"draft": coalesce(draft, false), todo, seoDescription`;
 const slug = `"slug": slug.current`;
 const titled = "{ title, text }";
 const stat = "{ value, label }";

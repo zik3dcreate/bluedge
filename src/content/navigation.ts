@@ -103,3 +103,5 @@ export const megaMenuFeature = {
 };
 
 export const serviceHref = (slug: string) => `/services/${slug}`;
+/** The ONLY place an industry URL is built. */
+export const industryHref = (slug: string) => `/industries/${slug}`;

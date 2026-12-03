@@ -4,7 +4,7 @@ export const productsHub = {
   meta: {
     title: "Products",
     description:
-      "Networking, compute, storage, security, structured cabling and collaboration products from leading vendors, selected, deployed and supported by Bluedge engineers.",
+      "Networking, compute, storage, security, cabling and collaboration products from leading vendors, selected, deployed and supported by Bluedge engineers.",
   },
   breadcrumb: "Products",
   eyebrow: "Products",
@@ -13,6 +13,8 @@ export const productsHub = {
   titleAfter: "on",
   lead: "Enterprise hardware and software from the vendors we know best, chosen for your requirements and backed by our own engineers from delivery to support.",
   heroImage: "products-hero" as const,
+  /** Visually hidden H2 above the catalogue grid (keeps the heading order H1 → H2 → H3). */
+  catalogueHeading: "Product catalogue",
   filters: {
     label: "Filter products",
     categoryLabel: "Category",

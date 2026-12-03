@@ -33,6 +33,8 @@ type ContactFormProps = {
   defaultMessage?: string;
   /** Override the form heading (e.g. hide it when a tab already labels the form). */
   title?: string;
+  /** Heading level of the form title: h3 inside a section (default), h2 when it follows the page H1. */
+  headingLevel?: "h2" | "h3";
   className?: string;
 };
 
@@ -48,6 +50,7 @@ export function ContactForm({
   defaultService = "",
   defaultMessage = "",
   title,
+  headingLevel: Heading = "h3",
   className,
 }: ContactFormProps) {
   const isQuote = kind === "quote";
@@ -127,9 +130,9 @@ export function ContactForm({
       data-tone="light"
       className={cn("relative rounded-card border bg-white p-6 shadow-card sm:p-8", className)}
     >
-      <h3 id={id("title")} className="mb-6 text-h3">
+      <Heading id={id("title")} className="mb-6 text-h3">
         {title ?? (isQuote ? c.quoteTitle : c.title)}
-      </h3>
+      </Heading>
       <input type="hidden" {...register("kind")} />
       <Honeypot ref={honeypot} id={id("website")} />
 

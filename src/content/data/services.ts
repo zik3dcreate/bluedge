@@ -248,6 +248,8 @@ export const services: Service[] = [
     draft: true,
     todo: [STATS_TODO, "Confirm security certifications held by the team before publishing."],
     slug: "cybersecurity",
+    seoDescription:
+      "Layered cybersecurity from Bluedge Systems: next-generation firewalls, endpoint protection, zero-trust access and regular testing, run by our engineers.",
     title: "Cybersecurity",
     icon: "shield-check",
     image: "svc-security",
@@ -372,6 +374,8 @@ export const services: Service[] = [
     draft: true,
     todo: [STATS_TODO, "Confirm NOC/SOC location, staffing model and SLA tiers."],
     slug: "managed-services",
+    seoDescription:
+      "24/7 NOC and SOC monitoring from Bluedge Systems: we fix issues before users notice and respond to threats, with clear SLAs and monthly reporting.",
     title: "Managed Services (NOC/SOC)",
     icon: "monitor-cog",
     image: "svc-managed",
@@ -844,6 +848,8 @@ export const services: Service[] = [
     draft: true,
     todo: [STATS_TODO, "Confirm the software team's actual stack (src/config/technologies.ts)."],
     slug: "software-development",
+    seoDescription:
+      "Web and mobile apps, integrations and modernisation, built in short, transparent sprints by Bluedge Systems, with the infrastructure skills to run them.",
     title: "Software Development",
     icon: "code-xml",
     image: "svc-software",

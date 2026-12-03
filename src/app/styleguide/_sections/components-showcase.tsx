@@ -37,6 +37,7 @@ import { Tabs } from "@/components/ui/tabs";
 import type { ImageSlotId } from "@/config/images";
 import { partners } from "@/config/partners";
 import { styleguideContent } from "@/content/styleguide";
+import { industryHref } from "@/content/navigation";
 
 const c = styleguideContent.components;
 
@@ -262,7 +263,7 @@ export function ComponentsShowcase() {
                 name={ind.name}
                 text={ind.text}
                 image={"image" in ind ? (ind.image as ImageSlotId) : undefined}
-                href={`/industries/${ind.slug}`}
+                href={industryHref(ind.slug)}
               />
             ))}
           </div>

@@ -10,27 +10,17 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
-import { productsHub as c } from "@/content/products-page";
-import { getImageSlot, getPartners, getProductCategories, getProducts } from "@/lib/content";
-import { buildProductCards } from "@/lib/products";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const heroImg = (await getImageSlot(c.heroImage)).desktop;
-  return {
-    title: c.meta.title,
-    description: c.meta.description,
-    alternates: { canonical: "/products" },
-    openGraph: {
-      title: `${c.meta.title} | ${siteConfig.name}`,
-      description: c.meta.description,
-      url: "/products",
-      images: [
-        { url: heroImg.src, width: heroImg.width, height: heroImg.height, alt: c.meta.title },
-      ],
-    },
-  };
-}
+import { productsHub as c } from "@/content/products-page";
+import { getPartners, getProductCategories, getProducts } from "@/lib/content";
+import { buildProductCards } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: c.meta.title,
+  description: c.meta.description,
+  path: "/products",
+});
 
 const WHY_ICONS = [BadgeCheck, Layers, Wrench];
 
@@ -88,7 +78,10 @@ export default async function ProductsPage() {
       </Section>
 
       {/* Catalogue */}
-      <Section variant="white" aria-label={c.filters.label}>
+      <Section variant="white" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title" className="sr-only">
+          {c.catalogueHeading}
+        </h2>
         {/* useSearchParams needs a Suspense boundary; the fallback is the full, unfiltered grid (crawlable). */}
         <Suspense fallback={staticGrid}>
           <ProductsExplorer

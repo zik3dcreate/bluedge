@@ -5,14 +5,13 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { contactLinksFor, formatAddress, siteConfig } from "@/config/site";
 import { getSiteSettings } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { legalLabels, legalReviewNotice, type LegalDoc } from "@/content/legal";
 
 /** Metadata for a legal page: noindex until the document is legally reviewed. */
 export function legalMetadata(doc: LegalDoc): Metadata {
   return {
-    title: doc.title,
-    description: doc.description,
-    alternates: { canonical: `/${doc.slug}` },
+    ...pageMetadata({ title: doc.title, description: doc.description, path: `/${doc.slug}` }),
     robots: doc.reviewed ? undefined : { index: false, follow: true },
   };
 }

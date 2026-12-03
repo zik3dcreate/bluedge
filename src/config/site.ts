@@ -43,6 +43,11 @@ export type SiteConfig = {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   social: Partial<Record<"linkedin" | "facebook" | "x" | "instagram" | "youtube", string>>;
+  /**
+   * Opening hours in machine-readable form, for LocalBusiness JSON-LD. Keep in
+   * step with `contact.hours`; published only once that text has no "TODO".
+   */
+  openingHours: { days: string[]; opens: string; closes: string }[];
   /** Where form notifications go (server-side only; never rendered). */
   notifications: {
     /** Team inbox for enquiries, quotes and applications. CONTACT_FORM_TO_EMAIL overrides it. */
@@ -58,7 +63,7 @@ export const siteConfig: SiteConfig = {
   brandLine: "Intelligence. Innovation. Impact.",
   // TODO: final meta description (avoid generic copy; see docs/inara-pk-reference-study.md §12).
   description:
-    "Bluedge Systems designs, deploys and supports enterprise IT: infrastructure, cybersecurity, cloud, managed services and software.",
+    "Bluedge Systems designs, deploys and supports enterprise IT in Pakistan: networks, cybersecurity, cloud, managed NOC/SOC services and custom software.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   contact: {
@@ -73,6 +78,15 @@ export const siteConfig: SiteConfig = {
     },
     hours: "TODO: Mon–Fri, 9:00–18:00",
   },
+
+  // TODO: confirm with the team (mirror of contact.hours).
+  openingHours: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ],
 
   primaryCta: { label: "Talk to an Engineer", href: "/contact" },
   secondaryCta: { label: "Explore Services", href: "/services" },

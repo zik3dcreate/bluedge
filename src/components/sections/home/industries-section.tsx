@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { homeIndustries as c } from "@/content/home";
 import { getIndustries } from "@/lib/content";
+import { industryHref } from "@/content/navigation";
 
 /** 5. Industries (navy gradient): 6 cards, 3x2 desktop, 2 cols tablet, 1 col mobile. */
 export async function IndustriesSection() {
@@ -29,7 +30,7 @@ export async function IndustriesSection() {
                 name={ind.name}
                 text={ind.summary}
                 image={ind.image}
-                href={`/industries/${ind.slug}`}
+                href={industryHref(ind.slug)}
               />
             </FadeIn>
           ))}

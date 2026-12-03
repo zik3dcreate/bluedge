@@ -3,7 +3,7 @@ export const contactPage = {
   meta: {
     title: "Contact Us",
     description:
-      "Talk to a Bluedge Systems engineer about networks, security, cloud, managed services or software. Call, WhatsApp or send an enquiry.",
+      "Talk to a Bluedge Systems engineer about networks, security, cloud, managed services or software. Call, WhatsApp or send an enquiry. We reply quickly.",
   },
   breadcrumb: "Contact",
   eyebrow: "Contact",

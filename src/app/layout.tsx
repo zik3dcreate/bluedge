@@ -11,6 +11,7 @@ import { integrations } from "@/config/integrations";
 import { siteConfig } from "@/config/site";
 import { uiCopy } from "@/content/ui";
 import { getSiteSettings } from "@/lib/content";
+import { OG_IMAGE_SIZE, ogImagePath } from "@/lib/seo";
 import "./globals.css";
 
 // Body / UI font → --font-inter → Tailwind `font-sans`
@@ -42,20 +43,19 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
+  // Defaults for pages without their own (noindex utility pages). Indexable
+  // pages set all of this via pageMetadata() in src/lib/seo.ts, because Next
+  // replaces rather than merges these objects.
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.brandLine}`,
     description: siteConfig.description,
     url: "/",
-    locale: "en_US",
-    // TODO: add a 1200×630 branded OG image (prompt 18).
+    locale: "en_GB",
+    images: [{ url: ogImagePath("/"), ...OG_IMAGE_SIZE, alt: siteConfig.name }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.brandLine}`,
-    description: siteConfig.description,
-  },
+  twitter: { card: "summary_large_image", images: [ogImagePath("/")] },
   robots: { index: true, follow: true },
   alternates: { types: { "application/rss+xml": "/insights/rss.xml" } },
 };
@@ -78,7 +78,7 @@ export default async function RootLayout({
     integrations.calendly.enabled ||
     (integrations.maps.enabled && Boolean(contact.address.mapEmbedUrl));
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main-content"

@@ -5,7 +5,7 @@ type FeatureCardProps = {
   title: string;
   text: string;
   icon?: LucideIcon;
-  headingLevel?: "h3" | "h4";
+  headingLevel?: "h2" | "h3" | "h4";
   className?: string;
 };
 

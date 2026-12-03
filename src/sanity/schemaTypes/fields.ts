@@ -52,6 +52,17 @@ export const slugField = (source = "title", name = "slug", title = "URL slug") =
         ),
   });
 
+/** Optional hand-written meta description (search results). */
+export const seoDescriptionField = defineField({
+  name: "seoDescription",
+  title: "Search description (optional)",
+  type: "text",
+  rows: 3,
+  description:
+    "140–160 characters, shown in Google results. Leave empty to build one from the summary.",
+  validation: (r) => r.min(140).max(160),
+});
+
 export const orderField = defineField({
   name: "order",
   title: "Sort order",

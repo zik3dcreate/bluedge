@@ -8,21 +8,17 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
+
 import { technologies } from "@/config/technologies";
 import { partnersPage as c } from "@/content/partners-page";
 import { getPartners, getServices } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: c.meta.title,
   description: c.meta.description,
-  alternates: { canonical: "/partners" },
-  openGraph: {
-    title: `${c.meta.title} | ${siteConfig.name}`,
-    description: c.meta.description,
-    url: "/partners",
-  },
-};
+  path: "/partners",
+});
 
 const PRINCIPLE_ICONS = [Scale, BadgeCheck, Users];
 const isConfirmed = (level: string) => level.trim() !== "" && !/^todo/i.test(level);
@@ -65,7 +61,12 @@ export default async function PartnersPage() {
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {c.principles.map((pr, i) => (
             <li key={pr.title}>
-              <FeatureCard icon={PRINCIPLE_ICONS[i]} title={pr.title} text={pr.text} />
+              <FeatureCard
+                icon={PRINCIPLE_ICONS[i]}
+                title={pr.title}
+                text={pr.text}
+                headingLevel="h2"
+              />
             </li>
           ))}
         </ul>

@@ -1,7 +1,20 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+/**
+ * Permanent (308) redirects from the site-builder preview's URLs. /about and
+ * /services already live at the same paths. Covered by tests/seo.test.ts.
+ */
+export const LEGACY_REDIRECTS = [
+  { source: "/blog", destination: "/insights", permanent: true },
+  { source: "/blog/:slug*", destination: "/insights/:slug*", permanent: true },
+  { source: "/contacts", destination: "/contact", permanent: true },
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return LEGACY_REDIRECTS;
+  },
   experimental: {
     // CVs (max 5 MB) are sent through the application action when storage is
     // local. With S3 they upload straight to the bucket, so this limit is unused.
