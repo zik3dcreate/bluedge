@@ -52,6 +52,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
+  alternates: { types: { "application/rss+xml": "/insights/rss.xml" } },
 };
 
 export const viewport: Viewport = {

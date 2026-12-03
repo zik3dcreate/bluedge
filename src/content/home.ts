@@ -179,7 +179,7 @@ export const homeCaseStudies = {
   lead: "Sample case studies: real projects and figures will replace these before launch.",
   carouselLabel: "Featured case studies",
   allLabel: "All case studies",
-  allHref: "/insights/case-studies",
+  allHref: "/insights?category=case-study",
 };
 
 /* 7. Testimonials (quotes come from the content layer: getTestimonials) + client logos */

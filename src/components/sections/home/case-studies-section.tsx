@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { homeCaseStudies as c } from "@/content/home";
 import { getCaseStudies, getIndustries } from "@/lib/content";
+import { caseStudyHref } from "@/lib/insights";
 
 /** 6. Featured case studies: stat-led cards, carousel on mobile, 2 then 3 columns. */
 export async function CaseStudiesSection() {
@@ -41,7 +42,7 @@ export async function CaseStudiesSection() {
               tag={industryName(cs.industry)}
               title={cs.title}
               excerpt={cs.summary}
-              href={`${c.allHref}/${cs.slug}`}
+              href={caseStudyHref(cs.slug)}
             />
           ))}
         </Carousel>

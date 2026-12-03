@@ -99,7 +99,7 @@ export const megaMenuFeature = {
   tag: "Enterprise",
   title: "Managed SOC for 2,000+ users",
   excerpt: "A fully staffed SOC went live in six weeks, with a sharp drop in unhandled alerts.",
-  href: "/insights/case-studies",
+  href: "/case-studies/managed-soc",
 };
 
 export const serviceHref = (slug: string) => `/services/${slug}`;

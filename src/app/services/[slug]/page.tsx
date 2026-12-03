@@ -16,6 +16,7 @@ import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { images } from "@/config/images";
+import { caseStudyHref } from "@/lib/insights";
 import { siteConfig } from "@/config/site";
 import { servicesHub, serviceTemplate as t } from "@/content/services-page";
 import {
@@ -253,7 +254,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 tag={industryName(caseStudy.industry)}
                 title={caseStudy.client}
                 excerpt={caseStudy.challenge[0] ?? caseStudy.summary}
-                href={`/insights/case-studies/${caseStudy.slug}`}
+                href={caseStudyHref(caseStudy.slug)}
               />
             </div>
           </FadeIn>

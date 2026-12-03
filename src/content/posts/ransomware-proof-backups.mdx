@@ -18,9 +18,26 @@ Ransomware groups have learned that the fastest way to force a payment is to des
 
 Here are five checks we run with every client.
 
+<Figure
+  slot="svc-storage"
+  caption="Backups are only useful if they survive the attack and restore in time."
+/>
+
 ## 1. Is at least one copy immutable or offline?
 
 An immutable copy cannot be changed or deleted until its retention period ends, even by an administrator account. If attackers steal admin credentials, they still cannot wipe it. Offline copies, such as rotated media, achieve the same goal. Aim for at least one of these alongside your regular backups.
+
+| Copy            | Where it lives                      | Survives stolen admin credentials? |
+| --------------- | ----------------------------------- | ---------------------------------- |
+| Primary backup  | Backup server on the network        | No                                 |
+| Replicated copy | Second site or cloud                | Sometimes                          |
+| Immutable copy  | Locked repository or object storage | Yes                                |
+| Offline copy    | Rotated media kept off-site         | Yes                                |
+
+<Callout type="tip">
+  The 3-2-1 rule still applies: three copies, on two types of storage, with one off-site. Make sure
+  at least one of those copies is immutable or offline.
+</Callout>
 
 ## 2. Are backup credentials separate from the domain?
 
@@ -29,6 +46,26 @@ If the backup console uses the same domain accounts as everything else, a compro
 ## 3. When did you last restore something important?
 
 A green tick on a backup job proves the job ran, not that the data can be restored. Pick a critical system each quarter and restore it into an isolated environment. Time how long it takes and compare that with how long the business can be without it.
+
+A simple record for each test keeps everyone honest:
+
+```yaml
+restore_test:
+  system: finance-erp
+  date: 2026-11-14
+  restore_point: 2026-11-13 22:00
+  target: isolated test network
+  time_to_restore: 2h 40m
+  agreed_rto: 4h
+  result: passed
+  notes: database consistency check clean
+```
+
+<Callout type="warning" title="Don't test on the live network">
+  Restore into an isolated environment. Bringing a restored server up next to the original can cause
+  name and address conflicts, and could reintroduce malware if the restore point was already
+  infected.
+</Callout>
 
 ## 4. Do you know your recovery order?
 

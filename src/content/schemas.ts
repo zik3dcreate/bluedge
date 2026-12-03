@@ -166,6 +166,10 @@ export const caseStudySchema = z.object({
   title: text(10, 90),
   /** Anonymised unless the client approved being named. */
   client: text(3, 80),
+  /** Publish date (sorting, RSS, JSON-LD). */
+  date: z.iso.date(),
+  /** Downloadable PDF: must be /case-studies/<slug>.pdf and exist in /public (checked at build). */
+  pdf: z.string().regex(/^\/case-studies\/[a-z0-9-]+\.pdf$/, "must be /case-studies/<slug>.pdf"),
   industry: slug,
   services: z.array(slug).min(1),
   image: imageSlot,

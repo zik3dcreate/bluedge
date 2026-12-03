@@ -228,3 +228,24 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Tiles show the logo, a level badge ("Level pending" until `level` is no longer TODO) and `capabilities` (from `src/config/partners.ts`, TODO until confirmed).
   - Clicking a tile opens a Radix Popover listing the Bluedge services whose `partners` include that vendor (derived, so there's nothing extra to maintain).
 - **Technology stack strip** (`src/config/technologies.ts`): a separate section, explicitly labelled as technologies we use, **not** partnerships. Never mix software tools into the partner groups.
+
+## Insights, posts and case studies
+
+- **Routes:**
+  - `/insights`: the unified feed.
+  - `/insights/[slug]`: blog, whitepaper and news posts from `src/content/posts/*.mdx`.
+  - `/case-studies/[slug]`: case studies.
+  - `/insights/rss.xml`: RSS 2.0, statically generated and advertised in the root metadata.
+  - Build every URL with `postHref()`, `caseStudyHref()` and `insightsCategoryHref()` from `src/lib/insights.ts`; the old `/insights/case-studies/...` paths no longer exist.
+- **Feed:** `buildInsightItems()` merges posts and case studies, keyed by `category:slug`, so each appears **once**, sorted newest first.
+  - The newest item is the featured hero on "All", page 1, and is left out of that grid.
+  - Chips (All, Blog, Case Study, Whitepaper, News) and `?page=` sync to the URL; there are `PAGE_SIZE = 9` items per page.
+- **MDX:** posts render with `next-mdx-remote/rsc`, using `remark-gfm` for tables and `rehype-slug` for heading ids. `extractToc()` uses the same slugger, so the table of contents always matches the headings.
+  - Components available inside MDX: `<Callout type="info|tip|warning" title?>` and `<Figure slot="…" caption?>`.
+  - Raw markdown images are dropped (images must come from the manifest).
+  - Invalid MDX fails the build.
+- **Post page:** table of contents as a sticky sidebar on lg+ and a collapsed `<details>` below lg; share links with no third-party scripts plus a copy-link button; related posts (shared tags first); BlogPosting/Article JSON-LD.
+- **Case study page:** client and industry, challenge, solution plus vendors, 4 results, quote, the PDF download, next case study (cycles) and Article JSON-LD.
+  - Each case study needs a `date` and a `pdf` that equals `/case-studies/<slug>.pdf` and exists in `/public`; both are checked by `content:check` and `tests/insights.test.ts`.
+  - The current PDFs are placeholders.
+- **Newsletter block:** `NewsletterForm` validates the email but sends nothing until prompt 17.
