@@ -18,7 +18,7 @@ const ApplicationForm = dynamic(
   { ssr: false, loading: () => <Skeleton /> },
 );
 
-type Props = { role: string; title: string; lead?: string; idPrefix?: string };
+type Props = { jobSlug: string; title: string; lead?: string; idPrefix?: string };
 
 /** Loads the application form when it comes within ~600px of the viewport. */
 export function LazyApplicationForm(props: Props) {

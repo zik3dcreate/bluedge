@@ -55,9 +55,14 @@ export const contactFormContent = {
   submit: "Send message",
   quoteSubmit: "Request quote",
   submitting: "Sending…",
-  /** Shown until the backend exists (prompt 15). Nothing is sent. */
-  previewNotice:
-    "Form preview: your message was validated but not sent. Sending is enabled in a later build step. Please call or WhatsApp us for now.",
+  success: {
+    title: "Message sent",
+    body: "Thanks for getting in touch. We have emailed you a copy, and an engineer will reply within one business day.",
+  },
+  quoteSuccess: {
+    title: "Quote request sent",
+    body: "Thanks. We have emailed you a copy, and our solutions team will come back to you within two business days.",
+  },
   errors: {
     name: "Please enter your name.",
     email: "Please enter a valid email address.",

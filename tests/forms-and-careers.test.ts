@@ -12,7 +12,7 @@ const file = (name: string, type: string, bytes = 1000) =>
   new File([new Uint8Array(bytes)], name, { type });
 
 const application = (cv: unknown) => ({
-  role: "Network Engineer",
+  jobSlug: "network-engineer",
   name: "Test User",
   email: "test@example.com",
   phone: "+92 300 0000000",

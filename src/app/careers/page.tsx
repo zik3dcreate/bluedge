@@ -3,6 +3,7 @@ import { CircleCheck, GraduationCap, Rocket, Users } from "lucide-react";
 import { FeatureCard } from "@/components/cards/feature-card";
 import { JobCard } from "@/components/cards/job-card";
 import { LazyApplicationForm } from "@/components/forms/lazy-application-form";
+import { GENERAL_APPLICATION } from "@/lib/validation/application";
 import { RolesExplorer } from "@/components/sections/careers/roles-explorer";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
@@ -146,7 +147,7 @@ export default async function CareersPage() {
             <p className="text-lead text-slate-600">{c.generalText}</p>
           </div>
           <LazyApplicationForm
-            role={c.generalRole}
+            jobSlug={GENERAL_APPLICATION}
             title={c.generalFormTitle}
             idPrefix="general-application"
           />

@@ -107,7 +107,7 @@ export default async function InsightsPage() {
         </Suspense>
       </Section>
 
-      {/* Newsletter (provider connected in prompt 17) */}
+      {/* Newsletter (double opt-in via subscribeNewsletter) */}
       <Section variant="navy" aria-labelledby="newsletter-title">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
           <SectionHeading id="newsletter-title" eyebrow={n.eyebrow} title={n.title} lead={n.lead} />
@@ -116,8 +116,11 @@ export default async function InsightsPage() {
               label: n.label,
               placeholder: n.placeholder,
               submit: n.submit,
+              submitting: n.submitting,
               error: n.error,
-              previewNotice: n.previewNotice,
+              success: n.success,
+              rateLimited: n.rateLimited,
+              serverError: n.serverError,
             }}
           />
         </div>

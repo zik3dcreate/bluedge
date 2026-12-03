@@ -16,9 +16,10 @@ Read before building anything new:
 - Forms: react-hook-form + zod
 - Utilities: `cn()` in `src/lib/utils.ts` (clsx + tailwind-merge)
 - Prettier + prettier-plugin-tailwindcss (class sorting), ESLint (next config)
-- Planned: Sanity CMS, PostgreSQL + Prisma, Resend, Cloudflare Turnstile, Vercel
+- Backend: PostgreSQL + Prisma 7, Resend + React Email, Cloudflare Turnstile, Upstash rate limiting, S3-compatible CV storage
+- Planned: Sanity CMS, Vercel
 
-Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm run format:check`
+Commands: `npm run dev` · `npm run build` · `npm run lint` · `npm run format` · `npm run format:check` · `npm run db:start` (local Postgres) · `npm run db:migrate`
 
 ## Folder rules
 
@@ -154,7 +155,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - Order: Hero, PartnerMarquee, Services (white), Stats (navy), Process (ice), Tech stack (white), Industries (navy), Case studies (white), Testimonials + clients (ice), CTA panel (white with an inset navy panel), Contact (ice). Every section's content is wrapped in `FadeIn`.
 - **`Carousel staticFrom="md" | "lg"`:** a swipe carousel below that breakpoint and a wrapping grid above it, with the controls hidden. Use it instead of rendering a grid and a carousel separately.
 - **Placeholders to replace before launch:** the stats band figures, case studies, testimonials, client logos (`src/config/clients.ts`; only use real ones with the client's permission) and the software stack (`src/config/technologies.ts`). Each is marked in its content file.
-- **Contact form** (`src/components/forms/contact-form.tsx`): react-hook-form with the zod schema in `src/lib/validation/contact.ts`. Submitting currently validates and shows a preview notice; nothing is sent until prompt 15. Reuse the schema on the server.
+- **Contact form** (`src/components/forms/contact-form.tsx`): react-hook-form with the zod schema in `src/lib/validation/contact.ts`. It submits through the `submitContact` server action (see "Forms backend").
 - **Checks:** run `npx next lint` as well as `npm run lint`; `next build` runs Next's lint, which catches things the plain ESLint run misses.
 
 ### Performance
@@ -248,7 +249,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Case study page:** client and industry, challenge, solution plus vendors, 4 results, quote, the PDF download, next case study (cycles) and Article JSON-LD.
   - Each case study needs a `date` and a `pdf` that equals `/case-studies/<slug>.pdf` and exists in `/public`; both are checked by `content:check` and `tests/insights.test.ts`.
   - The current PDFs are placeholders.
-- **Newsletter block:** `NewsletterForm` validates the email but sends nothing until prompt 17.
+- **Newsletter block:** `NewsletterForm` uses the `subscribeNewsletter` action (double opt-in, see "Forms backend").
 
 ## About, careers and contact
 
@@ -260,7 +261,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - FAQ from `getFaqs()`, plus FAQPage JSON-LD
   - Timeline years are "20XX" until confirmed.
 - **`/careers`** has culture and benefits (benefits TODO, to be confirmed with HR), roles with department chips (`RolesExplorer`) and `JobCard`s, and a general application (`LazyApplicationForm`). **`/careers/[slug]`** (static) has the role details, the `ApplicationForm` and JobPosting JSON-LD (`jobPostingJsonLd()` in `src/lib/careers.ts`). Build role URLs with `jobHref()`.
-- **Application form:** CV must be PDF or DOCX (checked by extension and MIME type) and at most 5 MB (`src/lib/validation/application.ts`, unit-tested). It sends nothing until prompt 15.
+- **Application form:** CV must be PDF or DOCX (checked by extension and MIME type) and at most 5 MB (`src/lib/validation/application.ts`, unit-tested). It submits through `submitApplication` (see "Forms backend").
 - **`/contact`** is static.
   - `ContactTabs` (client, inside Suspense) reads `?service=` (pre-selects "Service of interest") and `?tab=quote`.
   - Both tabs use `ContactForm`: `kind="enquiry"` or `kind="quote"`. The quote kind adds product, scope, budget and timeline, and makes company required.
@@ -268,3 +269,31 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Contact schema:** a discriminated union on `kind`, so quote-only errors show in the same pass as the base errors. Don't put required-field rules in an object-level refine: Zod only runs it after every other field is valid.
 - **`MapEmbed`** renders an iframe once `siteConfig.contact.address.mapEmbedUrl` is set, and a placeholder until then. Gate it behind cookie consent in prompt 17.
 - **`TwoTone`:** a trailing `after` that starts with punctuation gets no leading space (e.g. ", not boxes").
+
+## Forms backend
+
+- **Flow** (`src/lib/forms/`): client form (react-hook-form + the shared zod schema) → server action in `actions.ts` → handler in `handlers.ts`. Each handler runs: honeypot → rate limit → validation → Turnstile → CV storage → database → emails, and returns a typed `FormResult` (`result.ts`).
+  - A filled honeypot gets a fake success.
+  - Email failures are logged but don't fail a saved submission.
+  - Handlers take every side effect as an injected dependency (`FormDeps`); `tests/form-handlers.test.tsx` runs them with fakes and a mocked Resend SDK.
+- **Schemas** (`src/lib/validation/`) are shared by client and server. Selects are checked against the option lists in `src/content/contact-form.ts`. `submission.ts` holds the meta (Turnstile token, honeypot, attribution) and newsletter schemas.
+- **Client forms** keep what the user typed on any error, show server field errors inline (`setError`), announce errors with `role="alert"` (`FormError`), and replace the form with a focused `FormSuccess` panel. Forms use `method="post"` so a submit before hydration never puts personal data in the URL.
+- **Database:** Prisma 7 with the `prisma-client` generator (output `src/generated/prisma`, gitignored, built by `postinstall`) and `@prisma/adapter-pg`. The URL comes from `prisma.config.ts`, not the schema. Models: `Lead`, `QuoteRequest`, `JobApplication`, `NewsletterSubscriber`, with status enums.
+  - Locally, `npm run db:start` runs Prisma's built-in Postgres (`prisma dev`) on port 51214; put its URL in `.env.local`.
+  - Change the schema with `npm run db:migrate`; production runs `npm run db:deploy`.
+  - Handlers use the `SubmissionRepo` port (`src/lib/db/submissions.ts`), never Prisma directly.
+- **Turnstile:** `<Turnstile>` (managed, interaction-only) plus `verifyTurnstile()` on the server. Without keys, development uses Cloudflare's always-pass test keys; production fails closed. The newsletter form has no Turnstile (honeypot and rate limit only).
+- **Rate limit:** 5 per IP per 10 minutes, per form (`enquiry`, `quote`, `application`, `cv-upload`, `newsletter`). Upstash when configured, otherwise in memory (per instance).
+- **CVs:** PDF/DOCX up to 5 MB, checked by extension, declared type and magic bytes (`src/lib/forms/cv.ts`).
+  - With `S3_*` set, the browser uploads straight to the private bucket through a 10-minute presigned PUT (Vercel's 4.5 MB body limit), and the server inspects the object before saving. The bucket needs CORS for PUT from the site origin.
+  - Without S3, files go through the action into `.uploads/` (dev only).
+  - Storage keys are `cv/YYYY/MM/<uuid>.(pdf|docx)`; nothing else is accepted.
+  - CVs are never public: the team email links to `/admin/cv/[id]`.
+- **Emails:** `src/lib/email/templates/` (React Email, colours from `src/config/tokens.ts`), with copy in `src/content/emails.ts`. The team inbox and sender come from `siteConfig.notifications` (env overrides `CONTACT_FORM_TO_EMAIL`, `EMAIL_FROM`). Without `RESEND_API_KEY` emails are logged to the console.
+- **Attribution:** `<UtmCapture>` in the layout stores first-touch UTM tags in sessionStorage; forms send them plus the page path.
+- **Newsletter:** double opt-in. `/newsletter/confirm?token=` (noindex) confirms. The form gives the same answer for already-subscribed emails.
+- **Admin:** `/admin/leads` (enquiries / quotes / applications tabs, URL filters for status, search and date range, 50 per page, per-row status forms that work without JS, CSV export at `/admin/leads/export`).
+  - `src/middleware.ts` applies Basic auth (`ADMIN_USER` / `ADMIN_PASSWORD`) to everything under `/admin`, and returns 404 until both are set.
+  - Admin actions and route handlers re-check auth themselves.
+  - CSV cells are formula-escaped.
+- **Env:** every variable is documented in `.env.example`. Local test credentials live in `.env.local` (gitignored).

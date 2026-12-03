@@ -1,0 +1,119 @@
+// Form submissions (contact, quote, careers, newsletter).
+// The connection URL lives in prisma.config.ts (Prisma 7), read from DATABASE_URL.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Pipeline status for contact enquiries and quote requests.
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  WON
+  LOST
+  SPAM
+}
+
+/// Hiring status for job applications.
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+/// Contact form enquiries.
+model Lead {
+  id          String     @id @default(cuid())
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  status      LeadStatus @default(NEW)
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  service     String
+  message     String
+  sourcePage  String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+/// Quote requests: a lead plus product/service, quantity, timeline and budget.
+model QuoteRequest {
+  id          String     @id @default(cuid())
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  status      LeadStatus @default(NEW)
+  name        String
+  email       String
+  phone       String?
+  company     String
+  service     String
+  product     String
+  quantity    String?
+  timeline    String
+  budgetRange String
+  message     String
+  sourcePage  String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+/// Job applications. `cvUrl` is the private storage key, served only through /admin/cv/[id].
+model JobApplication {
+  id          String            @id @default(cuid())
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  status      ApplicationStatus @default(NEW)
+  jobSlug     String
+  jobTitle    String
+  name        String
+  email       String
+  phone       String
+  linkedin    String?
+  coverNote   String?
+  cvUrl       String
+  cvFileName  String
+  cvMimeType  String
+  cvSize      Int
+  sourcePage  String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmTerm     String?
+  utmContent  String?
+
+  @@index([status, createdAt])
+  @@index([jobSlug])
+}
+
+/// Newsletter sign-ups (double opt-in: `confirmed` flips when the emailed link is opened).
+model NewsletterSubscriber {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  confirmed    Boolean   @default(false)
+  confirmToken String?   @unique
+  createdAt    DateTime  @default(now())
+  confirmedAt  DateTime?
+  sourcePage   String?
+}

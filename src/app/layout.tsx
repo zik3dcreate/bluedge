@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { UtmCapture } from "@/components/layout/utm-capture";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { colors } from "@/config/tokens";
 import { siteConfig } from "@/config/site";
@@ -81,6 +82,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <WhatsAppButton />
+        <UtmCapture />
       </body>
     </html>
   );

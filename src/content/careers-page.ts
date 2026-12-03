@@ -105,9 +105,11 @@ export const applicationFormContent = {
   submit: "Submit application",
   submitting: "Submitting…",
   selected: "Selected file:",
-  /** Until the backend exists (prompt 15). Nothing is uploaded. */
-  previewNotice:
-    "Form preview: your application was validated but not sent, and the CV was not uploaded. Submission is enabled in a later build step.",
+  success: {
+    title: "Application received",
+    body: "Thanks for applying. We have emailed you a confirmation, and our hiring team will be in touch if your profile matches the role.",
+  },
+  uploading: "Uploading CV…",
   errors: {
     name: "Please enter your name.",
     email: "Please enter a valid email address.",
@@ -116,6 +118,7 @@ export const applicationFormContent = {
     cvRequired: "Please attach your CV.",
     cvType: "Your CV must be a PDF or DOCX file.",
     cvSize: "Your CV must be 5 MB or smaller.",
+    role: "This role is no longer open. Please refresh the page.",
     consent: "Please confirm we may store your application.",
   },
 };

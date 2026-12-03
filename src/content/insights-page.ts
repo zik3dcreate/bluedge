@@ -36,9 +36,27 @@ export const newsletterContent = {
   placeholder: "you@company.com",
   submit: "Subscribe",
   error: "Please enter a valid email address.",
-  /** Until the newsletter provider is connected (prompt 17). Nothing is sent. */
-  previewNotice:
-    "Thanks! (Preview: sign-up is connected in a later build step, so nothing was sent.)",
+  submitting: "Subscribing…",
+  success: "Almost done: check your inbox and click the link to confirm your subscription.",
+  rateLimited: "Too many attempts. Please wait 10 minutes and try again.",
+  serverError: "Something went wrong and you weren't subscribed. Please try again in a moment.",
+};
+
+/** /newsletter/confirm (the link in the confirmation email). */
+export const newsletterConfirmContent = {
+  meta: { title: "Confirm subscription" },
+  eyebrow: "Newsletter",
+  confirmed: {
+    titleBefore: "You're",
+    titleHighlight: "subscribed",
+    lead: "Thanks for confirming. The next issue of Bluedge Insights will land in your inbox.",
+  },
+  invalid: {
+    titleBefore: "Link",
+    titleHighlight: "expired",
+    lead: "This confirmation link is invalid or has already been used. If you're not subscribed yet, sign up again from the Insights page.",
+  },
+  cta: "Browse insights",
 };
 
 export const postTemplate = {

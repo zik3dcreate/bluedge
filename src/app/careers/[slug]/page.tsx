@@ -108,7 +108,7 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
           </div>
           <div id="apply" className="min-w-0">
             <ApplicationForm
-              role={job.title}
+              jobSlug={job.slug}
               title={t.formTitle(job.title)}
               lead={t.formLead}
               idPrefix={`apply-${job.slug}`}

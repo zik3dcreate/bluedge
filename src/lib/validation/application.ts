@@ -29,9 +29,18 @@ export const cvSchema = z
   )
   .refine((f) => !f || f.size <= CV_MAX_BYTES, e.cvSize);
 
-/** Job application schema: shared by the client form and (prompt 15) the server handler. */
-export const applicationSchema = z.object({
-  role: z.string().min(1),
+/** Slug used for applications that are not for a listed role. */
+export const GENERAL_APPLICATION = "general";
+
+/** Text fields of an application (the server validates the CV separately, from bytes). */
+export const applicationFieldsSchema = z.object({
+  /** A job slug from src/content/data/people.ts, or "general". The server derives the title. */
+  jobSlug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .regex(/^[a-z0-9-]+$/),
   name: z.string().trim().min(2, e.name).max(100, e.name),
   email: z.string().trim().email(e.email).max(200, e.email),
   phone: z
@@ -45,8 +54,17 @@ export const applicationSchema = z.object({
     .trim()
     .refine((v) => v === "" || /^https:\/\/(www\.)?linkedin\.com\//i.test(v), e.linkedin),
   message: z.string().trim().max(3000),
-  cv: cvSchema,
   consent: z.literal(true, { error: e.consent }),
+});
+
+/** Job application schema used by the client form (fields + the selected CV file). */
+export const applicationSchema = applicationFieldsSchema.extend({ cv: cvSchema });
+
+/** File metadata sent before a direct-to-storage upload. */
+export const cvUploadRequestSchema = z.object({
+  fileName: z.string().trim().min(1).max(255),
+  size: z.number().int().positive(),
+  contentType: z.string().max(200),
 });
 
 export type ApplicationInput = z.input<typeof applicationSchema>;

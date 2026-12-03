@@ -42,6 +42,13 @@ export type SiteConfig = {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   social: Partial<Record<"linkedin" | "facebook" | "x" | "instagram" | "youtube", string>>;
+  /** Where form notifications go (server-side only; never rendered). */
+  notifications: {
+    /** Team inbox for enquiries, quotes and applications. CONTACT_FORM_TO_EMAIL overrides it. */
+    teamEmail: string;
+    /** Sender for all form emails, on a domain verified in Resend. EMAIL_FROM overrides it. */
+    from: string;
+  };
 };
 
 export const siteConfig: SiteConfig = {
@@ -75,6 +82,12 @@ export const siteConfig: SiteConfig = {
     facebook: "https://www.facebook.com/TODO",
     instagram: "https://www.instagram.com/TODO",
     x: "https://x.com/TODO",
+  },
+
+  // TODO: set the real team inbox and a sender on a Resend-verified domain.
+  notifications: {
+    teamEmail: process.env.CONTACT_FORM_TO_EMAIL || "TODO@bluedge.example",
+    from: process.env.EMAIL_FROM || "Bluedge Systems <no-reply@bluedge.example>",
   },
 };
 
