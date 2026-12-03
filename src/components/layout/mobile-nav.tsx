@@ -5,9 +5,8 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Accordion as AccordionPrimitive, Dialog } from "radix-ui";
 import { Logo } from "@/components/layout/logo";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
-import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappHref } from "@/config/site";
 import { mainNav, navServices, serviceHref, servicesNav } from "@/content/navigation";
 import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
@@ -167,10 +166,18 @@ export function MobileNav({ open, onOpenChange, pathname, quickContact }: Mobile
                 <span className="sr-only">: {quickContact.phoneDisplay}</span>
               </a>
               {quickContact.whatsapp && (
-                <WhatsAppLink number={quickContact.whatsapp} className={quickLink}>
+                <a
+                  href={whatsappHref(
+                    quickContact.whatsapp,
+                    uiCopy.whatsappMessage(new URL(pathname || "/", siteConfig.url).toString()),
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={quickLink}
+                >
                   <WhatsAppIcon className="size-4 text-brand-600" />
                   {uiCopy.whatsapp}
-                </WhatsAppLink>
+                </a>
               )}
             </div>
           </nav>

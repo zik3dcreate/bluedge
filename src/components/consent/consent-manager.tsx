@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { disableGoogleAnalytics } from "@/lib/analytics";
+import { openConsentSettings } from "@/lib/consent";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "./cookie-settings-button";
 import { useConsent, useConsentSettingsOpen } from "@/lib/use-consent";
 
 // Loaded only when needed: returning visitors who already chose download neither.
@@ -41,6 +43,12 @@ export function ConsentManager({ enabled, needed, gaId }: ConsentManagerProps) {
   const consent = useConsent();
   const settingsOpen = useConsentSettingsOpen();
   const analyticsOn = Boolean(enabled && gaId && consent?.analytics);
+
+  // "Cookie settings" in the footer.
+  useEffect(() => {
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openConsentSettings);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openConsentSettings);
+  }, []);
 
   // Withdrawn after GA loaded in this tab: stop it and clear its cookies.
   const wasOn = useRef(false);

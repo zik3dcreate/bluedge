@@ -163,6 +163,14 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 ### Performance
 
 - Homepage first-load JS budget: about 140 kB (103 kB is the shared Next/React runtime). Check `npm run build` output after adding client components.
+- **Measuring:** compare `npm run build` "First Load JS" per route. Next doesn't count `error.tsx` or `next/dynamic` chunks there. To find what grew, build the earlier commit in a temporary `git worktree` and compare the route's chunks from `.next/app-build-manifest.json` (gzip). Current: home 145 kB, service pages 140 kB, products hub 151 kB (pre-prompt-17 baseline: 140 / 135).
+- **Keep client code out of every page:**
+  - `LazyConsentManager` loads the consent UI after hydration (it renders nothing on the server).
+  - The footer's cookie-settings button only dispatches `bluedge:open-cookie-settings`.
+  - `src/instrumentation-client.ts` reads `NEXT_PUBLIC_SENTRY_DSN` directly so it compiles away without a DSN.
+  - `src/app/error.tsx` uses plain elements, with its copy in `src/content/error-page.ts`.
+  - `ClickToLoadEmbed` is a server component; only `EmbedSwitch`/`EmbedShowButton` ship JS.
+  - Pass server-rendered markup into small client islands instead of making whole sections client components.
 - `AnimatedCounter` has no dependencies (IntersectionObserver + rAF); don't reintroduce framer-motion for small effects. Keep framer-motion for complex animations only, inside components that need it.
 - Use `LazyContactForm` on content pages: it loads react-hook-form, zod and the resolver only when the form is about 600px from the viewport, behind a placeholder sized to the real form (57.5rem mobile / 44.25rem from sm). Update those heights if the form's fields change. A dedicated /contact page can import `ContactForm` directly.
 

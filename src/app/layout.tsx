@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { ConsentManager } from "@/components/consent/consent-manager";
+import { LazyConsentManager } from "@/components/consent/lazy-consent-manager";
 import { DraftModeBanner } from "@/components/layout/draft-mode-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -93,7 +93,7 @@ export default async function RootLayout({
         <SiteFooter />
         {integrations.whatsapp.enabled && <WhatsAppButton number={contact.whatsapp} />}
         <UtmCapture />
-        <ConsentManager
+        <LazyConsentManager
           enabled={integrations.consent.enabled}
           needed={consentNeeded}
           gaId={integrations.analytics.enabled ? integrations.analytics.gaId : undefined}

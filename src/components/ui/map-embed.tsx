@@ -2,7 +2,7 @@ import { MapPin } from "lucide-react";
 import { ClickToLoadEmbed } from "@/components/ui/click-to-load-embed";
 import { CircuitPattern } from "@/components/ui/circuit-pattern";
 import { integrations } from "@/config/integrations";
-import { embedContent } from "@/content/consent";
+import { embedContent } from "@/content/embeds";
 import { cn } from "@/lib/utils";
 
 type MapEmbedProps = {

@@ -3,7 +3,7 @@ import { ClickToLoadEmbed } from "@/components/ui/click-to-load-embed";
 import { Section } from "@/components/ui/section";
 import { SectionHeading, TwoTone } from "@/components/ui/section-heading";
 import { integrations } from "@/config/integrations";
-import { bookCallContent as c, embedContent } from "@/content/consent";
+import { bookCallContent as c, embedContent } from "@/content/embeds";
 
 /**
  * "Book a 30-minute call with an engineer" (Calendly inline embed, click-to-load).
