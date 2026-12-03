@@ -219,3 +219,12 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 - `src/app/not-found.tsx` is the branded 404, rendered inside the site layout, with copy in `src/content/not-found.ts`. It sets `robots: noindex, follow` explicitly so it doesn't inherit the root layout's "index, follow". Next's default 404 must not be used: it turns black in dark mode, which made our navy headings unreadable.
 - Product gallery slides and thumbnails use a fixed 4:3 frame and images rendered with `fill`, so mixed image ratios never leave gaps.
+
+## Industries and partners pages
+
+- **`/industries`:** hero plus 6 `IndustryCard`s. **`/industries/[slug]`** (static, unknown slugs 404) has, in order: hero, exactly 4 sector challenges (`priorities`), recommended `ServiceCard`s (`services`), a compliance note, the related case study (falls back to a featured one) and the CTA.
+- **Compliance notes** (`industry.compliance`) are general draft wording, not legal advice. Keep `needsReview: true`, which shows a visible review warning, until a qualified reviewer signs off.
+- **`/partners`:** a vendor-neutral intro, then partners grouped by domain. Each partner appears **once**, under its first `domain`; its other domains show as "Also in". Grid: 5 / 3 / 2 columns.
+  - Tiles show the logo, a level badge ("Level pending" until `level` is no longer TODO) and `capabilities` (from `src/config/partners.ts`, TODO until confirmed).
+  - Clicking a tile opens a Radix Popover listing the Bluedge services whose `partners` include that vendor (derived, so there's nothing extra to maintain).
+- **Technology stack strip** (`src/config/technologies.ts`): a separate section, explicitly labelled as technologies we use, **not** partnerships. Never mix software tools into the partner groups.

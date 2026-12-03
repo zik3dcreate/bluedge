@@ -64,6 +64,8 @@ export const partnerSchema = z.object({
   domain: z.array(partnerDomain).min(1),
   website: z.url(),
   level: text(2, 60),
+  /** Certified capabilities shown on the Partners page (TODO until confirmed). */
+  capabilities: z.array(text(2, 60)).min(1).max(5),
 });
 export type Partner = z.infer<typeof partnerSchema>;
 
@@ -102,8 +104,16 @@ export const industrySchema = z.object({
   summary: text(20, 160),
   headline: text(10, 90),
   intro: text(60, 600),
-  priorities: z.array(titledText).min(3).max(6),
+  /** Exactly 4 sector challenges. */
+  priorities: z.array(titledText).length(4),
   services: z.array(slug).min(2),
+  /** Regulatory/compliance note. Always reviewed by legal before publishing. */
+  compliance: z.object({
+    title: text(5, 80),
+    text: text(60, 700),
+    /** Must stay true until a qualified reviewer signs off the wording. */
+    needsReview: z.boolean(),
+  }),
 });
 export type Industry = z.infer<typeof industrySchema>;
 

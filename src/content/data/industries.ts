@@ -1,6 +1,10 @@
 import type { Industry } from "@/content/schemas";
 
-/** Industry pages. DRAFT copy: confirm sector experience and named references before publishing. */
+/**
+ * Industry pages. DRAFT copy: confirm sector experience and named references before publishing.
+ * ⚠ Compliance notes are general and must be reviewed by a qualified person (legal/compliance)
+ * before publishing; keep `needsReview: true` until then. They are not legal advice.
+ */
 export const industries: Industry[] = [
   {
     draft: true,
@@ -32,6 +36,11 @@ export const industries: Industry[] = [
       },
     ],
     services: ["network-connectivity", "cybersecurity", "managed-services", "storage-backup"],
+    compliance: {
+      title: "State Bank of Pakistan requirements",
+      text: "Banks and financial institutions must follow State Bank of Pakistan (SBP) guidance on technology governance, cyber security and business continuity. We design infrastructure, access controls and recovery plans with these requirements in mind and help prepare evidence for audits.",
+      needsReview: true,
+    },
   },
   {
     draft: true,
@@ -62,6 +71,11 @@ export const industries: Industry[] = [
       },
     ],
     services: ["network-connectivity", "cloud-virtualization", "cybersecurity", "managed-services"],
+    compliance: {
+      title: "Public-sector requirements",
+      text: "Government projects follow public procurement rules and national cyber security policy, and handle data that may need to remain in Pakistan. We document designs, bills of materials and handovers to support transparent procurement and audit.",
+      needsReview: true,
+    },
   },
   {
     draft: true,
@@ -86,8 +100,17 @@ export const industries: Industry[] = [
         title: "Data centre capacity",
         text: "Compute, storage and power planned ahead of subscriber growth.",
       },
+      {
+        title: "Security at the edge",
+        text: "Protection for distributed sites, signalling and management networks.",
+      },
     ],
     services: ["managed-services", "network-connectivity", "compute-data-center"],
+    compliance: {
+      title: "Telecom regulatory requirements",
+      text: "Operators work within licence conditions and regulations set by the Pakistan Telecommunication Authority (PTA), including requirements on service quality and data handling. We align operations, change control and reporting with your obligations.",
+      needsReview: true,
+    },
   },
   {
     draft: true,
@@ -118,6 +141,11 @@ export const industries: Industry[] = [
       },
     ],
     services: ["network-connectivity", "storage-backup", "cybersecurity"],
+    compliance: {
+      title: "Patient data protection",
+      text: "Healthcare providers have a duty to keep patient records confidential and available. We apply access control, encryption, logging and tested backups to clinical systems, and align controls with applicable provincial and national requirements.",
+      needsReview: true,
+    },
   },
   {
     draft: true,
@@ -142,8 +170,17 @@ export const industries: Industry[] = [
         title: "Student data safety",
         text: "Content filtering, identity management and protected records.",
       },
+      {
+        title: "Tight budgets",
+        text: "Durable, easy-to-manage technology that lasts several academic years.",
+      },
     ],
     services: ["network-connectivity", "collaboration-uc", "cloud-virtualization"],
+    compliance: {
+      title: "Student data and safe access",
+      text: "Schools and universities handle personal data of students, many of them minors, and must provide safe internet access. We implement identity management, content filtering and data protection controls suited to campus environments.",
+      needsReview: true,
+    },
   },
   {
     draft: true,
@@ -174,5 +211,10 @@ export const industries: Industry[] = [
       },
     ],
     services: ["managed-services", "cybersecurity", "cloud-virtualization", "software-development"],
+    compliance: {
+      title: "Data protection and contracts",
+      text: "Businesses are increasingly expected to protect personal and customer data and to meet security requirements set by clients and partners. We help put practical controls and documentation in place, sized for your organisation.",
+      needsReview: true,
+    },
   },
 ];

@@ -29,10 +29,40 @@ export type Partner = {
   website: string;
   /** Partnership tier, e.g. "Gold Partner". Must be confirmed with the vendor. */
   level: PartnerLevel;
+  /** Certified capabilities. ⚠ TODO: confirm each against current team certifications. */
+  capabilities: string[];
+};
+
+/** ⚠ TODO: confirm every capability against the team's current certifications. */
+const CAPABILITIES: Record<string, string[]> = {
+  cisco: ["Enterprise switching & routing", "Wireless", "Security", "Collaboration"],
+  "juniper-networks": ["Campus switching", "Routing", "Cloud-managed networks"],
+  "hpe-aruba-networking": ["Wi-Fi design", "Campus switching", "Network access control"],
+  "hewlett-packard-enterprise": ["Servers", "Storage", "Hyperconverged"],
+  "dell-technologies": ["Servers", "Storage", "Data protection"],
+  supermicro: ["Rack servers", "GPU systems"],
+  nvidia: ["GPU infrastructure", "AI platforms"],
+  fortinet: ["Next-generation firewalls", "SD-WAN", "Secure access"],
+  "palo-alto-networks": ["Next-generation firewalls", "Secure remote access", "Cloud security"],
+  crowdstrike: ["Endpoint protection", "EDR/XDR"],
+  microsoft: ["Azure", "Microsoft 365", "Teams", "Security"],
+  vmware: ["Virtualisation", "Private cloud"],
+  "red-hat": ["Linux", "Hybrid cloud platforms"],
+  veeam: ["Backup & replication", "Immutable backup"],
+  veritas: ["Enterprise backup", "Data protection"],
+  logitech: ["Video meeting rooms", "Teams Rooms hardware"],
 };
 
 function partner(name: string, slug: string, domain: PartnerDomain[], website: string): Partner {
-  return { name, slug, logo: `/images/partners/${slug}.svg`, domain, website, level: "TODO" };
+  return {
+    name,
+    slug,
+    logo: `/images/partners/${slug}.svg`,
+    domain,
+    website,
+    level: "TODO",
+    capabilities: CAPABILITIES[slug] ?? ["TODO: confirm"],
+  };
 }
 
 export const partners: Partner[] = [
