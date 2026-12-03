@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 const OVERLAY_ROUTES: Record<string, "light" | "dark"> = { "/": "light" };
 const SCROLL_THRESHOLD = 40;
 const HOVER_CLOSE_DELAY = 150;
+/** A click this soon after hover opened the menu keeps it open instead of toggling. */
+const HOVER_CLICK_GRACE = 600;
 
 type HeaderClientProps = {
   /** Featured card for the Services mega menu (rendered on the server). */
@@ -45,6 +47,14 @@ export function HeaderClient({ megaMenuFeature, quickContact }: HeaderClientProp
   const triggerItemRef = useRef<HTMLLIElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** When hover last opened the menu, so the click that usually follows doesn't close it. */
+  const hoverOpenedAt = useRef(0);
+  /**
+   * Open state readable synchronously in event handlers. A mouse move and the
+   * click can arrive before React re-renders, when `servicesOpen` in the
+   * handler's closure is still stale.
+   */
+  const openRef = useRef(false);
   const panelId = useId();
 
   /* Scroll state (solid header after 40px) */
@@ -89,11 +99,30 @@ export function HeaderClient({ megaMenuFeature, quickContact }: HeaderClientProp
     };
   }, [servicesOpen, closeServices]);
 
+  /* Keep openRef in step with every way the menu closes (Escape, outside click, route change…) */
+  useEffect(() => {
+    openRef.current = servicesOpen;
+  }, [servicesOpen]);
+
   /* Hover (mouse only; touch uses click) */
   const hoverOpen = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     clearTimeout(closeTimer.current);
+    if (!openRef.current) hoverOpenedAt.current = Date.now();
+    openRef.current = true;
     setServicesOpen(true);
+  };
+
+  /*
+   * Mouse users hover, then click: that click must not close the menu hover
+   * just opened. A deliberate later click still closes it; keyboard and
+   * touch (no hover) toggle as usual.
+   */
+  const onTriggerClick = () => {
+    const justHovered = Date.now() - hoverOpenedAt.current < HOVER_CLICK_GRACE;
+    const next = openRef.current && justHovered ? true : !openRef.current;
+    openRef.current = next;
+    setServicesOpen(next);
   };
   const hoverClose = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -158,7 +187,7 @@ export function HeaderClient({ megaMenuFeature, quickContact }: HeaderClientProp
                   type="button"
                   aria-expanded={servicesOpen}
                   aria-controls={panelId}
-                  onClick={() => setServicesOpen((o) => !o)}
+                  onClick={onTriggerClick}
                   onKeyDown={onTriggerKeyDown}
                   className={navLink(servicesActive)}
                 >
