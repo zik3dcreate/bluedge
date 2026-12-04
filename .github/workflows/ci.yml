@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Manual "Run workflow" button on the Actions page.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
