@@ -135,7 +135,15 @@ export const siteSettings = defineType({
           name: "mapEmbedUrl",
           title: "Map embed URL",
           type: "url",
-          description: "The src of Google Maps “Embed a map”. The office map appears once set.",
+          description:
+            "The src of Google Maps “Embed a map” (starts with https://www.google.com/maps/embed). The office map appears once set.",
+          // The site's Content-Security-Policy only allows Google Maps iframes.
+          validation: (rule) =>
+            rule.custom((value?: string) =>
+              !value || /^https:\/\/(www|maps)\.google\.com\/maps\/embed\?/.test(value)
+                ? true
+                : "Use the src from Google Maps → Share → Embed a map (https://www.google.com/maps/embed?…).",
+            ),
         }),
       ],
     }),

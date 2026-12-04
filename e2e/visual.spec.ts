@@ -141,6 +141,8 @@ for (const vp of VIEWPORTS) {
     });
 
     test(`every route at ${vp.width}×${vp.height}`, async ({ page, request }) => {
+      // ~53 routes per viewport; slow machines and parallel runs need headroom.
+      test.setTimeout(10 * 60_000);
       const routes = await allRoutes(request);
       const dir = path.join("qa", "screenshots", vp.name);
       mkdirSync(dir, { recursive: true });

@@ -1,5 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
+import { headerRoutes } from "./src/config/security-headers";
 
 /**
  * Permanent (308) redirects from the site-builder preview's URLs. /about and
@@ -11,9 +12,28 @@ export const LEGACY_REDIRECTS = [
   { source: "/contacts", destination: "/contact", permanent: true },
 ];
 
+/**
+ * Sentry release = the deployed commit (Vercel sets VERCEL_GIT_COMMIT_SHA),
+ * or SENTRY_RELEASE when set. Exposed to the browser SDK at build time, and
+ * the same name is used for the source-map upload below.
+ */
+const sentryRelease = process.env.SENTRY_RELEASE || process.env.VERCEL_GIT_COMMIT_SHA || "";
+/** Sentry environment: production / preview / development on Vercel. */
+const sentryEnvironment =
+  process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT || process.env.VERCEL_ENV || "";
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_SENTRY_RELEASE: sentryRelease,
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT: sentryEnvironment,
+  },
   async redirects() {
     return LEGACY_REDIRECTS;
+  },
+  /** CSP, HSTS and friends (src/config/security-headers.ts). */
+  async headers() {
+    return headerRoutes();
   },
   experimental: {
     // CVs (max 5 MB) are sent through the application action when storage is
@@ -46,6 +66,9 @@ export default uploadSourceMaps
       project: process.env.SENTRY_PROJECT,
       authToken: process.env.SENTRY_AUTH_TOKEN,
       silent: !process.env.CI,
+      // Create the release, attach commits (needs the GitHub integration in
+      // Sentry) and record the deploy; on Vercel these are detected automatically.
+      ...(sentryRelease ? { release: { name: sentryRelease } } : {}),
       widenClientFileUpload: true,
       sourcemaps: { deleteSourcemapsAfterUpload: true },
     })

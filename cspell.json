@@ -53,7 +53,14 @@
     "GROQ",
     "Stega",
     "Brevo",
-    "lifecyclestage"
+    "lifecyclestage",
+    "HSTS",
+    "SAMEORIGIN",
+    "nosniff",
+    "jitless",
+    "apicdn",
+    "hstspreload",
+    "amazonses"
   ],
   "ignoreWords": ["Dialog", "vars", "incl", "centered", "unoptimized", "Liant"]
 }

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 import { applicationFormContent } from "@/content/careers-page";
 
 const e = applicationFormContent.errors;

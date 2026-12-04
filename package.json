@@ -23,7 +23,8 @@
     "sanity:migrate": "tsx scripts/migrate-to-sanity.ts",
     "lighthouse": "node scripts/lighthouse.mjs",
     "test:e2e": "playwright test",
-    "test:visual": "playwright test e2e/visual.spec.ts"
+    "test:visual": "playwright test e2e/visual.spec.ts",
+    "vercel-build": "prisma migrate deploy && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
@@ -85,5 +86,8 @@
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

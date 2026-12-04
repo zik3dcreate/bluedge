@@ -10,6 +10,9 @@ nextEnv.loadEnvConfig(process.cwd());
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  // Empty when unset so `prisma generate` works without a database (e.g. CI, postinstall).
-  datasource: { url: process.env.DATABASE_URL ?? "" },
+  // The CLI (migrate deploy on Vercel) prefers DIRECT_URL: poolers such as
+  // Neon's or Supabase's don't support migrations. The app itself always uses
+  // DATABASE_URL (pooled). Empty when unset so `prisma generate` works without
+  // a database (e.g. CI, postinstall).
+  datasource: { url: process.env.DIRECT_URL || process.env.DATABASE_URL || "" },
 });

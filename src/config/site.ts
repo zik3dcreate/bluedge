@@ -57,6 +57,25 @@ export type SiteConfig = {
   };
 };
 
+/**
+ * Public base URL: NEXT_PUBLIC_SITE_URL (set it for Production), else Vercel's
+ * system variables (exposed to the app with the NEXT_PUBLIC_ prefix): the
+ * production domain on Production, the deployment's own URL on Preview;
+ * else localhost.
+ */
+function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+  // Safety net for Production without NEXT_PUBLIC_SITE_URL: the project's
+  // production domain (the custom domain once it is connected).
+  const production = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "production" && production)
+    return `https://${production}`;
+  const vercel = process.env.NEXT_PUBLIC_VERCEL_URL?.trim();
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}
+
 export const siteConfig: SiteConfig = {
   name: "Bluedge Systems",
   shortName: "Bluedge",
@@ -64,7 +83,7 @@ export const siteConfig: SiteConfig = {
   // TODO: final meta description (avoid generic copy; see docs/inara-pk-reference-study.md §12).
   description:
     "Bluedge Systems designs, deploys and supports enterprise IT in Pakistan: networks, cybersecurity, cloud, managed NOC/SOC services and custom software.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl(),
 
   contact: {
     phoneDisplay: "TODO: +92 XX XXXX XXXX",

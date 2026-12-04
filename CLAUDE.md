@@ -394,5 +394,24 @@ Every integration has an env flag and is documented in `.env.example`. Public fl
   - Only standard properties are used. CRM failures are logged and never fail the form.
 - **Sentry:** `src/instrumentation.ts` (server, `onRequestError`), `src/instrumentation-client.ts` (browser) and `src/app/global-error.tsx`. Each loads `@sentry/nextjs` with a dynamic import only when a DSN is set (`NEXT_PUBLIC_SENTRY_DSN`, optional `SENTRY_DSN`), so it costs nothing otherwise.
   - Options (`src/lib/sentry-options.ts`): errors only (tracing at 0 unless `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` is set), `sendDefaultPii: false`.
-  - `next.config.ts` wraps with `withSentryConfig` (from `@sentry/nextjs/config`) only for source-map upload, when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` are all set.
+  - `next.config.ts` wraps with `withSentryConfig` (from `@sentry/nextjs/config`) only for source maps and release creation, when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` are all set (see "Deployment and security").
 - **Privacy policy:** the `cookies` section (`src/content/legal.ts`) names GA4, Maps, Calendly and Sentry. Keep it in sync when adding an integration (and add a consent category if it sets cookies).
+
+## Deployment and security
+
+- **Vercel:** the deployment guide is in README.md ("Deploying to Vercel"), and open launch items are in `LAUNCH_CHECKLIST.md`. Keep the checklist current when you add or resolve a TODO.
+- **Build on Vercel:** the `vercel-build` script runs `prisma migrate deploy && npm run build`, so every deployment, Preview included, applies migrations. Preview must therefore use its own database.
+  - The Prisma CLI prefers `DIRECT_URL` (non-pooled) over `DATABASE_URL` (`prisma.config.ts`). The app always uses `DATABASE_URL`.
+- **Node 22** (`engines`, `.nvmrc`), matching CI and Vercel. Node 26 prints a harmless "localStorage is not available" ExperimentalWarning during `next build`; Next 15 doesn't support Node 26.
+- **Site URL:** `siteConfig.url` is `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain on Production, else the deployment URL on Preview, else localhost.
+- **Security headers** live in `src/config/security-headers.ts` and are applied by `headers()` in `next.config.ts`:
+  - CSP, HSTS (2 years, includeSubDomains, no preload yet), `X-Frame-Options: SAMEORIGIN` (the Studio's Presentation tool frames the site), nosniff, Referrer-Policy, Permissions-Policy; `poweredByHeader: false`.
+  - `/studio` gets its own, broader CSP.
+  - The CSP allows only GA4, Google Maps embeds, Turnstile, Calendly, Sanity (CDN and API), Sentry, the `S3_ENDPOINT` origin, and `vercel.live` on Preview.
+  - Scripts use `'unsafe-inline'` because Next streams inline scripts. Nonces would make every page dynamic.
+  - **Adding a browser-side integration:** add its hosts there, then update `tests/security-headers.test.ts`, `e2e/csp.spec.ts` and the privacy policy.
+  - `e2e/csp.spec.ts` fails on any CSP violation on key pages, and checks each third party with stubbed routes (no accounts needed).
+- **No eval in the browser:** client-side Zod must be imported from `src/lib/validation/zod.ts`, which sets `z.config({ jitless: true })`. Plain `zod` probes `Function("")` and triggers a CSP violation.
+- **Map embed URLs** must be `https://www.google.com/maps/embed?…`. The Studio validates this, and the CSP blocks anything else.
+- **Sentry releases:** `next.config.ts` sets `NEXT_PUBLIC_SENTRY_RELEASE` (from `SENTRY_RELEASE` or `VERCEL_GIT_COMMIT_SHA`) and `NEXT_PUBLIC_SENTRY_ENVIRONMENT` (from `VERCEL_ENV`), and `sentryOptions()` passes both to `Sentry.init`.
+  - With `SENTRY_AUTH_TOKEN`/`ORG`/`PROJECT` set, `withSentryConfig` uploads source maps and creates the release with commits and deploy (auto-detected on Vercel).
