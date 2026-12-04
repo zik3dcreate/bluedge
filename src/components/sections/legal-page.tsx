@@ -48,12 +48,12 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
           <nav aria-label={legalLabels.onThisPage} className="hidden lg:block">
             <div className="sticky top-[calc(var(--header-h)+2rem)]">
               <p className="mb-4 eyebrow text-brand-600">{legalLabels.onThisPage}</p>
-              <ol className="flex flex-col gap-2 text-sm">
+              <ol className="flex flex-col text-sm">
                 {doc.sections.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="rounded-sm text-slate-600 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                      className="flex min-h-11 items-center rounded-sm text-slate-600 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
                     >
                       {s.heading}
                     </a>
@@ -88,10 +88,16 @@ export async function LegalPage({ doc }: { doc: LegalDoc }) {
               <address className="flex flex-col gap-1 text-slate-600 not-italic">
                 <span className="font-semibold text-navy-700">{siteConfig.name}</span>
                 <span>{formatAddress(contact)}</span>
-                <a href={links.mailto} className="text-brand-600 underline">
+                <a
+                  href={links.mailto}
+                  className="inline-flex min-h-11 min-w-11 items-center text-brand-600 underline"
+                >
                   {contact.email}
                 </a>
-                <a href={links.tel} className="text-brand-600 underline">
+                <a
+                  href={links.tel}
+                  className="inline-flex min-h-11 min-w-11 items-center text-brand-600 underline"
+                >
                   {contact.phoneDisplay}
                 </a>
               </address>

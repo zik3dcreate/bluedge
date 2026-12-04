@@ -2,9 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "version": "0.2",
   "language": "en-GB",
-  "import": [
-    "@cspell/dict-en-gb/cspell-ext.json"
-  ],
+  "import": ["@cspell/dict-en-gb/cspell-ext.json"],
   "files": [
     "src/content/**/*.{ts,mdx}",
     "src/app/**/*.tsx",
@@ -12,11 +10,7 @@
     "src/config/site.ts",
     "CLAUDE.md"
   ],
-  "ignorePaths": [
-    "node_modules",
-    ".next",
-    "public"
-  ],
+  "ignorePaths": ["node_modules", ".next", "public"],
   "words": [
     "Alletra",
     "backhaul",
@@ -61,12 +55,5 @@
     "Brevo",
     "lifecyclestage"
   ],
-  "ignoreWords": [
-    "Dialog",
-    "vars",
-    "incl",
-    "centered",
-    "unoptimized",
-    "Liant"
-  ]
+  "ignoreWords": ["Dialog", "vars", "incl", "centered", "unoptimized", "Liant"]
 }

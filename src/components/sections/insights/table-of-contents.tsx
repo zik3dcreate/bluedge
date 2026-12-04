@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 function TocList({ items }: { items: TocItem[] }) {
   return (
-    <ol className="flex flex-col gap-2 text-sm">
+    <ol className="flex flex-col text-sm">
       {items.map((i) => (
         <li key={i.id} className={cn(i.level === 3 && "pl-4")}>
           <a
             href={`#${i.id}`}
-            className="block rounded-sm py-0.5 text-slate-600 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="flex min-h-11 items-center rounded-sm py-1 text-slate-600 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           >
             {i.text}
           </a>

@@ -211,25 +211,31 @@ export default async function AboutPage() {
               />
               <div data-tone="light" className="rounded-card border bg-ice-50 p-6">
                 <h3 className="text-h3">{c.headOffice}</h3>
-                <ul className="mt-4 flex flex-col gap-3 text-slate-600">
-                  <li className="flex gap-3">
-                    <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
+                <ul className="mt-4 flex flex-col gap-1 text-slate-600">
+                  <li className="flex min-h-11 items-center gap-3">
+                    <MapPin aria-hidden className="size-5 shrink-0 text-brand-600" />
                     <address className="not-italic">{formatAddress(contact)}</address>
                   </li>
-                  <li className="flex gap-3">
-                    <Phone aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
-                    <a href={links.tel} className="text-brand-600 hover:underline">
+                  <li className="flex min-h-11 items-center gap-3">
+                    <Phone aria-hidden className="size-5 shrink-0 text-brand-600" />
+                    <a
+                      href={links.tel}
+                      className="inline-flex min-h-11 items-center text-brand-600 hover:underline"
+                    >
                       {contact.phoneDisplay}
                     </a>
                   </li>
-                  <li className="flex gap-3">
-                    <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
-                    <a href={links.mailto} className="break-all text-brand-600 hover:underline">
+                  <li className="flex min-h-11 items-center gap-3">
+                    <Mail aria-hidden className="size-5 shrink-0 text-brand-600" />
+                    <a
+                      href={links.mailto}
+                      className="inline-flex min-h-11 items-center break-all text-brand-600 hover:underline"
+                    >
                       {contact.email}
                     </a>
                   </li>
-                  <li className="flex gap-3">
-                    <Clock aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />
+                  <li className="flex min-h-11 items-center gap-3">
+                    <Clock aria-hidden className="size-5 shrink-0 text-brand-600" />
                     {contact.hours}
                   </li>
                 </ul>

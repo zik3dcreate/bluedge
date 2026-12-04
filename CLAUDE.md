@@ -172,7 +172,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - `ClickToLoadEmbed` is a server component; only `EmbedSwitch`/`EmbedShowButton` ship JS.
   - Pass server-rendered markup into small client islands instead of making whole sections client components.
 - `AnimatedCounter` has no dependencies (IntersectionObserver + rAF); don't reintroduce framer-motion for small effects. Keep framer-motion for complex animations only, inside components that need it.
-- Use `LazyContactForm` on content pages: it loads react-hook-form, zod and the resolver only when the form is about 600px from the viewport, behind a placeholder sized to the real form (57.5rem mobile / 44.25rem from sm). Update those heights if the form's fields change. A dedicated /contact page can import `ContactForm` directly.
+- Use `LazyContactForm` on content pages: it loads react-hook-form, zod and the resolver only when the form is about 600px from the viewport, behind a placeholder sized to the real form (59.5rem mobile / 47.25rem from sm; `LazyApplicationForm` 62.875rem / 50.625rem). Update those heights if the form's fields change. A dedicated /contact page can import `ContactForm` directly.
 
 ## Content layer
 
@@ -225,6 +225,31 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 - `npm test` runs Vitest (`vitest.config.ts`, tests in `tests/`). The config stubs `server-only` with a small plugin (aliases don't intercept it under Vite 8) and compiles JSX through oxc (Next's tsconfig uses `jsx: preserve`).
 - **Before committing, run:** `npm run content:check`, `npm test`, `npm run spell`, `npx tsc --noEmit`, `npx next lint`.
+- **Playwright** (`playwright.config.ts`, specs in `e2e/`) runs against a production build on port 3100 (`next start`; it reuses a server already running there). Locally it uses the installed Chrome (`channel: "chrome"`, override with `PW_CHANNEL`); CI installs Chromium.
+  - `npm run test:visual` (`e2e/visual.spec.ts`) covers every sitemap route plus the legal, newsletter-confirm and 404 pages at 375×812, 768×1024, 1280×800 and 1440×900. Full-page screenshots go to `qa/screenshots/<viewport>/` with a `report.json`. It fails on horizontal overflow, broken images, console errors, unexpected status codes and tap targets under 44px.
+  - `npm run test:e2e` also runs `e2e/flows.spec.ts`:
+    - the contact, quote and job-application forms reach their success states;
+    - the mobile menu opens, navigates and closes;
+    - product filters sync to the URL;
+    - every internal link returns 200.
+  - Env for the flows (in `.env.local` locally; CI sets them):
+    - `DATABASE_URL` (run `npm run db:start` first);
+    - Cloudflare's always-pass Turnstile test keys: `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` at build time and `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA`;
+    - `CV_STORAGE=local`.
+    - Production mode fails closed without Turnstile keys.
+- **Tap targets:** every interactive element is at least 44×44px, except links inside running text.
+  - Give stand-alone text links `inline-flex min-h-11 items-center` (plus `min-w-11` for short ones).
+  - Put list spacing inside the hit area instead of using `gap`.
+  - Carousel dots are `size-11` around a small visible dot.
+- **Lighthouse:** `npm run lighthouse -- <label> [baseUrl]` runs mobile Lighthouse on the homepage, a service page and a product page. Each page runs 3 times and the median is kept; reports go to `qa/lighthouse/<label>/` (gitignored).
+  - The table prints Lighthouse's CPU benchmark. Below about 1000 (a laptop on battery, a busy machine) TBT and Performance are inflated.
+  - Measure on mains power, or set `LH_CPU_SLOWDOWN` to about 4 × benchmark / 1700.
+  - Only compare builds measured at the same benchmark and throttle.
+- **`defer-render`** (`content-visibility: auto`) wraps every homepage section after the hero, so the browser skips layout and paint for off-screen sections. Screenshots and tests that need those sections rendered override it (see `e2e/visual.spec.ts`).
+- **CI** (`.github/workflows/ci.yml`) runs on every pull request and every push to main:
+  - lint, `next lint`, typecheck, unit tests, spell check and build;
+  - then a Postgres service, `prisma migrate deploy`, a build with the Turnstile test keys, and Playwright (Chromium);
+  - the HTML report, screenshots and traces are uploaded as artifacts.
 
 ## 404 page
 

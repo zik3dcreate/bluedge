@@ -55,7 +55,7 @@ export function StatCard({
         className,
       )}
     >
-      <p className="font-heading text-h2 text-navy-700 on-dark:text-white">
+      <p className="font-heading text-h2 whitespace-nowrap text-navy-700 on-dark:text-white">
         {parsed ? (
           <AnimatedCounter
             value={parsed.value}

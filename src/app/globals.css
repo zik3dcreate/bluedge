@@ -199,6 +199,17 @@
 /* ---------- Layout utilities ---------- */
 
 /* Site container: 1280px content + responsive gutters. */
+/*
+ * Skip layout and paint of off-screen sections until they near the viewport
+ * (content stays in the DOM for search, find-in-page and screen readers).
+ * "auto" remembers each section's real height once rendered, so the
+ * scrollbar doesn't jump. Used on long pages without in-page anchors.
+ */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 @utility container-site {
   width: 100%;
   max-width: calc(var(--container-site) + 2 * var(--gutter));

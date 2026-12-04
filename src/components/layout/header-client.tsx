@@ -154,7 +154,7 @@ export function HeaderClient({ megaMenuFeature, quickContact }: HeaderClientProp
 
   const navLink = (active: boolean) =>
     cn(
-      "relative inline-flex h-10 items-center gap-1 rounded-button px-3 text-sm font-semibold transition-colors xl:px-4",
+      "relative inline-flex h-11 items-center gap-1 rounded-button px-3 text-sm font-semibold transition-colors xl:px-4",
       "text-navy-700 hover:text-brand-600 on-dark:text-white on-dark:hover:text-accent-400",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 on-dark:focus-visible:outline-white",
       "after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-button after:bg-brand-500 after:transition-opacity xl:after:inset-x-4 on-dark:after:bg-accent-400",

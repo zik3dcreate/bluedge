@@ -36,16 +36,37 @@ export default async function HomePage() {
       {/* Organization + LocalBusiness + WebSite (other pages reference the org by @id). */}
       <JsonLd data={organizationJsonLd(settings)} />
       <Hero />
-      <PartnerMarquee />
-      <ServicesSection />
-      <StatsBand />
-      <ProcessSection />
-      <TechStackSection />
-      <IndustriesSection />
-      <CaseStudiesSection />
-      <TestimonialsSection />
-      <CtaPanel />
-      <ContactSection />
+      {/* Below the hero: rendered only as they approach the viewport (globals.css: defer-render). */}
+      <div className="defer-render">
+        <PartnerMarquee />
+      </div>
+      <div className="defer-render">
+        <ServicesSection />
+      </div>
+      <div className="defer-render">
+        <StatsBand />
+      </div>
+      <div className="defer-render">
+        <ProcessSection />
+      </div>
+      <div className="defer-render">
+        <TechStackSection />
+      </div>
+      <div className="defer-render">
+        <IndustriesSection />
+      </div>
+      <div className="defer-render">
+        <CaseStudiesSection />
+      </div>
+      <div className="defer-render">
+        <TestimonialsSection />
+      </div>
+      <div className="defer-render">
+        <CtaPanel />
+      </div>
+      <div className="defer-render">
+        <ContactSection />
+      </div>
     </>
   );
 }

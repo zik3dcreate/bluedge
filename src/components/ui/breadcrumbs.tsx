@@ -36,7 +36,7 @@ export function Breadcrumbs({ items, includeHome = true, className }: Breadcrumb
               {item.href && !last ? (
                 <Link
                   href={item.href}
-                  className="rounded-sm text-brand-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 on-dark:text-accent-400"
+                  className="inline-flex min-h-11 min-w-11 items-center rounded-sm text-brand-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 on-dark:text-accent-400"
                 >
                   {item.label}
                 </Link>

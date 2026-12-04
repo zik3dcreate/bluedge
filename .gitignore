@@ -51,3 +51,5 @@ next-env.d.ts
 /qa/screenshots/
 /playwright-report/
 /test-results/
+/qa/lighthouse/
+/playwright/.cache/

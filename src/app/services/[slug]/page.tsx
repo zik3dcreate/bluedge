@@ -117,7 +117,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               <p className="text-lead text-slate-600">{service.problem.text}</p>
             </div>
             <div>
-              <ul className="grid gap-4 sm:grid-cols-3">
+              <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 {service.stats.map((s) => (
                   <li key={s.label}>
                     <StatCard variant="card" value={s.value} label={s.label} className="sm:p-6" />

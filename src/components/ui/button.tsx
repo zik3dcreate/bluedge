@@ -20,7 +20,7 @@ export const buttonVariants = cva(
         "ghost-light": "border-2 border-white text-white hover:bg-white hover:text-navy-700",
       },
       size: {
-        sm: "h-10 px-4 text-sm",
+        sm: "h-11 px-4 text-sm",
         md: "h-12 px-6 text-sm",
         lg: "h-14 px-8 text-base",
       },

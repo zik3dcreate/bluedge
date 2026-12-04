@@ -137,7 +137,8 @@ export function Carousel({
         )}
       >
         {/* Dots: mobile only */}
-        <div className="flex flex-wrap gap-1 md:hidden">
+        {/* 44px hit areas touch and overhang the gutter by 12px, so up to 8 dots fit one row at 375px; the small visible dot still lines up with the content edge. */}
+        <div className="-mx-3 flex flex-wrap md:hidden">
           {slides.map((_, i) => (
             <button
               key={i}
@@ -145,7 +146,7 @@ export function Carousel({
               aria-label={uiCopy.goToSlide(i + 1)}
               aria-current={i === active ? "true" : undefined}
               onClick={() => scrollToIndex(i)}
-              className="group/dot flex size-6 items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-brand-500"
+              className="group/dot flex size-11 items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-brand-500"
             >
               <span
                 className={cn(

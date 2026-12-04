@@ -257,7 +257,7 @@ export function ApplicationForm({
             <div className="flex flex-col gap-2 sm:col-span-2">
               <label
                 htmlFor={id("consent")}
-                className="flex items-start gap-3 text-sm text-slate-600"
+                className="flex min-h-11 items-start gap-3 py-1 text-sm text-slate-600"
               >
                 <input
                   type="checkbox"

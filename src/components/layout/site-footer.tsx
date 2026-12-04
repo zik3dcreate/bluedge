@@ -34,7 +34,7 @@ const SOCIAL_ORDER: SocialKey[] = ["linkedin", "facebook", "instagram", "x"];
 
 /* White at 80% opacity, white on hover (on navy-900: well above AA). */
 const footerLink =
-  "rounded-sm text-white/80 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex min-h-11 min-w-11 items-center rounded-sm text-white/80 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export async function SiteFooter() {
   const { contact, social } = await getSiteSettings();
@@ -84,7 +84,7 @@ export async function SiteFooter() {
               collapsible
               className="border-t border-white/15 md:border-t-0"
             >
-              <ul className="flex flex-col gap-3 text-sm">
+              <ul className="flex flex-col text-sm">
                 {navServices.map((s) => (
                   <li key={s.slug}>
                     <Link href={serviceHref(s.slug)} className={footerLink}>
@@ -97,7 +97,7 @@ export async function SiteFooter() {
 
             {/* 3. Company */}
             <FooterColumn title={f.headings.company} collapsible>
-              <ul className="flex flex-col gap-3 text-sm">
+              <ul className="flex flex-col text-sm">
                 {f.company.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className={footerLink}>
@@ -111,38 +111,38 @@ export async function SiteFooter() {
 
           {/* 4. Contact (all from src/config/site.ts) */}
           <FooterColumn title={f.headings.contact} className="md:col-span-2 lg:col-span-1">
-            <address className="grid gap-4 text-sm not-italic sm:grid-cols-2 lg:grid-cols-1">
-              <p className="flex gap-3">
-                <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
+            <address className="grid gap-x-4 gap-y-1 text-sm not-italic sm:grid-cols-2 lg:grid-cols-1">
+              <p className="flex min-h-11 items-center gap-3">
+                <MapPin aria-hidden className="size-4 shrink-0 text-accent-400" />
                 <span>
                   <span className="sr-only">{f.contactLabels.address}: </span>
                   {formatAddress(contact)}
                 </span>
               </p>
-              <p className="flex gap-3">
-                <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
+              <p className="flex min-h-11 items-center gap-3">
+                <Phone aria-hidden className="size-4 shrink-0 text-accent-400" />
                 <a href={links.tel} className={footerLink}>
                   <span className="sr-only">{f.contactLabels.phone}: </span>
                   {contact.phoneDisplay}
                 </a>
               </p>
-              <p className="flex gap-3">
-                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
+              <p className="flex min-h-11 items-center gap-3">
+                <Mail aria-hidden className="size-4 shrink-0 text-accent-400" />
                 <a href={links.mailto} className={`${footerLink} break-all`}>
                   <span className="sr-only">{f.contactLabels.email}: </span>
                   {contact.email}
                 </a>
               </p>
               {integrations.whatsapp.enabled && (
-                <p className="flex gap-3">
-                  <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-accent-400" />
+                <p className="flex min-h-11 items-center gap-3">
+                  <WhatsAppIcon className="size-4 shrink-0 text-accent-400" />
                   <WhatsAppLink number={contact.whatsapp} className={footerLink}>
                     {f.contactLabels.whatsappAction}
                   </WhatsAppLink>
                 </p>
               )}
-              <p className="flex gap-3">
-                <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-400" />
+              <p className="flex min-h-11 items-center gap-3">
+                <Clock aria-hidden className="size-4 shrink-0 text-accent-400" />
                 <span>
                   <span className="sr-only">{f.contactLabels.hours}: </span>
                   {contact.hours}

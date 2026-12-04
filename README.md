@@ -9,6 +9,27 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
+## Testing
+
+```bash
+npm test                 # Vitest unit tests (tests/)
+npm run build            # production build (needs the Turnstile test keys below for the form flows)
+npm run db:start         # local Postgres for the form flows
+npm run test:e2e         # Playwright: visual sweep + E2E flows against next start on :3100
+npm run test:visual      # visual sweep only; screenshots in qa/screenshots/
+npm run lighthouse -- after http://localhost:3100   # with a server running on :3100
+```
+
+For the Playwright form flows, add these public Cloudflare test keys (they always pass) and local CV storage to `.env.local`:
+
+```
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CV_STORAGE=local
+```
+
+Don't run `npm run build` while `npm run dev` is running. CI (`.github/workflows/ci.yml`) runs all of this on every pull request. See "Tests" in CLAUDE.md for details.
+
 ## Integrations
 
 All optional and switched by environment variables (see `.env.example`; details in [CLAUDE.md](CLAUDE.md#integrations)). With nothing set, the site runs with WhatsApp links and the cookie banner logic only.

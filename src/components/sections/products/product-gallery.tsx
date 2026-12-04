@@ -68,7 +68,7 @@ export function ProductGallery({ slides, thumbs, label, thumbLabels }: ProductGa
             aria-label={thumbLabels[i]}
             aria-current={i === active ? "true" : undefined}
             onClick={() => go(i)}
-            className="flex size-6 items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-brand-500"
+            className="flex size-11 items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-brand-500"
           >
             <span
               className={cn(

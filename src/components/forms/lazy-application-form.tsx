@@ -7,7 +7,7 @@ function Skeleton() {
   return (
     <div
       aria-hidden
-      className="min-h-[52rem] rounded-card border bg-white shadow-card sm:min-h-[42rem]"
+      className="min-h-[62.875rem] rounded-card border bg-white shadow-card sm:min-h-[50.625rem]"
     />
   );
 }

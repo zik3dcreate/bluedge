@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx next lint
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run spell
+      # prebuild runs content:check; the build uses the local content files.
+      - run: npm run build
+
+  e2e:
+    name: Playwright (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bluedge
+          POSTGRES_PASSWORD: bluedge
+          POSTGRES_DB: bluedge_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bluedge"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "true"
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+      DATABASE_URL: postgres://bluedge:bluedge@localhost:5432/bluedge_test
+      # Cloudflare's published Turnstile test keys (always pass). Not secrets.
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      # Store test CVs on the runner's disk instead of S3.
+      CV_STORAGE: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma migrate deploy
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Upload Playwright report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            qa/screenshots/
+            test-results/
+          retention-days: 14

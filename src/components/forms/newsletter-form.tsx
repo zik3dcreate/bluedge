@@ -92,7 +92,7 @@ export function NewsletterForm({ copy, className }: NewsletterFormProps) {
             placeholder={copy.placeholder}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className={cn(inputClass, "h-12 flex-1")}
+            className={cn(inputClass, "h-12 sm:flex-1")}
           />
           <Button type="submit" size="md" disabled={pending} className="h-12 shrink-0">
             {pending ? copy.submitting : copy.submit}

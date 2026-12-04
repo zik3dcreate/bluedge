@@ -20,7 +20,10 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "sanity:migrate": "tsx scripts/migrate-to-sanity.ts"
+    "sanity:migrate": "tsx scripts/migrate-to-sanity.ts",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "test:e2e": "playwright test",
+    "test:visual": "playwright test e2e/visual.spec.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
@@ -65,6 +68,7 @@
   "devDependencies": {
     "@cspell/dict-en-gb": "^5.0.38",
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
@@ -74,6 +78,7 @@
     "cspell": "^10.7.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "lighthouse": "^13.7.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",

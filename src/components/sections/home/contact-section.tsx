@@ -28,7 +28,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
 }
 
 const linkClass =
-  "rounded-sm text-brand-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+  "inline-flex min-h-11 min-w-11 items-center rounded-sm text-brand-600 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
 type ContactSectionProps = {
   eyebrow?: string;

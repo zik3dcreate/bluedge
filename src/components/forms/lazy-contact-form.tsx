@@ -10,7 +10,7 @@ function FormSkeleton({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "min-h-[57.5rem] rounded-card border bg-white p-6 shadow-card sm:min-h-[44.25rem] sm:p-8",
+        "min-h-[59.5rem] rounded-card border bg-white p-6 shadow-card sm:min-h-[47.25rem] sm:p-8",
         className,
       )}
     />

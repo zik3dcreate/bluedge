@@ -61,4 +61,4 @@ export function Tabs({ items, defaultValue, label, className }: TabsProps) {
 
 /** Shared chip look for tabs and filter chips. */
 export const chipClass =
-  "inline-flex h-10 shrink-0 items-center gap-2 rounded-button border border-input bg-white px-4 text-sm font-semibold whitespace-nowrap text-navy-700 transition-colors hover:border-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+  "inline-flex h-11 shrink-0 items-center gap-2 rounded-button border border-input bg-white px-4 text-sm font-semibold whitespace-nowrap text-navy-700 transition-colors hover:border-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
