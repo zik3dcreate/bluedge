@@ -98,7 +98,7 @@ To generate a secret, run `node -e "console.log(require('crypto').randomBytes(32
 
 `vercel-build` runs `prisma migrate deploy` before every build. It applies the committed migrations in `prisma/migrations` and never resets data.
 
-- The CLI uses `DIRECT_URL` when it is set, otherwise `DATABASE_URL` (`prisma.config.ts`). Poolers such as Neon's `-pooler` host or Supabase's port 6543 can't run migrations, so set `DIRECT_URL` to the direct connection. The running site always uses the pooled `DATABASE_URL`.
+- The CLI uses `DIRECT_URL` when it is set, then `DATABASE_URL_UNPOOLED` (the Neon integration on Vercel sets it automatically, so you need no `DIRECT_URL` with Neon), otherwise `DATABASE_URL` (`prisma.config.ts`). Poolers such as Neon's `-pooler` host or Supabase's port 6543 can't run migrations, so set `DIRECT_URL` to the direct connection. The running site always uses the pooled `DATABASE_URL`.
 - **Preview deployments run migrations too.** That's why Preview must point at its own database or branch: a migration from an unmerged branch would otherwise change the production schema.
 - Schema changes: run `npm run db:migrate` locally, commit the new folder in `prisma/migrations`, and open a pull request. The migration then runs on the Preview database first, and on Production after the merge.
 - A failed migration fails the deployment. The previous deployment keeps serving traffic.

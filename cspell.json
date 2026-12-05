@@ -60,7 +60,9 @@
     "jitless",
     "apicdn",
     "hstspreload",
-    "amazonses"
+    "amazonses",
+    "UNPOOLED",
+    "unpooled"
   ],
   "ignoreWords": ["Dialog", "vars", "incl", "centered", "unoptimized", "Liant"]
 }

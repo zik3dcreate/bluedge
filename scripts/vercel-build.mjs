@@ -2,7 +2,7 @@
  * Vercel build (`npm run vercel-build`, which Vercel runs instead of `build`).
  *
  * 1. Applies pending database migrations (`prisma migrate deploy`) when a
- *    real database is configured (DIRECT_URL or DATABASE_URL). A failing
+ *    real database is configured (DIRECT_URL, DATABASE_URL_UNPOOLED or DATABASE_URL). A failing
  *    migration fails the deployment, and the previous deployment keeps serving.
  *    When the URL is missing, unparsable or an obvious placeholder (host
  *    "host", "localhost", "example.com"…) it skips this step with a warning
@@ -21,7 +21,10 @@ function run(command, args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-const dbUrl = process.env.DIRECT_URL?.trim() || process.env.DATABASE_URL?.trim();
+const dbUrl =
+  process.env.DIRECT_URL?.trim() ||
+  process.env.DATABASE_URL_UNPOOLED?.trim() ||
+  process.env.DATABASE_URL?.trim();
 const reason = unusableDatabaseUrl(dbUrl);
 if (reason) {
   console.warn(
