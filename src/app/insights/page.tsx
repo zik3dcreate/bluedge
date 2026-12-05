@@ -119,6 +119,7 @@ export default async function InsightsPage() {
               success: n.success,
               rateLimited: n.rateLimited,
               serverError: n.serverError,
+              emailError: n.emailError,
             }}
           />
         </div>

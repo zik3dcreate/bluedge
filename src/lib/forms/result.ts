@@ -9,6 +9,8 @@ export type FormErrorCode =
   | "rate_limited"
   /** The CV could not be stored or failed the server-side file check. */
   | "upload"
+  /** Saved, but the confirmation email could not be sent (newsletter double opt-in). */
+  | "email"
   /** Anything else (database down, misconfiguration). */
   | "server";
 

@@ -21,7 +21,7 @@ export function resendMailer(apiKey: string, from = siteConfig.notifications.fro
   return {
     async send({ to, subject, react, replyTo }) {
       const { error } = await resend.emails.send({ from, to, subject, react, replyTo });
-      if (error) throw new Error(`Resend: ${error.name}: ${error.message}`);
+      if (error) throw new Error(`Resend: ${error.name}: ${error.message} (from: ${from})`);
     },
   };
 }
@@ -37,7 +37,17 @@ export const consoleMailer: Mailer = {
 
 export function getMailer(): Mailer {
   const key = process.env.RESEND_API_KEY;
-  if (key) return resendMailer(key);
+  if (key) {
+    if (
+      process.env.NODE_ENV === "production" &&
+      /@[^>]*.example>?s*$/i.test(siteConfig.notifications.from)
+    ) {
+      console.error(
+        `[email] The sender address "${siteConfig.notifications.from}" is a placeholder: set EMAIL_FROM to an address on a domain verified in Resend, or every email is rejected.`,
+      );
+    }
+    return resendMailer(key);
+  }
   if (process.env.NODE_ENV === "production") {
     console.error("[email] RESEND_API_KEY is not set; emails are only logged.");
   }

@@ -89,12 +89,14 @@ function attributionColumns(a: Attribution | undefined) {
 const campaign = (a: Attribution | undefined) =>
   [a?.utmSource, a?.utmMedium, a?.utmCampaign].filter(Boolean).join(" / ") || null;
 
-async function sendAll(deps: FormDeps, messages: EmailMessage[]) {
+/** Sends every message; failures are logged. Returns true only when all were sent. */
+async function sendAll(deps: FormDeps, messages: EmailMessage[]): Promise<boolean> {
   const results = await Promise.allSettled(messages.map((m) => deps.mailer.send(m)));
   results.forEach((r, i) => {
     if (r.status === "rejected")
       deps.log?.(`[forms] email failed: ${messages[i]?.subject}`, r.reason);
   });
+  return results.every((r) => r.status === "fulfilled");
 }
 
 /** Honeypot + rate limit + meta parsing, shared by every handler. */
@@ -492,7 +494,7 @@ export async function handleNewsletter(
   if (confirmed) return OK;
 
   const n = emailCopy.newsletter;
-  await sendAll(deps, [
+  const sent = await sendAll(deps, [
     {
       to: email,
       subject: n.subject,
@@ -509,5 +511,7 @@ export async function handleNewsletter(
       }),
     },
   ]);
-  return OK;
+  // The confirmation link is the whole point of double opt-in: don't pretend it went out.
+  // The address stays saved (unconfirmed), so trying again re-sends the link.
+  return sent ? OK : fail("email");
 }

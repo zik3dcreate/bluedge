@@ -11,7 +11,7 @@
 export type SiteContact = {
   /** Human-readable phone number, as displayed. */
   phoneDisplay: string;
-  /** E.164 phone number used for tel: links, e.g. "+92XXXXXXXXXX". */
+  /** E.164 phone number used for tel: links, e.g. "+923335510432". */
   phoneE164: string;
   email: string;
   /** WhatsApp number in international format, digits only (no "+"). */

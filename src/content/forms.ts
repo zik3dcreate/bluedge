@@ -8,6 +8,8 @@ export const formStatusCopy = {
     captchaPending: "The security check is still loading. Please wait a moment and send again.",
     rate_limited:
       "You've sent several forms in a short time. Please wait 10 minutes and try again, or call or WhatsApp us.",
+    email:
+      "We saved your address but couldn't send the confirmation email. Please try again later, or contact us.",
     upload: "We couldn't upload your CV. Please try again in a moment.",
     server:
       "Something went wrong on our side and nothing was sent. Please try again in a moment, or call or WhatsApp us.",

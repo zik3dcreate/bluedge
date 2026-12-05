@@ -20,6 +20,7 @@ type NewsletterFormProps = {
     success: string;
     rateLimited: string;
     serverError: string;
+    emailError: string;
   };
   className?: string;
 };
@@ -67,7 +68,9 @@ export function NewsletterForm({ copy, className }: NewsletterFormProps) {
                 ? copy.error
                 : result.code === "rate_limited"
                   ? copy.rateLimited
-                  : copy.serverError,
+                  : result.code === "email"
+                    ? copy.emailError
+                    : copy.serverError,
             );
         } catch {
           setError(copy.serverError);

@@ -426,6 +426,17 @@ describe("handleNewsletter", () => {
     const html = await render(sent[0]!.react);
     expect(html).toMatch(/https:\/\/bluedge\.test\/newsletter\/confirm\?token=[a-f0-9]{64}/);
   });
+  it("reports a failure when the confirmation email can't be sent (the address stays saved)", async () => {
+    const { deps, repo } = setup();
+    deps.mailer = {
+      send: vi.fn(async () => Promise.reject(new Error("Resend: domain not verified"))),
+    };
+    expect(
+      await handleNewsletter({ email: "reader@example.com", meta: meta() }, ctx, deps),
+    ).toEqual({ ok: false, code: "email" });
+    expect(repo.upsertSubscriber).toHaveBeenCalled();
+    expect(deps.log).toHaveBeenCalledWith(expect.stringMatching(/email failed/), expect.any(Error));
+  });
   it("gives the same answer for an already-confirmed email but sends nothing", async () => {
     const { deps, repo, sent } = setup();
     repo.upsertSubscriber.mockResolvedValueOnce({ confirmed: true });

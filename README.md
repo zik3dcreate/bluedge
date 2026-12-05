@@ -153,7 +153,7 @@ Do this in [sanity.io/manage](https://www.sanity.io/manage) → your project, on
 
 ### 7. Resend: domain verification (SPF and DKIM)
 
-1. In Resend: **Domains → Add Domain**, enter `bluedgesystems.com` and choose a region.
+1. In Resend: **Domains → Add Domain**, enter your domain (live site: `bluedgesys.com`) and choose a region.
 2. Add the records Resend lists at your DNS provider. They look like this; **copy the exact values from Resend**, because the DKIM key is unique to your domain and the MX host depends on the region:
 
    | Type  | Name (host)         | Value                                                         | Priority | Purpose                       |
@@ -163,6 +163,9 @@ Do this in [sanity.io/manage](https://www.sanity.io/manage) → your project, on
    | `TXT` | `resend._domainkey` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4…` (long public key from Resend) |          | DKIM                          |
    | `TXT` | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:dmarc@bluedgesystems.com`       |          | DMARC (recommended)           |
    - The SPF and MX records sit on the `send` subdomain, so they don't clash with an existing SPF record for your mailbox provider (Microsoft 365, Google Workspace) on the root domain.
+   - **Hostinger** (where `bluedgesys.com` has its DNS): hPanel → **Domains → your domain → DNS / Nameservers → DNS records**. Type the **Name** relative to the domain (`send`, `resend._domainkey`), not the full name. Keep the existing `MX` and SPF records on the root: they belong to your Hostinger mailboxes and don't conflict with Resend's records on `send`. Don't add a second SPF record on the root.
+   - **Check from any computer:** `nslookup -type=TXT resend._domainkey.bluedgesys.com` should print the long `p=…` key, and `nslookup -type=MX send.bluedgesys.com` an `amazonses.com` host. Until both do, Resend can't verify the domain and every email is rejected.
+   - **Until the domain is verified**, Resend only lets you send from `onboarding@resend.dev`, and only to the email address of your own Resend account: team notifications can work that way, but customer copies and newsletter confirmations to other people can't.
    - If a `_dmarc` record already exists, keep it. Once reports look clean, tighten `p=none` to `quarantine`.
    - Some DNS panels want the full name (`send.bluedgesystems.com`), others only the part before the domain.
 

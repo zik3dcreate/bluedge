@@ -171,6 +171,7 @@ export async function SiteFooter() {
               success: n.success,
               rateLimited: n.rateLimited,
               serverError: n.serverError,
+              emailError: n.emailError,
             }}
           />
         </div>

@@ -40,6 +40,8 @@ export const newsletterContent = {
   success: "Almost done: check your inbox and click the link to confirm your subscription.",
   rateLimited: "Too many attempts. Please wait 10 minutes and try again.",
   serverError: "Something went wrong and you weren't subscribed. Please try again in a moment.",
+  emailError:
+    "We couldn't send your confirmation email, so you aren't subscribed yet. Please try again later.",
 };
 
 /** /newsletter/confirm (the link in the confirmation email). */
