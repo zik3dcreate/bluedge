@@ -20,6 +20,13 @@ const DEV_TEST_SITE_KEY = "1x00000000000000000000AA";
 const SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
   (process.env.NODE_ENV === "production" ? "" : DEV_TEST_SITE_KEY);
+/**
+ * False when the build has no site key (production without
+ * NEXT_PUBLIC_TURNSTILE_SITE_KEY): the check can never load, so forms say so
+ * straight away instead of making visitors wait.
+ */
+export const turnstileConfigured = Boolean(SITE_KEY);
+
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 let scriptPromise: Promise<void> | null = null;
@@ -65,7 +72,12 @@ export function Turnstile({ ref, action }: { ref: Ref<TurnstileHandle>; action: 
   };
 
   useEffect(() => {
-    if (!SITE_KEY) return;
+    if (!SITE_KEY) {
+      console.error(
+        "[turnstile] NEXT_PUBLIC_TURNSTILE_SITE_KEY was not set when this site was built, so forms can't be sent. Set it in Vercel and redeploy.",
+      );
+      return;
+    }
     let cancelled = false;
     loadScript()
       .then(() => {

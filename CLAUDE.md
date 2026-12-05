@@ -322,7 +322,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Locally, `npm run db:start` runs Prisma's built-in Postgres (`prisma dev`) on port 51214; put its URL in `.env.local`.
   - Change the schema with `npm run db:migrate`; production runs `npm run db:deploy`.
   - Handlers use the `SubmissionRepo` port (`src/lib/db/submissions.ts`), never Prisma directly.
-- **Turnstile:** `<Turnstile>` (managed, interaction-only) plus `verifyTurnstile()` on the server. Without keys, development uses Cloudflare's always-pass test keys; production fails closed. The newsletter form has no Turnstile (honeypot and rate limit only).
+- **Turnstile:** `<Turnstile>` (managed, interaction-only) plus `verifyTurnstile()` on the server. `turnstileConfigured` is false when a production build has no `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; the forms then show "security check isn't available" at once instead of waiting. Without keys, development uses Cloudflare's always-pass test keys; production fails closed. The newsletter form has no Turnstile (honeypot and rate limit only).
 - **Rate limit:** 5 per IP per 10 minutes, per form (`enquiry`, `quote`, `application`, `cv-upload`, `newsletter`). Upstash when configured, otherwise in memory (per instance).
 - **CVs:** PDF/DOCX up to 5 MB, checked by extension, declared type and magic bytes (`src/lib/forms/cv.ts`).
   - With `S3_*` set, the browser uploads straight to the private bucket through a 10-minute presigned PUT (Vercel's 4.5 MB body limit), and the server inspects the object before saving. The bucket needs CORS for PUT from the site origin.

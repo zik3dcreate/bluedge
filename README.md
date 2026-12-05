@@ -94,6 +94,13 @@ Add these under **Settings → Environment Variables**. Every variable is docume
 
 To generate a secret, run `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 
+**Turnstile (spam protection on every form).** Without it the forms can't be sent in production.
+
+1. In the Cloudflare dashboard, open **Turnstile → Add widget**. Add the hostnames `bluedgesys.com` and `www.bluedgesys.com` (and your `*.vercel.app` preview hostname if previews need forms), choose **Managed**, and create it.
+2. Copy the **site key** into `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the **secret key** into `TURNSTILE_SECRET_KEY`, for Production (and Preview).
+3. **Redeploy.** `NEXT_PUBLIC_` values are baked in at build time, so adding the site key doesn't change a deployment that already exists.
+4. If the form still says the security check isn't available, the site key wasn't in the build. If it says "didn't complete", the hostname isn't on the widget or the secret key is wrong.
+
 ### 4. Database migrations on deploy
 
 `vercel-build` runs `prisma migrate deploy` before every build. It applies the committed migrations in `prisma/migrations` and never resets data.

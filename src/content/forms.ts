@@ -3,6 +3,8 @@ export const formStatusCopy = {
   errors: {
     validation: "Please fix the highlighted fields and send again.",
     captcha: "The security check didn't complete. Please send again.",
+    captchaUnavailable:
+      "This form can't be sent right now because its security check isn't available. Please use the phone, email or WhatsApp details on this page instead.",
     captchaPending: "The security check is still loading. Please wait a moment and send again.",
     rate_limited:
       "You've sent several forms in a short time. Please wait 10 minutes and try again, or call or WhatsApp us.",

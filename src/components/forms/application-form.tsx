@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Field, TextArea, TextInput, fieldAria } from "@/components/forms/field";
 import { FormError, FormSuccess, Honeypot } from "@/components/forms/form-status";
-import { Turnstile, type TurnstileHandle } from "@/components/forms/turnstile";
+import { Turnstile, turnstileConfigured, type TurnstileHandle } from "@/components/forms/turnstile";
 import { Button } from "@/components/ui/button";
 import { applicationFormContent as c } from "@/content/careers-page";
 import type { FormStatusCode } from "@/content/forms";
@@ -81,6 +81,10 @@ export function ApplicationForm({
 
   const onSubmit = async ({ cv, ...fields }: ApplicationValues) => {
     setStatus("idle");
+    if (!turnstileConfigured) {
+      setStatus("captchaUnavailable");
+      return;
+    }
     const turnstileToken = await turnstile.current?.getToken();
     if (!turnstileToken) {
       setStatus("captchaPending");
