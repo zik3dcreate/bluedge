@@ -27,6 +27,24 @@ type Findings = {
   smallTargets?: string[];
 };
 
+/**
+ * Wait until React has hydrated the page: hydrated elements carry a
+ * `__reactFiber…` key, and the footer is the last part of every page. The
+ * test changes the DOM next (image `loading` attributes, a style tag); doing
+ * that before hydration finishes makes React report a hydration mismatch
+ * (#418) that real visitors never see. Slow pages on a busy machine hit it.
+ */
+async function waitForHydration(page: Page) {
+  await page.waitForFunction(
+    () => {
+      const footer = document.querySelector("footer");
+      return !!footer && Object.keys(footer).some((k) => k.startsWith("__reactFiber"));
+    },
+    null,
+    { timeout: 30_000 },
+  );
+}
+
 /** Scroll top to bottom so lazy images load and in-view effects run. */
 async function scrollThrough(page: Page) {
   await page.evaluate(async () => {
@@ -166,6 +184,7 @@ for (const vp of VIEWPORTS) {
           await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
           if (res?.status() !== route.status)
             findings.status = `${res?.status()} (expected ${route.status})`;
+          await waitForHydration(page);
           // Full-page captures: render content-visibility sections and hide the
           // fixed WhatsApp button (it would be drawn once, over the top section).
           await page.addStyleTag({
