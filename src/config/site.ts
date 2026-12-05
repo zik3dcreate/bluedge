@@ -86,16 +86,16 @@ export const siteConfig: SiteConfig = {
   url: siteUrl(),
 
   contact: {
-    phoneDisplay: "TODO: +92 XX XXXX XXXX",
-    phoneE164: "TODO",
-    email: "TODO@bluedge.example",
-    whatsapp: "TODO",
+    phoneDisplay: "+92 51 8547 333",
+    phoneE164: "+92518547333",
+    email: "info@bluedgesys.com",
+    whatsapp: "923335510432",
     address: {
-      line1: "TODO: street / building",
-      city: "TODO: city",
+      line1: "City Arcade",
+      city: "Islamabad",
       country: "Pakistan",
     },
-    hours: "TODO: Mon–Fri, 9:00–18:00",
+    hours: "Mon–Fri, 9:00–18:00 (PST)",
   },
 
   // TODO: confirm with the team (mirror of contact.hours).
@@ -120,8 +120,8 @@ export const siteConfig: SiteConfig = {
 
   // TODO: set the real team inbox and a sender on a Resend-verified domain.
   notifications: {
-    teamEmail: process.env.CONTACT_FORM_TO_EMAIL || "TODO@bluedge.example",
-    from: process.env.EMAIL_FROM || "Bluedge Systems <no-reply@bluedge.example>",
+    teamEmail: process.env.CONTACT_FORM_TO_EMAIL || "info@bluedgesys.com",
+    from: process.env.EMAIL_FROM || "Bluedge Systems <sales@bluedgesys.com>",
   },
 };
 

@@ -189,9 +189,22 @@ describe("JSON-LD builders", () => {
   });
 
   it("never publishes TODO placeholders", () => {
-    const json = JSON.stringify(organizationJsonLd(defaultSiteSettings));
+    // The shipped defaults are real now, so test with explicit placeholders.
+    const todo = {
+      ...defaultSiteSettings,
+      contact: {
+        ...defaultSiteSettings.contact,
+        phoneDisplay: "TODO: +92 XX XXXX XXXX",
+        phoneE164: "TODO",
+        whatsapp: "TODO",
+        email: "TODO@bluedge.example",
+        address: { line1: "TODO: street / building", city: "TODO: city", country: "Pakistan" },
+        hours: "TODO: Mon–Fri, 9:00–18:00",
+      },
+    };
+    const json = JSON.stringify(organizationJsonLd(todo));
     expect(json).not.toMatch(/TODO/i);
-    const biz = (organizationJsonLd(defaultSiteSettings)["@graph"] as Record<string, any>[])[1]!;
+    const biz = (organizationJsonLd(todo)["@graph"] as Record<string, any>[])[1]!;
     expect(biz.telephone).toBeUndefined();
     expect(biz.openingHoursSpecification).toBeUndefined();
   });
