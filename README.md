@@ -52,7 +52,7 @@ Production runs on Vercel. **Production** is the `main` branch; every other bran
 
 1. In Vercel: **Add New… → Project → Import Git Repository**, then choose `zik3dcreate/bluedge`.
 2. **Framework preset:** Next.js (detected). Keep the default Root Directory, Install Command and Output Directory.
-3. **Build Command:** leave it at the default. Vercel runs the `vercel-build` script when one exists. Ours is `prisma migrate deploy && npm run build`, so every deployment applies pending migrations first. `npm run build` then runs `content:check` (the `prebuild` script), which fails the deployment on invalid content.
+3. **Build Command:** leave it at the default. Vercel runs the `vercel-build` script when one exists. Ours (`scripts/vercel-build.mjs`) runs `prisma migrate deploy` and then `npm run build`, so every deployment applies pending migrations first. Without a database URL it skips the migrations with a warning instead of failing. `npm run build` then runs `content:check` (the `prebuild` script), which fails the deployment on invalid content.
 4. **Node.js version:** 22.x. It comes from `engines` in `package.json`; check it under **Settings → Build and Deployment**.
 5. Don't deploy yet. Add the environment variables first (step 3), or the first build fails on the empty database URL.
 

@@ -4,7 +4,7 @@ import { uiCopy } from "@/content/ui";
 import { cn } from "@/lib/utils";
 
 type LogoTileProps = {
-  partner: Pick<Partner, "name" | "logo">;
+  partner: Pick<Partner, "name" | "logo" | "logoShape">;
   /** Optional link (e.g. partner detail). */
   href?: string;
   /** "tile": bordered white box (grids). "bare": logo only (marquee). */
@@ -20,7 +20,10 @@ type LogoTileProps = {
   className?: string;
 };
 
-/** Partner/client logo with alt text. Height 32px mobile / 40px desktop (image plan). */
+/**
+ * Partner/client logo with alt text. Height 32px mobile / 40px desktop (image
+ * plan); square (stacked) logos 48px / 56px so their name stays legible.
+ */
 export function LogoTile({
   partner,
   href,
@@ -38,7 +41,8 @@ export function LogoTile({
       loading={loading ?? (variant === "bare" ? "eager" : "lazy")}
       unoptimized
       className={cn(
-        "h-8 w-auto max-w-full object-contain md:h-10",
+        "w-auto max-w-full object-contain",
+        partner.logoShape === "square" ? "h-12 md:h-14" : "h-8 md:h-10",
         greyscale &&
           "grayscale transition-[filter] duration-300 group-hover/logo:grayscale-0 group-focus-visible/logo:grayscale-0 motion-reduce:transition-none",
       )}

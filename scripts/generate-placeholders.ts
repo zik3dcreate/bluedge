@@ -112,7 +112,8 @@ for (const [id, def] of Object.entries(slotDefinitions)) {
   }
 }
 
-for (const p of partners) {
+// Official vendor logos are never overwritten.
+for (const p of partners.filter((p) => !p.officialLogo)) {
   writeFileSync(join(PARTNER_DIR, `${p.slug}.svg`), wordmarkSvg(p.name));
 }
 

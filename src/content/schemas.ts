@@ -77,6 +77,10 @@ export const partnerSchema = z.object({
   level: text(2, 60),
   /** Certified capabilities shown on the Partners page (TODO until confirmed). */
   capabilities: z.array(text(2, 60)).min(1).max(5),
+  /** Shown on hover/focus of the logo on /partners, and in its panel. */
+  intro: text(20, 320),
+  /** "square" for stacked logos (icon above the name), shown taller so the name stays legible. */
+  logoShape: z.enum(["wide", "square"]).optional(),
 });
 export type Partner = z.infer<typeof partnerSchema>;
 

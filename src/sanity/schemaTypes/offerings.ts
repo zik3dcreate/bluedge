@@ -260,6 +260,28 @@ export const partner = defineType({
     }),
     str("level", "Partnership level", 2, 60, "Confirmed level, e.g. “Gold Partner”."),
     stringArray("capabilities", "Certified capabilities", { min: 1, max: 5, itemMax: 60 }),
+    txt(
+      "intro",
+      "Introduction",
+      20,
+      320,
+      3,
+      "One or two sentences shown when a visitor hovers over the logo on /partners.",
+    ),
+    defineField({
+      name: "logoShape",
+      title: "Logo shape",
+      type: "string",
+      description: "Square for stacked logos (icon above the name); they are shown taller.",
+      options: {
+        list: [
+          { title: "Wide", value: "wide" },
+          { title: "Square", value: "square" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "wide",
+    }),
   ],
   preview: { select: { title: "name", subtitle: "level", media: "logoImage" } },
 });

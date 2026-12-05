@@ -90,7 +90,7 @@ export const styleguideContent = {
     subjectLabel: "Final photo",
     partnersTitle: "Partner logos",
     partnersIntro:
-      "Candidate list from src/config/partners.ts. These are text wordmark placeholders, not official logos; replace them with official files, used with permission. Levels are TODO until confirmed.",
+      "Partners from src/config/partners.ts. Cisco, Fortinet, Dell/EMC, Huawei, HPE, Lenovo and H3C show official logos; the others are text wordmark placeholders until official files arrive. Levels are TODO until confirmed.",
   },
 
   /** Sample content for the component library demos (not real Bluedge data). */
@@ -255,7 +255,7 @@ export const styleguideContent = {
         },
         {
           image: "svc-compute",
-          brand: "dell-technologies",
+          brand: "dell-emc",
           name: "Rack servers",
           text: "General-purpose and GPU-ready rack servers for virtualisation.",
         },

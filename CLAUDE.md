@@ -107,7 +107,10 @@ The full pair table is rendered live at `/styleguide`.
 - **Render:** `<ResponsiveImage slot="…" usage="hero|full|half|card|logo" />` from `src/components/ui/responsive-image.tsx`. It loads the mobile crop below 768px and the desktop crop above, and sets `sizes` from `usage`. Only `usage="hero"` loads with priority; everything else lazy-loads. Use `overlay` (navy gradient) for text over a photo, `fill` for background images, and `alt=""` for decorative images.
 - **Placement:** no text over photos on mobile. On desktop, text over a photo always uses the overlay.
 - **Placeholders:** Unsplash photos (free licence) for now. `npm run images:check` requests every URL and writes failing slots to `src/config/image-fallbacks.json`, which switches them to the local branded SVGs. `npm run images:placeholders` regenerates those SVGs and the partner wordmarks; run it after adding a slot or partner.
-- **Partners:** `src/config/partners.ts` is a candidate list (levels are TODO). The files in `public/images/partners/` are text wordmark placeholders. Official logos must replace them, obtained from the vendor and used with permission.
+- **Partners:** `src/config/partners.ts` lists 19 partners (levels and capabilities are TODO).
+  - Cisco, Fortinet, Dell/EMC, Huawei, HPE, Lenovo and H3C use the vendors' official logos (`officialLogo: true`; Huawei and H3C as PNG). Use them according to each vendor's partner brand guidelines.
+  - The other files in `public/images/partners/` are text wordmark placeholders. Replace each with the vendor's official file and set `officialLogo: true`. `npm run images:placeholders` never overwrites official logos.
+  - `logoShape: "square"` (Huawei) shows stacked logos taller so the name stays legible.
 - Don't run `npm run build` while `npm run dev` is running: both write to `.next`, and the dev server breaks.
 
 ## Components
@@ -262,7 +265,9 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 - **Compliance notes** (`industry.compliance`) are general draft wording, not legal advice. Keep `needsReview: true`, which shows a visible review warning, until a qualified reviewer signs off.
 - **`/partners`:** a vendor-neutral intro, then partners grouped by domain. Each partner appears **once**, under its first `domain`; its other domains show as "Also in". Grid: 5 / 3 / 2 columns.
   - Tiles show the logo, a level badge ("Level pending" until `level` is no longer TODO) and `capabilities` (from `src/config/partners.ts`, TODO until confirmed).
-  - Clicking a tile opens a Radix Popover listing the Bluedge services whose `partners` include that vendor (derived, so there's nothing extra to maintain).
+  - Hovering over a tile with a mouse, or focusing it, shows the partner's `intro` in a Radix Tooltip (it stays open while the pointer is over it, Escape dismisses it, announced as the tile's description).
+  - Clicking or tapping opens a Radix Popover with the intro and the Bluedge services whose `partners` include that vendor (derived, so there's nothing extra to maintain). Touch users get the intro there.
+  - Every partner needs an `intro` (20–320 characters, in `INTROS` in `src/config/partners.ts`, or the Introduction field in Sanity).
 - **Technology stack strip** (`src/config/technologies.ts`): a separate section, explicitly labelled as technologies we use, **not** partnerships. Never mix software tools into the partner groups.
 
 ## Insights, posts and case studies
@@ -400,7 +405,8 @@ Every integration has an env flag and is documented in `.env.example`. Public fl
 ## Deployment and security
 
 - **Vercel:** the deployment guide is in README.md ("Deploying to Vercel"), and open launch items are in `LAUNCH_CHECKLIST.md`. Keep the checklist current when you add or resolve a TODO.
-- **Build on Vercel:** the `vercel-build` script runs `prisma migrate deploy && npm run build`, so every deployment, Preview included, applies migrations. Preview must therefore use its own database.
+- **Build on Vercel:** the `vercel-build` script (`scripts/vercel-build.mjs`) runs `prisma migrate deploy` and then `npm run build`, so every deployment, Preview included, applies migrations. Preview must therefore use its own database.
+  - Without `DIRECT_URL`/`DATABASE_URL` it skips the migrations with a warning, so the site still deploys.
   - The Prisma CLI prefers `DIRECT_URL` (non-pooled) over `DATABASE_URL` (`prisma.config.ts`). The app always uses `DATABASE_URL`.
 - **Node 22** (`engines`, `.nvmrc`), matching CI and Vercel. Node 26 prints a harmless "localStorage is not available" ExperimentalWarning during `next build`; Next 15 doesn't support Node 26.
 - **Site URL:** `siteConfig.url` is `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain on Production, else the deployment URL on Preview, else localhost.

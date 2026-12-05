@@ -35,6 +35,8 @@ export default async function PartnersPage() {
     level: isConfirmed(p.level) ? p.level : c.levelPending,
     levelConfirmed: isConfirmed(p.level),
     capabilities: p.capabilities,
+    intro: p.intro,
+    logoShape: p.logoShape,
     otherDomains: p.domain.slice(1).map(label),
     services: services
       .filter((s) => s.partners.includes(p.slug))

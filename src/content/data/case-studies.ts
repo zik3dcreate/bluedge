@@ -96,7 +96,7 @@ export const caseStudies: CaseStudy[] = [
       "We designed a virtualised platform with redundant compute and all-flash storage, rebuilt the room's power, cabling and airflow, and migrated workloads in planned waves out of hours.",
       "Immutable backups and replication to a second site were added, with restore tests documented for every critical system.",
     ],
-    vendors: ["dell-technologies", "vmware", "veeam"],
+    vendors: ["dell-emc", "vmware", "veeam"],
     results: [
       { value: "0", label: "Unplanned outages during cutover" },
       { value: "40%", label: "Less rack space used" },

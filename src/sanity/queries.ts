@@ -39,7 +39,7 @@ export const SITE_QUERY = groq`{
   },
   "partners": *[_type == "partner" && defined(slug.current)] ${ordered} {
     name, ${slug}, "logo": coalesce(logoImage.asset->url, logoPath), domain, website, level,
-    capabilities
+    capabilities, intro, logoShape
   },
   "caseStudies": *[_type == "caseStudy" && defined(slug.current)] | order(date desc) {
     ${editorial}, ${slug}, title, client, date,

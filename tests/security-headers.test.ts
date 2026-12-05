@@ -109,6 +109,8 @@ describe("security headers", () => {
     expect(cspOf(site)).toBe(contentSecurityPolicy(prod));
     expect(cspOf(studio)).toBe(studioContentSecurityPolicy(prod));
     expect(parse(cspOf(studio))["connect-src"]).toContain("wss://*.sanity.io");
+    // next-sanity loads core.sanity-cdn.com/bridge.js in the Studio.
+    expect(parse(cspOf(studio))["script-src"]).toContain("https://*.sanity-cdn.com");
     // The site pattern must not match Studio paths.
     const re = new RegExp(`^${site.source}$`);
     expect(re.test("/")).toBe(true);

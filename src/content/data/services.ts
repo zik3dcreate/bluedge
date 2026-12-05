@@ -216,7 +216,7 @@ export const services: Service[] = [
         text: "Regular capacity reports and right-sizing recommendations.",
       },
     ],
-    partners: ["dell-technologies", "hewlett-packard-enterprise", "supermicro", "nvidia", "vmware"],
+    partners: ["dell-emc", "hpe", "supermicro", "nvidia", "vmware"],
     faqs: [
       {
         id: "hci-vs-traditional",
@@ -698,7 +698,7 @@ export const services: Service[] = [
         text: "Regular restore tests and tiering to control storage costs.",
       },
     ],
-    partners: ["veeam", "veritas", "dell-technologies", "hewlett-packard-enterprise"],
+    partners: ["veeam", "veritas", "dell-emc", "hpe"],
     faqs: [
       {
         id: "321",

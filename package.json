@@ -24,7 +24,7 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "test:e2e": "playwright test",
     "test:visual": "playwright test e2e/visual.spec.ts",
-    "vercel-build": "prisma migrate deploy && npm run build"
+    "vercel-build": "node scripts/vercel-build.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

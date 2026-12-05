@@ -91,6 +91,8 @@ export function buildContentDocs(c: SiteContent, assets: AssetIds): SanityDoc[] 
       website: p.website,
       level: p.level,
       capabilities: p.capabilities,
+      intro: p.intro,
+      ...(p.logoShape ? { logoShape: p.logoShape } : {}),
     }),
   );
 

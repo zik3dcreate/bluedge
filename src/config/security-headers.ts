@@ -113,7 +113,8 @@ export function studioContentSecurityPolicy(env: Env = process.env): string {
   const dev = env.NODE_ENV === "development";
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    // next-sanity's Studio layout loads https://core.sanity-cdn.com/bridge.js.
+    `script-src 'self' 'unsafe-inline' https://*.sanity-cdn.com${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",

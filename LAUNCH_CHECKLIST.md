@@ -46,7 +46,8 @@ Edit these in Sanity **Site settings**, falling back to `src/config/site.ts`. St
 
 ### Partners and the technology stack
 
-- [ ] **Partner list:** confirm which of the 16 candidate vendors Bluedge actually partners with (`src/config/partners.ts`).
+- [ ] **Partner list:** Cisco, Fortinet, Dell/EMC, Huawei, HPE, Lenovo and H3C are named by the company. Confirm which of the other 12 candidate vendors Bluedge actually partners with (`src/config/partners.ts`).
+- [ ] **Partner introductions:** review the one- or two-sentence `intro` for each partner, shown on hover on /partners (`INTROS` in `src/config/partners.ts`, or Sanity).
 - [ ] **Partner levels:** every partner's `level` is `"TODO"`, so the Partners page shows "Level pending".
 - [ ] **Partner capabilities:** confirm each one against the team's current certifications (`CAPABILITIES` in `src/config/partners.ts`).
 - [ ] **Homepage partner strip caption** "Certified partners & technology alliances" must match the confirmed status (`src/content/home.ts`).
@@ -136,7 +137,9 @@ The manifest is `src/config/images.ts`. Replace photos in Sanity (**Image slots*
 Other placeholder artwork:
 
 - [ ] **Logo:** `public/brand/logo.svg` and `logo-white.svg` (keep the file names).
-- [ ] **Partner logos:** official files from each vendor, used with permission, to replace the text wordmarks in `public/images/partners/`.
+- [ ] **Partner logos:**
+  - Cisco, Fortinet, Dell/EMC, Huawei, HPE and Lenovo use official logos from Wikimedia Commons / Wikipedia, and H3C its logo from h3c.com. Confirm each against the vendor's partner brand guidelines.
+  - The 12 other partners still show text wordmarks. Get their official files from each vendor (used with permission) and set `officialLogo: true`.
 - [ ] **Certification badge artwork** (see Certifications above).
 - [ ] **Product galleries:** product photos for each product (`gallery`, 2–6 images; currently shared service photos).
 - [ ] **Open Graph images:** these use each page's hero slot, so they update with the slots above.

@@ -29,7 +29,8 @@ export const partnersPage = {
   groupsEyebrow: "Our partners",
   groupsTitleBefore: "Partners by",
   groupsTitleHighlight: "domain",
-  groupsLead: "Select a partner to see the Bluedge services we deliver on their technology.",
+  groupsLead:
+    "Hover over a logo for a short introduction, or select it to see the Bluedge services we deliver on that technology.",
   /** Display order and labels; each partner appears once, under its first (primary) domain. */
   groups: [
     { domain: "network", label: "Networking" },
