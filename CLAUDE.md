@@ -406,7 +406,7 @@ Every integration has an env flag and is documented in `.env.example`. Public fl
 
 - **Vercel:** the deployment guide is in README.md ("Deploying to Vercel"), and open launch items are in `LAUNCH_CHECKLIST.md`. Keep the checklist current when you add or resolve a TODO.
 - **Build on Vercel:** the `vercel-build` script (`scripts/vercel-build.mjs`) runs `prisma migrate deploy` and then `npm run build`, so every deployment, Preview included, applies migrations. Preview must therefore use its own database.
-  - Without `DIRECT_URL`/`DATABASE_URL` it skips the migrations with a warning, so the site still deploys.
+  - When the URL is missing, invalid or an obvious placeholder (host `host`, `localhost`, `example.com`; see `scripts/db-url.mjs`), it skips the migrations with a warning, so the site still deploys. Forms and /admin need a real database.
   - The Prisma CLI prefers `DIRECT_URL` (non-pooled) over `DATABASE_URL` (`prisma.config.ts`). The app always uses `DATABASE_URL`.
 - **Node 22** (`engines`, `.nvmrc`), matching CI and Vercel. Node 26 prints a harmless "localStorage is not available" ExperimentalWarning during `next build`; Next 15 doesn't support Node 26.
 - **Site URL:** `siteConfig.url` is `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain on Production, else the deployment URL on Preview, else localhost.
