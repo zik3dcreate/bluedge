@@ -86,16 +86,16 @@ export const siteConfig: SiteConfig = {
   url: siteUrl(),
 
   contact: {
-    phoneDisplay: "+92 51 8547 333",
-    phoneE164: "+92518547333",
+    phoneDisplay: "+92 333 5510432",
+    phoneE164: "+923335510432",
     email: "info@bluedgesys.com",
     whatsapp: "923335510432",
     address: {
-      line1: "City Arcade",
+      line1: "City Arcade, Blue Area",
       city: "Islamabad",
       country: "Pakistan",
     },
-    hours: "Mon–Fri, 9:00–18:00 (PST)",
+    hours: "Mon–Fri, 9:00–18:00",
   },
 
   // TODO: confirm with the team (mirror of contact.hours).
