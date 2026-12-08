@@ -48,6 +48,13 @@ import { SITE_QUERY } from "@/sanity/queries";
 
 /** Cache tag for everything fetched from Sanity (revalidated by /api/revalidate). */
 export const SANITY_TAG = "sanity";
+
+/**
+ * Part of the Sanity request, so bumping it makes every deployment fetch fresh
+ * content instead of reusing Vercel's Data Cache (which survives redeploys).
+ * Only needed while the /api/revalidate webhook isn't set up.
+ */
+const SANITY_CACHE_VERSION = 2;
 /** Safety net: refetch at least daily even if a webhook is missed. */
 const REVALIDATE_SECONDS = 60 * 60 * 24;
 
@@ -80,7 +87,7 @@ const fromSanity = cache(async (draft: boolean): Promise<Loaded> => {
     ? await previewClient().fetch<SiteQueryResult>(SITE_QUERY, {}, { cache: "no-store" })
     : await sanityClient!.fetch<SiteQueryResult>(
         SITE_QUERY,
-        {},
+        { cacheVersion: SANITY_CACHE_VERSION },
         { next: { tags: [SANITY_TAG], revalidate: REVALIDATE_SECONDS } },
       );
   const { content, issues } = validateContent(toRawContent(result), { checkFiles: false });

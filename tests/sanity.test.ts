@@ -279,7 +279,7 @@ describe("content API", () => {
     expect((await api.getImageSlot("hero-main")).source).toBe("sanity");
     expect(fetch).toHaveBeenCalledWith(
       expect.any(String),
-      {},
+      { cacheVersion: expect.any(Number) },
       {
         next: { tags: ["sanity"], revalidate: 86400 },
       },

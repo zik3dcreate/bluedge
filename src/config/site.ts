@@ -110,13 +110,8 @@ export const siteConfig: SiteConfig = {
   primaryCta: { label: "Talk to an Engineer", href: "/contact" },
   secondaryCta: { label: "Explore Services", href: "/services" },
 
-  // TODO: replace with the real profile URLs. Remove a key to hide its icon.
-  social: {
-    linkedin: "https://www.linkedin.com/company/TODO",
-    facebook: "https://www.facebook.com/TODO",
-    instagram: "https://www.instagram.com/TODO",
-    x: "https://x.com/TODO",
-  },
+  // No public profiles yet, so no icons. Add a URL (here or in Sanity) to show its icon.
+  social: {},
 
   // TODO: set the real team inbox and a sender on a Resend-verified domain.
   notifications: {
