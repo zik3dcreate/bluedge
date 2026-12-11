@@ -12,7 +12,9 @@
     "images:placeholders": "tsx scripts/generate-placeholders.ts",
     "images:check": "tsx scripts/check-images.ts",
     "content:check": "tsx scripts/validate-content.ts",
-    "prebuild": "tsx scripts/validate-content.ts",
+    "knowledge": "tsx --require ./scripts/stub-server-only.cjs scripts/build-knowledge.ts",
+    "predev": "npm run knowledge",
+    "prebuild": "tsx scripts/validate-content.ts && npm run knowledge",
     "spell": "cspell --no-progress",
     "test": "vitest run",
     "postinstall": "prisma generate",
@@ -27,6 +29,7 @@
     "vercel-build": "node scripts/vercel-build.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@hookform/resolvers": "^7.0.10",
     "@next/third-parties": "^15.5.29",
     "@prisma/adapter-pg": "^7.10.1",

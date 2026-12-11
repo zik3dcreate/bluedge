@@ -24,7 +24,7 @@ export const uiCopy = {
   call: "Call us",
   whatsapp: "WhatsApp",
   whatsappChat: "Chat with us on WhatsApp",
-  /** Landmark around the floating WhatsApp button. */
+  /** Landmark around the floating chat button. */
   quickContact: "Quick contact",
   /** Name of the keyboard-scrollable wrapper around wide tables in posts. */
   scrollableTable: "Table (scroll sideways to see all columns)",

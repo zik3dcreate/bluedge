@@ -370,6 +370,14 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
   - Builders live in `src/sanity/migrate.ts`; `tests/sanity.test.ts` round-trips them through the query shape and validation.
 - **Versions:** next-sanity 12+ needs Next 16 and React 19.2, so the project uses next-sanity 11 + Sanity 4 until Next is upgraded.
 
+## Chat assistant
+
+- `ChatLauncher` (layout) is the floating button; `chat-panel.tsx` loads with `next/dynamic` on first open, so it adds almost nothing to first-load JS. It replaced the floating and footer WhatsApp buttons; WhatsApp stays on /contact, the contact section and the mobile menu.
+- `/api/chat` → `src/lib/chatbot/handler.ts` (dependencies injected; `tests/chat.test.ts`): validation → rate limit (20/IP/hour) → Turnstile on the first message (then a signed 1-hour pass) → streamed NDJSON from `claude-haiku-5-5`.
+- External URLs are never shown from model text; the only one is the Google search button built by the server (`external_link` tool). `contact_handoff` shows the /contact button.
+- The knowledge base (`npm run knowledge`, run by predev/prebuild, gitignored) comes from the content API and drops placeholders: TODOs, case studies, testimonials, stats, certifications and team members. Add new public pages in `scripts/build-knowledge.ts`.
+- Copy: `src/content/chat.ts`. Env: `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_CHAT_ENABLED`.
+
 ## Integrations
 
 Every integration has an env flag and is documented in `.env.example`. Public flags live in `src/config/integrations.ts` (`integrations.*`, `envFlag()`); server-only ones (Brevo, HubSpot, Sentry server DSN) are read in their own modules. Account-based integrations stay off until their ID, URL or key is set.

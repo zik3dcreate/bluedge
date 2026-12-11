@@ -49,6 +49,14 @@ export const privacyPolicy: LegalDoc = {
       ],
     },
     {
+      id: "chat-assistant",
+      heading: "AI chat assistant",
+      paragraphs: [
+        "[Placeholder] If you use the Bluedge Assistant chat, your messages are sent to Anthropic, which provides the AI model that writes the replies. We do not store the conversation. It stays in your browser only until you reload or leave the site.",
+        '[Placeholder] Your IP address is used to limit how many messages can be sent, and Cloudflare Turnstile checks that you are not a bot. Please don\'t type sensitive information into the chat. A "Search this on Google" button, if shown, takes you to Google only when you choose it.',
+      ],
+    },
+    {
       id: "how-we-use-information",
       heading: "How we use information",
       paragraphs: [

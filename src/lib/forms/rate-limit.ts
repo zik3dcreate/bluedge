@@ -55,3 +55,31 @@ export function getRateLimiter(): RateLimiter {
   globalForLimiter.formRateLimiter = limiter;
   return limiter;
 }
+
+/** Chat assistant: 20 messages per IP per hour. */
+export const CHAT_RATE_LIMIT = { max: 20, windowMs: 60 * 60 * 1000 } as const;
+
+const globalForChat = globalThis as unknown as { chatRateLimiter?: RateLimiter };
+
+/**
+ * Upstash Redis (or Vercel's KV integration, which sets KV_REST_API_*) when
+ * configured, otherwise the in-memory fallback.
+ */
+export function getChatRateLimiter(): RateLimiter {
+  if (globalForChat.chatRateLimiter) return globalForChat.chatRateLimiter;
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  let limiter: RateLimiter;
+  if (url && token) {
+    const upstash = new Ratelimit({
+      redis: new Redis({ url, token }),
+      limiter: Ratelimit.slidingWindow(CHAT_RATE_LIMIT.max, "1 h"),
+      prefix: "bluedge:chat",
+    });
+    limiter = async (key) => ({ success: (await upstash.limit(key)).success });
+  } else {
+    limiter = memoryRateLimiter(CHAT_RATE_LIMIT.max, CHAT_RATE_LIMIT.windowMs);
+  }
+  globalForChat.chatRateLimiter = limiter;
+  return limiter;
+}

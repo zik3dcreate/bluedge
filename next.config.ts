@@ -24,6 +24,10 @@ const sentryEnvironment =
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Files the chat route reads at runtime.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./src/lib/chatbot/system-prompt.md", "./src/lib/chatbot/knowledge.json"],
+  },
   env: {
     NEXT_PUBLIC_SENTRY_RELEASE: sentryRelease,
     NEXT_PUBLIC_SENTRY_ENVIRONMENT: sentryEnvironment,

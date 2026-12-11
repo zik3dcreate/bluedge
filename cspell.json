@@ -62,7 +62,9 @@
     "hstspreload",
     "amazonses",
     "UNPOOLED",
-    "unpooled"
+    "unpooled",
+    "handoff",
+    "predev"
   ],
   "ignoreWords": ["Dialog", "vars", "incl", "centered", "unoptimized", "Liant"]
 }

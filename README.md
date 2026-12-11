@@ -201,6 +201,17 @@ Every response gets a Content-Security-Policy, `Strict-Transport-Security` (2 ye
 
 Work through the "Technical checks" in [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md): form emails, analytics events, Search Console and the uptime monitor.
 
+## Chat assistant
+
+The floating button opens **Bluedge Assistant** (`src/components/chat/`), which calls `POST /api/chat`.
+
+1. Add `ANTHROPIC_API_KEY` to `.env.local` (and to Vercel → Project → Settings → Environment Variables, Production and Preview). Get a key at <https://platform.claude.com>.
+2. Run `npm run dev` and open <http://localhost:3000>. Turnstile and the rate limit use test keys and memory locally.
+3. Edit the assistant's instructions in `src/lib/chatbot/system-prompt.md`.
+4. `npm run knowledge` rebuilds `src/lib/chatbot/knowledge.json` (it also runs before `dev` and `build`). Content changed in Sanity reaches the assistant on the next deployment.
+
+Limits: 20 messages per IP per hour, 1,000 characters per message, the last 10 messages sent to the model, 600 output tokens.
+
 ## Integrations
 
 All optional and switched by environment variables (see `.env.example`; details in [CLAUDE.md](CLAUDE.md#integrations)). With nothing set, the site runs with WhatsApp links and the cookie banner logic only.

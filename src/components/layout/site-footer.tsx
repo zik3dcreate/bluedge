@@ -5,16 +5,9 @@ import { CookieSettingsButton } from "@/components/consent/cookie-settings-butto
 import { LazyNewsletterForm } from "@/components/forms/lazy-newsletter-form";
 import { FooterColumn } from "@/components/layout/footer-column";
 import { Logo } from "@/components/layout/logo";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  WhatsAppIcon,
-  XIcon,
-} from "@/components/ui/brand-icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons";
 import { contactLinksFor, formatAddress, siteConfig, type SiteConfig } from "@/config/site";
 import { getSiteSettings } from "@/lib/content";
-import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { integrations } from "@/config/integrations";
 import { consentContent } from "@/content/consent";
 import { footerContent as f, socialLabels } from "@/content/footer";
@@ -133,14 +126,6 @@ export async function SiteFooter() {
                   {contact.email}
                 </a>
               </p>
-              {integrations.whatsapp.enabled && (
-                <p className="flex min-h-11 items-center gap-3">
-                  <WhatsAppIcon className="size-4 shrink-0 text-accent-400" />
-                  <WhatsAppLink number={contact.whatsapp} className={footerLink}>
-                    {f.contactLabels.whatsappAction}
-                  </WhatsAppLink>
-                </p>
-              )}
               <p className="flex min-h-11 items-center gap-3">
                 <Clock aria-hidden className="size-4 shrink-0 text-accent-400" />
                 <span>

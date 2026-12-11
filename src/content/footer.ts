@@ -24,8 +24,8 @@ export const footerContent = {
     phone: "Phone",
     email: "Email",
     whatsapp: "WhatsApp",
-    whatsappAction: "Chat on WhatsApp",
     hours: "Office hours",
+    whatsappAction: "Chat on WhatsApp",
   },
 
   /**

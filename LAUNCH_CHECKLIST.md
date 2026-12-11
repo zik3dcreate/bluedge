@@ -19,7 +19,7 @@ Edit these in Sanity **Site settings**, falling back to `src/config/site.ts`. St
 - [ ] **Domain:** confirm `bluedgesystems.com` (or ours: **TODO**). It is used in `NEXT_PUBLIC_SITE_URL`, the Vercel domain, Resend, Sanity CORS and the webhook (README → "Deploying to Vercel").
 - [ ] **Phone:** display format and E.164 (`phoneDisplay`, `phoneE164`).
 - [ ] **Email:** public contact email address.
-- [ ] **WhatsApp number:** international format, digits only. It's used by the floating button, footer, contact page and mobile menu.
+- [ ] **WhatsApp number:** international format, digits only. It's used by the contact page, contact section and mobile menu.
 - [ ] **Office address:** street/building and city.
 - [ ] **Map:** Google Maps link and **embed URL** (Share → Embed a map). The CSP only allows `https://www.google.com/maps/embed?…`.
 - [ ] **Office hours:** the text, and `openingHours` for structured data (`src/config/site.ts`).
@@ -143,6 +143,13 @@ Other placeholder artwork:
 - [ ] **Certification badge artwork** (see Certifications above).
 - [ ] **Product galleries:** product photos for each product (`gallery`, 2–6 images; currently shared service photos).
 - [ ] **Open Graph images:** these use each page's hero slot, so they update with the slots above.
+
+## Chat assistant
+
+- [ ] Add `ANTHROPIC_API_KEY` in Vercel and set a monthly spend limit in the Claude Console.
+- [ ] Replace the starter instructions in `src/lib/chatbot/system-prompt.md`.
+- [ ] Confirm "24/7" and "certified engineers" claims in site copy: the assistant repeats them.
+- [ ] Legal review of the privacy policy's "AI chat assistant" section.
 
 ## 3. Legal review
 

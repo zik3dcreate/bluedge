@@ -26,7 +26,9 @@ export const integrations = {
   },
   /** Cookie banner. Off = nothing that needs consent loads automatically. */
   consent: { enabled: envFlag(process.env.NEXT_PUBLIC_COOKIE_CONSENT_ENABLED, true) },
-  /** Floating + inline WhatsApp buttons. */
+  /** Floating AI chat assistant (needs ANTHROPIC_API_KEY on the server). */
+  chat: { enabled: envFlag(process.env.NEXT_PUBLIC_CHAT_ENABLED, true) },
+  /** Inline WhatsApp links (contact page, contact section, mobile menu). */
   whatsapp: { enabled: envFlag(process.env.NEXT_PUBLIC_WHATSAPP_ENABLED, true) },
   /** Click-to-load Google Maps embed (needs a map embed URL in Site settings). */
   maps: { enabled: envFlag(process.env.NEXT_PUBLIC_MAPS_ENABLED, true) },

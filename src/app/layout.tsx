@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { LazyConsentManager } from "@/components/consent/lazy-consent-manager";
 import { DraftModeBanner } from "@/components/layout/draft-mode-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { UtmCapture } from "@/components/layout/utm-capture";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { colors } from "@/config/tokens";
 import { integrations } from "@/config/integrations";
 import { siteConfig } from "@/config/site";
@@ -91,7 +91,7 @@ export default async function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        {integrations.whatsapp.enabled && <WhatsAppButton number={contact.whatsapp} />}
+        {integrations.chat.enabled && <ChatLauncher />}
         <UtmCapture />
         <LazyConsentManager
           enabled={integrations.consent.enabled}
