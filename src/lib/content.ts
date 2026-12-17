@@ -54,7 +54,7 @@ export const SANITY_TAG = "sanity";
  * content instead of reusing Vercel's Data Cache (which survives redeploys).
  * Only needed while the /api/revalidate webhook isn't set up.
  */
-const SANITY_CACHE_VERSION = 2;
+const SANITY_CACHE_VERSION = 3;
 /** Safety net: refetch at least daily even if a webhook is missed. */
 const REVALIDATE_SECONDS = 60 * 60 * 24;
 
