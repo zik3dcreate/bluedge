@@ -123,18 +123,6 @@ export const aboutPage = {
     },
   ] as const,
 
-  certsEyebrow: "Certifications",
-  certsTitleBefore: "Proven",
-  certsTitleHighlight: "standards",
-  /** ⚠ TODO: confirm each certification before launch; never publish one Bluedge doesn't hold. */
-  certifications: [
-    { name: "ISO 9001", detail: "Quality management systems" },
-    { name: "ISO 27001", detail: "Information security management" },
-    { name: "PSEB", detail: "Registered with the Pakistan Software Export Board" },
-    { name: "Vendor certifications", detail: "Engineers certified across our partner vendors" },
-  ],
-  certsNote: "Placeholder badges: each certification is being confirmed.",
-
   officesEyebrow: "Visit us",
   officesTitleBefore: "Where we",
   officesTitleHighlight: "work",

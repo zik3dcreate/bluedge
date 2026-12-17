@@ -41,7 +41,7 @@ Edit these in Sanity **Site settings**, falling back to `src/config/site.ts`. St
 ### Certifications (never publish one Bluedge doesn't hold)
 
 - [x] **Footer badges**: removed from the footer. Re-add them only after each certification is confirmed and you have the official badge artwork.
-- [ ] **About → "Proven standards"** (`src/content/about-page.ts`): the same four certifications, with descriptions.
+- [x] **About → "Proven standards"**: removed from /about. Re-add only after each certification is confirmed.
 - [ ] **Service-level certifications:** network team partner certifications (`network-connectivity`) and security certifications (`cybersecurity`).
 
 ### Partners and the technology stack

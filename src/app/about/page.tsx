@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Compass, Mail, MapPin, Phone, ShieldCheck, Target } from "lucide-react";
+import { Clock, Compass, Mail, MapPin, Phone, Target } from "lucide-react";
 import { FeatureCard } from "@/components/cards/feature-card";
 import { TeamCard } from "@/components/cards/team-card";
 import { CtaPanel } from "@/components/sections/home/cta-panel";
@@ -167,38 +167,8 @@ export default async function AboutPage() {
         </FadeIn>
       </Section>
 
-      {/* Certifications */}
-      <Section variant="ice" aria-labelledby="certs-title">
-        <FadeIn>
-          <SectionHeading
-            id="certs-title"
-            eyebrow={c.certsEyebrow}
-            title={<TwoTone before={c.certsTitleBefore} highlight={c.certsTitleHighlight} />}
-            className="mb-4"
-          />
-          <p className="mb-10 text-sm text-slate-600 italic">{c.certsNote}</p>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {c.certifications.map((cert) => (
-              <li
-                key={cert.name}
-                data-tone="light"
-                className="flex items-center gap-4 rounded-card border border-dashed border-navy-700/30 bg-white p-5"
-              >
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-button bg-navy-band text-accent-400">
-                  <ShieldCheck aria-hidden className="size-7" strokeWidth={1.75} />
-                </span>
-                <span>
-                  <span className="block font-heading font-bold text-navy-700">{cert.name}</span>
-                  <span className="block text-sm text-slate-600">{cert.detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </FadeIn>
-      </Section>
-
-      {/* Offices */}
-      <Section variant="white" aria-labelledby="offices-title">
+      {/* Offices (flush top: it follows the white Teams section, so only one section gap) */}
+      <Section variant="white" flush className="pb-16 lg:pb-24" aria-labelledby="offices-title">
         <FadeIn>
           <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16">
             <div className="flex flex-col gap-6">
