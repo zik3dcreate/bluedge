@@ -141,7 +141,7 @@ All components are shown at `/styleguide`. Use them; don't restyle raw elements 
 
 - `src/components/layout/site-footer.tsx` (server) uses `footer-column.tsx` (client, for the mobile accordions). Copy lives in `src/content/footer.ts`; contact details and social URLs come from `src/config/site.ts`. Remove a `social` key to hide its icon.
 - **Footer layout:** 4 columns from 1024px, 2 from 768px, 1 on mobile. Services and Company collapse into accordions below 768px, but their links are always in the HTML.
-- **Certification badges** (ISO 9001, ISO 27001, PSEB) are placeholders marked as such on the page. Confirm each one before launch; never publish a certification Bluedge does not hold.
+- **Certification badges** are no longer in the footer (removed). The /about page still shows placeholder certifications; confirm each one before launch and never publish a certification Bluedge does not hold.
 - **Floating WhatsApp button** (`whatsapp-button.tsx`): hidden while the mobile drawer is open, via the small store in `src/lib/ui-state.ts`. It uses brand colours instead of WhatsApp green, because a white glyph on green fails 3:1 contrast.
 - **Legal pages:** `/privacy-policy` and `/terms-of-service` use `src/components/sections/legal-page.tsx` with text from `src/content/legal.ts`. That text is placeholder and needs legal review. The pages stay noindex and show a review banner until `reviewed: true`.
 - **Metadata:** defaults are set in `src/app/layout.tsx`. Canonical URLs use `NEXT_PUBLIC_SITE_URL`, which must be set in production.

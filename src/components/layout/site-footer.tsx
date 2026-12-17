@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 import { LazyNewsletterForm } from "@/components/forms/lazy-newsletter-form";
@@ -159,29 +159,6 @@ export async function SiteFooter() {
               emailError: n.emailError,
             }}
           />
-        </div>
-
-        {/* Certifications (TODO: placeholders, confirm before launch) */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6">
-          <h2 className="text-xs font-semibold tracking-[0.12em] text-white uppercase">
-            {f.certifications.label}
-          </h2>
-          <ul className="flex flex-wrap gap-3">
-            {f.certifications.items.map((c) => (
-              <li
-                key={c.id}
-                title={c.detail}
-                className="inline-flex items-center gap-2 rounded-button border border-dashed border-white/40 px-3 py-1.5 text-xs font-semibold text-white"
-              >
-                <ShieldCheck aria-hidden className="size-4 text-accent-400" />
-                {c.name}
-                <span className="sr-only">: {c.detail}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs text-white/60 italic sm:ml-auto">
-            {f.certifications.placeholderNote}
-          </p>
         </div>
 
         {/* Bottom bar */}

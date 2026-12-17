@@ -40,7 +40,7 @@ Edit these in Sanity **Site settings**, falling back to `src/config/site.ts`. St
 
 ### Certifications (never publish one Bluedge doesn't hold)
 
-- [ ] **Footer badges** (ISO 9001, ISO 27001, PSEB): `src/content/footer.ts`. Confirm each one, get the official badge artwork, and remove the "Placeholder badges" note.
+- [x] **Footer badges**: removed from the footer. Re-add them only after each certification is confirmed and you have the official badge artwork.
 - [ ] **About → "Proven standards"** (`src/content/about-page.ts`): the same four certifications, with descriptions.
 - [ ] **Service-level certifications:** network team partner certifications (`network-connectivity`) and security certifications (`cybersecurity`).
 
