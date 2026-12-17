@@ -216,7 +216,7 @@ export const services: Service[] = [
         text: "Regular capacity reports and right-sizing recommendations.",
       },
     ],
-    partners: ["dell-emc", "hpe", "supermicro", "nvidia", "vmware"],
+    partners: ["dell-emc", "hpe", "supermicro", "nvidia", "vmware", "nexavm"],
     faqs: [
       {
         id: "hci-vs-traditional",
@@ -462,7 +462,7 @@ export const services: Service[] = [
         text: "Monthly reviews that tune alerts and recommend improvements.",
       },
     ],
-    partners: ["microsoft", "crowdstrike", "palo-alto-networks", "fortinet"],
+    partners: ["microsoft", "crowdstrike", "palo-alto-networks", "fortinet", "nexavm"],
     faqs: [
       {
         id: "noc-vs-soc",
@@ -580,7 +580,7 @@ export const services: Service[] = [
         text: "Monthly cost and performance reviews with right-sizing actions.",
       },
     ],
-    partners: ["microsoft", "vmware", "red-hat"],
+    partners: ["microsoft", "vmware", "red-hat", "nexavm"],
     faqs: [
       {
         id: "should-we-move",
@@ -698,7 +698,7 @@ export const services: Service[] = [
         text: "Regular restore tests and tiering to control storage costs.",
       },
     ],
-    partners: ["veeam", "veritas", "dell-emc", "hpe"],
+    partners: ["veeam", "veritas", "dell-emc", "hpe", "nexavm"],
     faqs: [
       {
         id: "321",

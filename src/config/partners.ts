@@ -64,6 +64,7 @@ const CAPABILITIES: Record<string, string[]> = {
   veeam: ["Backup & replication", "Immutable backup"],
   veritas: ["Enterprise backup", "Data protection"],
   logitech: ["Video meeting rooms", "Teams Rooms hardware"],
+  nexavm: ["Virtualisation", "Private cloud", "VM management"],
 };
 
 const INTROS: Record<string, string> = {
@@ -103,6 +104,16 @@ const INTROS: Record<string, string> = {
     "Enterprise data protection, including NetBackup. We design and support Veritas backup for large and regulated environments.",
   logitech:
     "Video conferencing hardware for Microsoft Teams Rooms and Zoom. We fit out meeting rooms with Logitech systems.",
+  nexavm:
+    "A virtualisation platform for running and managing virtual machines across the data centre and private cloud. We design, deploy and support NexaVM environments, from sizing to day-to-day operations.",
+};
+
+/**
+ * Confirmed partnership levels (everything else stays "TODO" until the vendor
+ * confirms it). Keep the exact wording the vendor uses.
+ */
+const LEVELS: Record<string, string> = {
+  nexavm: "Authorized Tier-1 Partner",
 };
 
 function partner(
@@ -119,7 +130,7 @@ function partner(
     ...(options.officialLogo ? { officialLogo: true } : {}),
     domain,
     website,
-    level: "TODO",
+    level: LEVELS[slug] ?? "TODO",
     capabilities: CAPABILITIES[slug] ?? ["TODO: confirm"],
     intro: INTROS[slug] ?? "TODO: one or two sentences about this partner.",
     ...(options.logoShape ? { logoShape: options.logoShape } : {}),
@@ -171,6 +182,7 @@ export const partners: Partner[] = [
   ),
   partner("VMware", "vmware", ["cloud"], "https://www.vmware.com"),
   partner("Red Hat", "red-hat", ["cloud"], "https://www.redhat.com"),
+  partner("NexaVM", "nexavm", ["cloud", "compute"], "https://www.nexavm.com"),
   partner("Veeam", "veeam", ["storage"], "https://www.veeam.com"),
   partner("Veritas", "veritas", ["storage"], "https://www.veritas.com"),
   partner("Logitech", "logitech", ["collaboration"], "https://www.logitech.com"),

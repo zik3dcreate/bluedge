@@ -64,7 +64,8 @@
     "UNPOOLED",
     "unpooled",
     "handoff",
-    "predev"
+    "predev",
+    "NexaVM"
   ],
   "ignoreWords": ["Dialog", "vars", "incl", "centered", "unoptimized", "Liant"]
 }
