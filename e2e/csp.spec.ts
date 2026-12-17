@@ -49,7 +49,7 @@ test.describe("content security policy", () => {
     }
   });
 
-  test("allows GA4, Maps, Calendly, Turnstile, Sanity and Sentry; blocks others", async ({
+  test("allows GA4, Cloudflare analytics, Maps, Calendly, Turnstile, Sanity and Sentry; blocks others", async ({
     page,
   }) => {
     await recordViolations(page);
@@ -66,6 +66,8 @@ test.describe("content security policy", () => {
       });
     await stub("www.googletagmanager.com", "/* gtag stub */", "application/javascript");
     await stub("region1.google-analytics.com");
+    await stub("static.cloudflareinsights.com", "/* beacon stub */", "application/javascript");
+    await stub("cloudflareinsights.com", "{}", "application/json");
     await stub("www.google.com", "<p>map</p>", "text/html");
     await stub("calendly.com", "<p>calendly</p>", "text/html");
     await stub("cdn.sanity.io", "", "image/png");
@@ -91,10 +93,12 @@ test.describe("content security policy", () => {
       add(img);
 
       script("https://www.googletagmanager.com/gtag/js?id=G-TEST000000");
+      script("https://static.cloudflareinsights.com/beacon.min.js");
       frame("https://www.google.com/maps/embed?pb=test");
       frame("https://calendly.com/bluedge/30min");
       await Promise.allSettled([
         fetch("https://region1.google-analytics.com/g/collect?v=2", { method: "POST" }),
+        fetch("https://cloudflareinsights.com/cdn-cgi/rum", { method: "POST" }),
         fetch("https://abc123.api.sanity.io/v2025-06-01/ping"),
         fetch("https://o1.ingest.us.sentry.io/api/1/envelope/", { method: "POST" }),
       ]);
@@ -112,8 +116,10 @@ test.describe("content security policy", () => {
         "abc123.api.sanity.io",
         "calendly.com",
         "cdn.sanity.io",
+        "cloudflareinsights.com",
         "o1.ingest.us.sentry.io",
         "region1.google-analytics.com",
+        "static.cloudflareinsights.com",
         "www.google.com",
         "www.googletagmanager.com",
       ].sort(),

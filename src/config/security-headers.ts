@@ -6,6 +6,9 @@
  * - Google Analytics 4 (after analytics consent): googletagmanager.com, google-analytics.com
  * - Google Maps "Embed a map" iframe (click-to-load): www.google.com, maps.google.com
  * - Cloudflare Turnstile (forms): challenges.cloudflare.com
+ * - Cloudflare Web Analytics (cookieless; Cloudflare injects the beacon into pages it
+ *   proxies, so it loads without the consent banner): static.cloudflareinsights.com,
+ *   reporting to cloudflareinsights.com
  * - Calendly (click-to-load booking iframe on /contact): calendly.com
  * - Sanity: image CDN, the API for Draft Mode / Visual Editing, and the Studio
  * - Sentry (browser errors, only when a DSN is set): *.sentry.io
@@ -50,6 +53,7 @@ export function contentSecurityPolicy(env: Env = process.env): string {
       ...(dev ? ["'unsafe-eval'"] : []),
       "https://www.googletagmanager.com",
       "https://challenges.cloudflare.com",
+      "https://static.cloudflareinsights.com",
       ...vercelLive,
     ],
     "style-src": ["'self'", "'unsafe-inline'", ...vercelLive],
@@ -70,6 +74,7 @@ export function contentSecurityPolicy(env: Env = process.env): string {
       "https://*.analytics.google.com",
       "https://*.googletagmanager.com",
       "https://challenges.cloudflare.com",
+      "https://cloudflareinsights.com",
       "https://*.api.sanity.io",
       "https://*.apicdn.sanity.io",
       "wss://*.api.sanity.io",

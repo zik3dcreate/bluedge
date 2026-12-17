@@ -26,6 +26,7 @@ describe("content security policy", () => {
         "'self'",
         "https://www.googletagmanager.com",
         "https://challenges.cloudflare.com",
+        "https://static.cloudflareinsights.com",
       ]),
     );
     expect(csp["frame-src"]).toEqual(
@@ -38,6 +39,7 @@ describe("content security policy", () => {
     expect(csp["connect-src"]).toEqual(
       expect.arrayContaining([
         "https://*.google-analytics.com",
+        "https://cloudflareinsights.com",
         "https://*.api.sanity.io",
         "https://*.sentry.io",
       ]),
