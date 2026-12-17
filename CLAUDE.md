@@ -108,8 +108,8 @@ The full pair table is rendered live at `/styleguide`.
 - **Placement:** no text over photos on mobile. On desktop, text over a photo always uses the overlay.
 - **Placeholders:** Unsplash photos (free licence) for now. `npm run images:check` requests every URL and writes failing slots to `src/config/image-fallbacks.json`, which switches them to the local branded SVGs. `npm run images:placeholders` regenerates those SVGs and the partner wordmarks; run it after adding a slot or partner.
 - **Partners:** `src/config/partners.ts` lists 19 partners (levels and capabilities are TODO).
-  - Cisco, Fortinet, Dell/EMC, Huawei, HPE, Lenovo and H3C use the vendors' official logos (`officialLogo: true`; Huawei and H3C as PNG). Use them according to each vendor's partner brand guidelines.
-  - The other files in `public/images/partners/` are text wordmark placeholders. Replace each with the vendor's official file and set `officialLogo: true`. `npm run images:placeholders` never overwrites official logos.
+  - All 20 partners use the vendors' official logos (`officialLogo: true`; Huawei and H3C as PNG). The newer ones (Juniper, HPE Aruba, Supermicro, NVIDIA, Palo Alto, CrowdStrike, Microsoft, VMware, Red Hat, Veeam, Veritas, Logitech) are the SVGs published on Wikimedia Commons; NexaVM's comes from its own website, with the pale text darkened to #1E293B so it reads on white. Use them according to each vendor's partner brand guidelines, and replace any with the vendor's own file when you have it.
+  - Logos are cleaned (no metadata) and sized 40px high with a viewBox. `logoShape: "square"` (Huawei, Supermicro, Veeam) shows compact or stacked logos taller. `npm run images:placeholders` never overwrites official logos and only writes wordmarks for partners without `officialLogo`.
   - `logoShape: "square"` (Huawei) shows stacked logos taller so the name stays legible.
 - Don't run `npm run build` while `npm run dev` is running: both write to `.next`, and the dev server breaks.
 
